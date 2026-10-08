@@ -12,6 +12,7 @@ public class User {
     @TableId(type = IdType.AUTO)
     private Long id;
     private String openId;          // 微信openId
+    private String ssoId;           // pnkx 统一登录ID（OIDC sub），SSO 登录用
     private String phone;           // 手机号
     private String nickname;         // 昵称
     private String avatar;           // 头像URL

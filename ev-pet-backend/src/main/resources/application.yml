@@ -25,3 +25,16 @@ mybatis-plus:
 jwt:
   secret: ${JWT_SECRET:ev-pet-secret-key-dev-only-20260}
   expiration: 604800000
+
+# 管理端登录凭据（原硬编码 admin/admin123 已移除；未配置则管理端登录关闭）
+evpet:
+  admin:
+    username: ${EVPET_ADMIN_USERNAME:}
+    password: ${EVPET_ADMIN_PASSWORD:}
+
+# pnkx 统一登录（SSO）：issuer/client/secret 三项齐备才启用
+sso:
+  issuer: ${SSO_ISSUER:http://localhost:8068}
+  client-id: ${SSO_CLIENT_ID:ev-pet}
+  client-secret: ${SSO_CLIENT_SECRET:}
+  frontend-uri: ${SSO_FRONTEND_URI:http://localhost:5173}

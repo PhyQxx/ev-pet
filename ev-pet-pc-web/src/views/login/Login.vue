@@ -29,6 +29,9 @@
             <span>手机号登录</span>
           </button>
           
+          <button class="login-btn pnkx" @click="loginWithPnkx">
+            <span>pnkx 账号登录</span>
+          </button>
           <button class="login-btn guest" @click="guestLogin">
             <span class="btn-text">游客模式先看看</span>
           </button>
@@ -67,7 +70,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { auth } from '../../api'
@@ -90,6 +93,11 @@ const getDeviceId = () => {
   return id
 }
 
+onMounted(() => {
+  const err = new URLSearchParams(location.search).get('sso_error')
+  if (err) ElMessage.error(err)
+})
+
 const wechatLogin = async () => {
   try {
     const data = await auth.login({ loginType: 1, code: getDeviceId() })
@@ -99,6 +107,11 @@ const wechatLogin = async () => {
   } catch (err) {
     ElMessage.error('登录失败')
   }
+}
+
+// 跳转后端发起 pnkx OIDC 授权码流程，完成后回跳 /sso/callback#payload=...
+const loginWithPnkx = () => {
+  window.location.href = '/api/auth/sso/login'
 }
 
 const guestLogin = async () => {

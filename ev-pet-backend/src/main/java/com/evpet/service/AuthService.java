@@ -68,6 +68,40 @@ public class AuthService {
                 .build();
     }
 
+    /**
+     * pnkx 统一登录（OIDC）：按 sso_id 查号，未命中 JIT 建号（含默认宠物）。
+     * 用户名/昵称冲突不绑定同名本地账号（本项目本就无用户名，仅按 ssoId 关联）。
+     */
+    @Transactional
+    public LoginVO loginWithSso(String ssoId, String displayName) {
+        User user = userMapper.selectOne(new LambdaQueryWrapper<User>()
+                .eq(User::getSsoId, ssoId));
+        if (user == null) {
+            user = new User();
+            user.setSsoId(ssoId);
+            user.setNickname((displayName != null && !displayName.isBlank()) ? displayName : ("pnkx-" + ssoId));
+            user.setGold(1000);
+            user.setLevel(1);
+            user.setExp(0);
+            user.setStatus(1);
+            userMapper.insert(user);
+        }
+        if (user.getStatus() != null && user.getStatus() == 0) {
+            throw new IllegalArgumentException("账号已被禁用");
+        }
+        Pet pet = petMapper.selectOne(new LambdaQueryWrapper<Pet>()
+                .eq(Pet::getUserId, user.getId()));
+        if (pet == null) {
+            pet = createPet(user.getId());
+        }
+        String token = jwtUtil.generateToken(user.getId());
+        return LoginVO.builder()
+                .token(token)
+                .user(toUserVO(user))
+                .pet(toPetVO(pet))
+                .build();
+    }
+
     private User createUserByWechat(String openId) {
         User user = new User();
         user.setOpenId(openId);

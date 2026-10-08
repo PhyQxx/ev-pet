@@ -8,7 +8,11 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.util.*;
+
+import org.springframework.beans.factory.annotation.Value;
 
 @Service
 @RequiredArgsConstructor
@@ -18,9 +22,30 @@ public class AdminAccountService {
     private final UserMapper userMapper;
     private final JwtUtil jwtUtil;
 
+    @Value("${evpet.admin.username:}")
+    private String adminUsername;
+
+    @Value("${evpet.admin.password:}")
+    private String adminPassword;
+
+    /**
+     * 管理员登录：凭据来自环境变量 EVPET_ADMIN_USERNAME / EVPET_ADMIN_PASSWORD
+     * （application.yml 的 evpet.admin.*），未配置时登录通道关闭。
+     * 原先硬编码 admin/admin123 已移除。
+     */
     public Map<String, Object> login(String username, String password) {
-        // TODO: 替换为数据库管理员表查询
-        if ("admin".equals(username) && "admin123".equals(password)) {
+        String configuredUser = adminUsername;
+        String configuredPassword = adminPassword;
+        if (configuredUser == null || configuredUser.isBlank()
+                || configuredPassword == null || configuredPassword.isBlank()) {
+            log.warn("管理端登录未启用：请配置 EVPET_ADMIN_USERNAME / EVPET_ADMIN_PASSWORD");
+            return null;
+        }
+        boolean userOk = MessageDigest.isEqual(
+                configuredUser.getBytes(StandardCharsets.UTF_8), String.valueOf(username).getBytes(StandardCharsets.UTF_8));
+        boolean passOk = MessageDigest.isEqual(
+                configuredPassword.getBytes(StandardCharsets.UTF_8), String.valueOf(password).getBytes(StandardCharsets.UTF_8));
+        if (userOk && passOk) {
             String token = jwtUtil.generateToken(0L);
             Map<String, Object> data = new HashMap<>();
             data.put("token", token);

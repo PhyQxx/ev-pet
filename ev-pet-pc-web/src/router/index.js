@@ -8,6 +8,12 @@ const routes = [
     component: () => import('../views/login/Login.vue')
   },
   {
+    // SSO 回跳页：解析 URL fragment 中的登录数据后进入首页
+    path: '/sso/callback',
+    name: 'SsoCallback',
+    component: () => import('../views/login/SsoCallback.vue')
+  },
+  {
     path: '/',
     component: Layout,
     children: [
@@ -78,7 +84,7 @@ const router = createRouter({
 
 router.beforeEach((to, from, next) => {
   const token = localStorage.getItem('token')
-  if (to.path !== '/login' && !token) {
+  if (to.path !== '/login' && to.path !== '/sso/callback' && !token) {
     next('/login')
   } else {
     next()
