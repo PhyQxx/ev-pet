@@ -1,6 +1,6 @@
 <template>
   <div class="admin-page">
-    <div class="page-title">🛒 商品管理</div>
+    <div class="page-title"><GardenIcon name="shop" /> 商品管理</div>
     <div class="page-sub">管理商店道具、服装、礼包的上架与定价</div>
 
     <!-- Toolbar -->
@@ -21,7 +21,7 @@
             <el-option label="已下架" value="0" />
           </el-select>
         </div>
-        <button class="btn btn-primary" @click="openAddModal">+ 添加商品</button>
+        <button class="btn btn-primary" @click="openAddModal"><GardenIcon name="plus" /> 添加商品</button>
       </div>
     </div>
 
@@ -44,10 +44,10 @@
             <tr v-for="item in filteredItems" :key="item.id">
               <td>
                 <div style="display:flex;align-items:center;gap:8px;">
-                  <span style="font-size:22px;">{{ item.icon }}</span>
+                  <span style="font-size:22px;"><GardenIcon :name="item.icon" /></span>
                   <div>
                     <div style="font-weight:600;">{{ item.name }}</div>
-                    <div style="font-size:11px;color:#A898B8;">{{ item.desc }}</div>
+                    <div style="font-size:11px;color:#6b7b71;">{{ item.desc }}</div>
                   </div>
                 </div>
               </td>
@@ -55,12 +55,12 @@
               <td>
                 <span v-if="item.currency === 'coin'">🪙 {{ item.price }}</span>
                 <span v-else-if="item.currency === 'gem'">💎 {{ item.price }}</span>
-                <span v-else style="color:#D4A000;font-weight:600;">¥{{ item.price }}</span>
+                <span v-else style="color:#926020;font-weight:600;">¥{{ item.price }}</span>
               </td>
               <td>{{ item.sales.toLocaleString() }}</td>
               <td>
-                <span v-if="item.stock === -1" style="color:#A898B8;">无限</span>
-                <span v-else-if="item.stock === 0" style="color:#FF6B6B;">售罄</span>
+                <span v-if="item.stock === -1" style="color:#6b7b71;">无限</span>
+                <span v-else-if="item.stock === 0" style="color:#ac3d42;">售罄</span>
                 <span v-else>{{ item.stock }}</span>
               </td>
               <td>
@@ -70,7 +70,7 @@
               </td>
               <td>
                 <span class="action-link" @click="openEditModal(item)">编辑</span>
-                <span class="action-link" :style="{ color: item.status === 1 ? '#FF6B6B' : '#3BAF5D' }" @click="toggleStatus(item)">
+                <span class="action-link" :style="{ color: item.status === 1 ? '#ac3d42' : '#27724e' }" @click="toggleStatus(item)">
                   {{ item.status === 1 ? '下架' : '上架' }}
                 </span>
               </td>

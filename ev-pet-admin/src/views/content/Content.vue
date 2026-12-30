@@ -1,20 +1,21 @@
 <template>
   <div class="admin-page">
-    <div class="page-title">📝 内容审核</div>
+    <div class="page-title"><GardenIcon name="document" /> 内容审核</div>
     <div class="page-sub">监控用户生成内容（UGC）· 宠物的名字、动态、聊天内容</div>
 
     <!-- Tab Filters -->
     <div class="card" style="margin-bottom:20px;">
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-        <div
+        <button type="button"
           v-for="tab in tabs"
           :key="tab.value"
           :class="['tab-item', { active: activeTab === tab.value }]"
           @click="activeTab = tab.value"
+          :aria-pressed="activeTab === tab.value"
         >
-          {{ tab.icon }} {{ tab.label }}
-        </div>
-        <button class="btn" style="margin-left:auto;">📤 导出记录</button>
+          <GardenIcon :name="tab.icon" /> {{ tab.label }}
+        </button>
+        <button class="btn" style="margin-left:auto;"><GardenIcon name="export" /> 导出记录</button>
       </div>
     </div>
 
@@ -24,24 +25,24 @@
         <!-- Pending Items -->
         <template v-if="activeTab === 'pending'">
           <div v-for="item in pendingList" :key="item.id" class="review-card">
-            <div class="review-icon">{{ item.icon }}</div>
+            <div class="review-icon"><GardenIcon :name="item.icon" /></div>
             <div class="review-body">
               <div class="review-title">{{ item.title }}</div>
               <div class="review-content">用户「<b>{{ item.userName }}</b>」的{{ item.target }}为「<b>{{ item.violation }}</b>」，{{ item.reason }}</div>
               <div class="review-meta">ID: {{ item.userId }} · {{ item.time }}</div>
             </div>
             <div class="review-actions">
-              <button class="btn btn-sm" style="background:#F0FFF5;color:#3BAF5D;border-color:#B8F1CC;" @click="approve(item)">✅ 通过</button>
-              <button class="btn btn-sm btn-danger" @click="reject(item)">❌ 驳回</button>
+              <button class="btn btn-sm" style="background:#e4f0df;color:#27724e;border-color:#d4e9d3;" @click="approve(item)"><GardenIcon name="check" /> 通过</button>
+              <button class="btn btn-sm btn-danger" @click="reject(item)"><GardenIcon name="close" /> 驳回</button>
             </div>
           </div>
-          <div v-if="pendingList.length === 0" style="text-align:center;padding:40px;color:#A898B8;">暂无待审核内容</div>
+          <div v-if="pendingList.length === 0" style="text-align:center;padding:40px;color:#6b7b71;">暂无待审核内容</div>
         </template>
 
         <!-- Approved Items -->
         <template v-if="activeTab === 'approved'">
           <div v-for="item in approvedList" :key="item.id" class="review-card approved">
-            <div class="review-icon">✅</div>
+            <div class="review-icon"><GardenIcon name="check" /></div>
             <div class="review-body">
               <div class="review-title">{{ item.title }}</div>
               <div class="review-content">用户「<b>{{ item.userName }}</b>」{{ item.content }}</div>
@@ -49,13 +50,13 @@
             </div>
             <div class="review-meta" style="margin-left:auto;">{{ item.reviewTime }}</div>
           </div>
-          <div v-if="approvedList.length === 0" style="text-align:center;padding:40px;color:#A898B8;">暂无已通过内容</div>
+          <div v-if="approvedList.length === 0" style="text-align:center;padding:40px;color:#6b7b71;">暂无已通过内容</div>
         </template>
 
         <!-- Rejected Items -->
         <template v-if="activeTab === 'rejected'">
           <div v-for="item in rejectedList" :key="item.id" class="review-card rejected">
-            <div class="review-icon">❌</div>
+            <div class="review-icon"><GardenIcon name="close" /></div>
             <div class="review-body">
               <div class="review-title">{{ item.title }}</div>
               <div class="review-content">用户「<b>{{ item.userName }}</b>」{{ item.content }}</div>
@@ -65,7 +66,7 @@
               <div class="review-reason">违规原因：{{ item.reason }}</div>
             </div>
           </div>
-          <div v-if="rejectedList.length === 0" style="text-align:center;padding:40px;color:#A898B8;">暂无已驳回内容</div>
+          <div v-if="rejectedList.length === 0" style="text-align:center;padding:40px;color:#6b7b71;">暂无已驳回内容</div>
         </template>
       </div>
     </div>
@@ -204,19 +205,19 @@ watch(activeTab, () => {
   padding: 7px 14px;
   border-radius: 10px;
   cursor: pointer;
-  border: 1px solid #EDE4FF;
+  border: 1px solid #e3e9db;
   background: #fff;
-  color: #7A6B8A;
+  color: #6b7b71;
   transition: all 0.2s;
 }
 .tab-item.active {
-  background: #FF6B6B;
+  background: var(--ev-primary);
   color: #fff;
-  border-color: #FF6B6B;
+  border-color: var(--ev-primary);
 }
 .tab-item:hover:not(.active) {
-  border-color: #D5AAFF;
-  color: #D5AAFF;
+  border-color: #367d62;
+  color: #367d62;
 }
 
 .review-card {
@@ -224,26 +225,26 @@ watch(activeTab, () => {
   align-items: center;
   gap: 12px;
   padding: 14px;
-  background: #FFF5F5;
-  border-radius: 14px;
-  border: 1px solid #FFE5E5;
+  background: #fcf6e9;
+  border-radius: 12px;
+  border: 1px solid #eddab9;
 }
 .review-card.approved {
-  background: #F0FFF5;
-  border-color: #B8F1CC;
+  background: #e4f0df;
+  border-color: #d4e9d3;
 }
 .review-card.rejected {
-  background: #FFF0F0;
-  border-color: #FFE5E5;
+  background: #fcebea;
+  border-color: #efd7d4;
 }
 
 .review-icon { font-size: 28px; flex-shrink: 0; }
 
 .review-body { flex: 1; }
 .review-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
-.review-content { font-size: 13px; color: #7A6B8A; }
-.review-meta { font-size: 11px; color: #A898B8; margin-top: 4px; }
-.review-reason { font-size: 12px; color: #FF6B6B; margin-top: 4px; }
+.review-content { font-size: 13px; color: #6b7b71; }
+.review-meta { font-size: 11px; color: #6b7b71; margin-top: 4px; }
+.review-reason { font-size: 12px; color: #ac3d42; margin-top: 4px; }
 
 .review-actions { display: flex; flex-direction: column; gap: 6px; }
 </style>

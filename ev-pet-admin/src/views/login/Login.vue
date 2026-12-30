@@ -2,8 +2,10 @@
   <div class="login-page">
     <div class="login-box">
       <div class="login-header">
-        <span class="logo">🐾</span>
-        <h1>EV Pet 管理后台</h1>
+        <img class="logo" :src="brand" alt="EV Pet">
+        <div class="login-eyebrow">COZY GARDEN · ADMIN</div>
+        <h1>小岛运营后台</h1>
+        <p>欢迎回来，请登录管理你的宠物乐园。</p>
       </div>
       <el-form @submit.prevent="handleLogin">
         <el-form-item>
@@ -20,6 +22,7 @@
 
 <script setup>
 import { ref } from 'vue'
+import brand from '../../assets/brand.svg'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { adminAuth } from '@/api/index.js'
@@ -55,42 +58,14 @@ const handleLogin = async () => {
 </script>
 
 <style scoped>
-.login-page {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, #2C3E50 0%, #34495E 100%);
-}
-
-.login-box {
-  background: white;
-  padding: 48px;
-  border-radius: 16px;
-  width: 400px;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-}
-
-.login-header {
-  text-align: center;
-  margin-bottom: 32px;
-}
-
-.logo {
-  font-size: 60px;
-  display: block;
-  margin-bottom: 16px;
-}
-
-.login-header h1 {
-  font-size: 24px;
-  color: #2C3E50;
-}
-
-.login-btn {
-  width: 100%;
-  height: 48px;
-  border-radius: 8px;
-  font-size: 16px;
-}
+.login-page { min-height: 100dvh; display:flex; align-items:center; justify-content:center; padding: 24px; background: radial-gradient(ellipse at 30% 17%, #e5efdc 0, transparent 52%), radial-gradient(ellipse at 85% 90%, #dce8d3 0, transparent 46%), var(--ev-bg-page); }
+.login-box { background: var(--ev-bg-card); padding: 42px 38px; border: 1px solid var(--ev-border); border-radius: 22px; width: min(420px, 100%); box-shadow: 0 18px 58px #294b3520; }
+.login-header { text-align: center; margin-bottom: 28px; }
+.logo { width: 74px; height: 74px; display: block; margin: 0 auto 15px; }
+.login-eyebrow { font-size: 10px; font-weight: 700; color: var(--ev-primary); letter-spacing: 1.8px; margin-bottom: 7px; }
+.login-header h1 { font-size: 26px; color: var(--ev-text-primary); letter-spacing: -.5px; }
+.login-header p { font-size: 12px; color: var(--ev-text-secondary); margin-top: 6px; }
+.login-btn { width: 100%; height: 46px; border-radius: 9px; font-size: 15px; font-weight: 650; background: var(--ev-primary); border-color: var(--ev-primary); }
+.login-btn:hover { background: var(--ev-primary-dark); border-color: var(--ev-primary-dark); }
+@media (max-width: 480px) { .login-box { padding: 32px 24px; } }
 </style>

@@ -2,7 +2,7 @@
   <view class="achievement-page">
     <!-- Topbar -->
     <view class="topbar">
-      <view class="topbar-title">🏆 成就系统</view>
+      <view class="topbar-title">成就系统</view>
       <view class="topbar-sub">解锁徽章，收集勋章，成为最优秀的宠物主人</view>
     </view>
 
@@ -43,15 +43,15 @@
     <!-- Tabs -->
     <view class="tabs">
       <view class="tab" :class="{ active: currentTab === 'all' }" @click="switchTab('all')">全部</view>
-      <view class="tab" :class="{ active: currentTab === 'care' }" @click="switchTab('care')">🪄 养成</view>
-      <view class="tab" :class="{ active: currentTab === 'social' }" @click="switchTab('social')">💬 互动</view>
-      <view class="tab" :class="{ active: currentTab === 'special' }" @click="switchTab('special')">⭐ 特殊</view>
+      <view class="tab" :class="{ active: currentTab === 'care' }" @click="switchTab('care')">养成</view>
+      <view class="tab" :class="{ active: currentTab === 'social' }" @click="switchTab('social')">互动</view>
+      <view class="tab" :class="{ active: currentTab === 'special' }" @click="switchTab('special')">特殊</view>
     </view>
 
     <view class="content">
       <!-- Medal Wall -->
       <view class="medal-section">
-        <view class="section-title">🏅 勋章墙</view>
+        <view class="section-title">勋章墙</view>
         <view class="medal-grid">
           <view v-for="medal in medalWall" :key="medal.id" class="medal-item" :class="{ locked: medal.status === 'locked' }">
             <text class="medal-emoji">{{ medal.icon }}</text>
@@ -255,7 +255,7 @@ async function onCardClick(item) {
 <style scoped>
 .achievement-page {
   min-height: 100vh;
-  background: #FFF9FB;
+  background: #f7f3eb;
   max-width: 430px;
   margin: 0 auto;
   padding-bottom: 72px;
@@ -263,7 +263,7 @@ async function onCardClick(item) {
 
 /* Topbar */
 .topbar {
-  background: linear-gradient(135deg, #FFB3C6, #D5AAFF);
+  background: #367d62;
   padding: 16px 16px 14px;
   position: sticky;
   top: 0;
@@ -272,7 +272,7 @@ async function onCardClick(item) {
 .topbar-title {
   font-size: 18px;
   font-weight: 700;
-  color: #fff;
+  color: #fffdfa;
   margin-bottom: 2px;
 }
 .topbar-sub {
@@ -285,38 +285,38 @@ async function onCardClick(item) {
   display: flex;
   gap: 10px;
   padding: 12px 16px;
-  background: #fff;
-  border-bottom: 1px solid #F5EEF8;
+  background: #fffdfa;
+  border-bottom: 1px solid #e3e9db;
 }
 .summary-chip {
   flex: 1;
-  background: #FAFAFA;
+  background: #f7f3eb;
   border-radius: 14px;
   padding: 10px 8px;
   text-align: center;
-  border: 1px solid #F5EEF8;
+  border: 1px solid #e3e9db;
 }
 .summary-val {
   font-size: 22px;
   font-weight: 700;
-  color: #4A3F55;
+  color: #283e34;
   margin-bottom: 2px;
 }
 .summary-label {
   font-size: 10px;
-  color: #7A6B8A;
+  color: #6b7b71;
 }
 
 /* Rank Banner */
 .rank-banner {
   margin: 12px 16px;
-  background: linear-gradient(135deg, #FFD166, #FFB3C6);
+  background: linear-gradient(135deg, #e6b35b, #367d62);
   border-radius: 18px;
   padding: 16px 18px;
   display: flex;
   align-items: center;
   gap: 14px;
-  color: #fff;
+  color: #fffdfa;
   position: relative;
   overflow: hidden;
 }
@@ -336,7 +336,7 @@ async function onCardClick(item) {
 .rank-title { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
 .rank-progress-text { font-size: 11px; opacity: 0.9; margin-bottom: 6px; }
 .rank-track { height: 7px; background: rgba(255,255,255,0.3); border-radius: 7px; overflow: hidden; }
-.rank-fill { height: 100%; background: #fff; border-radius: 7px; transition: width 0.8s; }
+.rank-fill { height: 100%; background: #fffdfa; border-radius: 7px; transition: width 0.8s; }
 .rank-next { text-align: center; position: relative; z-index: 1; }
 .rank-next-emoji { font-size: 28px; display: block; margin-bottom: 2px; }
 .rank-next-label { font-size: 10px; opacity: 0.85; }
@@ -355,15 +355,15 @@ async function onCardClick(item) {
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  border: 1px solid #EDE4FF;
-  background: #fff;
-  color: #7A6B8A;
+  border: 1px solid #e4f0df;
+  background: #fffdfa;
+  color: #6b7b71;
   transition: all 0.2s;
 }
 .tab.active {
-  background: #D5AAFF;
-  color: #fff;
-  border-color: #D5AAFF;
+  background: #367d62;
+  color: #fffdfa;
+  border-color: #367d62;
 }
 
 /* Content */
@@ -376,7 +376,7 @@ async function onCardClick(item) {
 .section-title {
   font-size: 14px;
   font-weight: 700;
-  color: #4A3F55;
+  color: #283e34;
   margin-bottom: 10px;
 }
 .medal-grid {
@@ -385,34 +385,34 @@ async function onCardClick(item) {
   gap: 10px;
 }
 .medal-item {
-  background: #fff;
+  background: #fffdfa;
   border-radius: 16px;
   padding: 12px 8px;
   text-align: center;
-  border: 1px solid #F5EEF8;
+  border: 1px solid #e3e9db;
 }
 .medal-item.locked { opacity: 0.45; }
 .medal-emoji { font-size: 30px; margin-bottom: 5px; display: block; }
-.medal-name { font-size: 10px; font-weight: 600; color: #4A3F55; margin-bottom: 1px; }
-.medal-count { font-size: 9px; color: #7A6B8A; }
+.medal-name { font-size: 10px; font-weight: 600; color: #283e34; margin-bottom: 1px; }
+.medal-count { font-size: 9px; color: #6b7b71; }
 
 /* Achievement Card */
 .ach-card {
-  background: #fff;
+  background: #fffdfa;
   border-radius: 18px;
   padding: 14px;
   margin-bottom: 10px;
   display: flex;
   align-items: center;
   gap: 12px;
-  box-shadow: 0 2px 8px rgba(180,150,200,0.06);
-  border: 1px solid #F5EEF8;
+  box-shadow: 0 2px 8px rgba(40,62,52,0.06);
+  border: 1px solid #e3e9db;
   transition: all 0.2s;
   cursor: pointer;
 }
 .ach-card:active { transform: scale(0.98); }
-.ach-card.completed { border-color: #FFD166; background: linear-gradient(180deg, #FFFBEF 0%, #fff 70%); }
-.ach-card.in-progress { border-color: #A8D8EA; }
+.ach-card.completed { border-color: #e6b35b; background: linear-gradient(180deg, #fff5da 0%, #fffdfa 70%); }
+.ach-card.in-progress { border-color: #73b3bf; }
 .ach-card.locked { opacity: 0.6; }
 .ach-icon {
   width: 48px;
@@ -425,13 +425,13 @@ async function onCardClick(item) {
 }
 .ach-icon-emoji { font-size: 26px; }
 .ach-info { flex: 1; }
-.ach-name { font-size: 13px; font-weight: 700; color: #4A3F55; margin-bottom: 2px; }
-.ach-desc { font-size: 10px; color: #7A6B8A; margin-bottom: 5px; }
-.ach-progress { height: 5px; background: #F0EDF5; border-radius: 5px; overflow: hidden; margin-bottom: 3px; }
+.ach-name { font-size: 13px; font-weight: 700; color: #283e34; margin-bottom: 2px; }
+.ach-desc { font-size: 10px; color: #6b7b71; margin-bottom: 5px; }
+.ach-progress { height: 5px; background: #e3e9db; border-radius: 5px; overflow: hidden; margin-bottom: 3px; }
 .ach-progress-fill { height: 100%; border-radius: 5px; transition: width 0.8s; }
-.ach-progress-text { font-size: 10px; color: #7A6B8A; }
+.ach-progress-text { font-size: 10px; color: #6b7b71; }
 .ach-right { text-align: center; flex-shrink: 0; }
-.ach-reward { font-size: 13px; font-weight: 700; color: #4A3F55; margin-bottom: 4px; }
+.ach-reward { font-size: 13px; font-weight: 700; color: #283e34; margin-bottom: 4px; }
 .ach-status {
   font-size: 10px;
   padding: 3px 9px;
@@ -439,7 +439,13 @@ async function onCardClick(item) {
   font-weight: 600;
   display: inline-block;
 }
-.ach-status.done { background: #F0FFF5; color: #3BAF5D; }
-.ach-status.active { background: #F0F8FF; color: #4A90D9; }
-.ach-status.lock { background: #F0EDF5; color: #A898B8; }
+.ach-status.done { background: #e4f0df; color: #367d62; }
+.ach-status.active { background: #e5f0f3; color: #427b88; }
+.ach-status.lock { background: #e3e9db; color: #68786d; }
+
+/* 治愈小岛：统一功能图标尺寸、宠物插画和触控反馈。 */
+.ev-icon { width: 22px; height: 22px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+.ev-pet-art { width: 100%; height: 100%; display: block; }
+.ev-brand-art { width: 146rpx; height: 146rpx; display: block; }
+.rank-banner { background:#367d62; } .summary-bar { background:#fffdfa; }
 </style>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 340" fill="none" role="img" aria-label="原创小狐狸小福">
+ <defs><linearGradient id="fur1" x1="100" y1="10" x2="335" y2="305" gradientUnits="userSpaceOnUse"><stop stop-color="#ffbf75"/><stop offset="1" stop-color="#ef9050"/></linearGradient>
+ <linearGradient id="tail1" x1="290" y1="220" x2="410" y2="130" gradientUnits="userSpaceOnUse"><stop stop-color="#ef9050"/><stop offset="1" stop-color="#ffbf75"/></linearGradient></defs>
+ <ellipse cx="220" cy="300" rx="147" ry="19" fill="#648c58" opacity=".28"/>
+ <path d="M289 246q100 19 119-87 36 78-14 119-44 35-101 4" fill="url(#tail1)" stroke="#b5744a" stroke-width="3.2" stroke-linejoin="round"/>
+ <path d="M408 159q36 78-14 119l-26 12q14-34 4-54 28-26 36-77Z" fill="#fff3d9"/>
+ <path d="M172 205q-30 32-27 71 0 21 31 22 44 8 44-14 6 24 46 14 30-3 30-24 1-39-32-70Z" fill="url(#fur1)" stroke="#b5744a" stroke-width="3.2"/>
+ <ellipse cx="220" cy="257" rx="42" ry="38" fill="#fff3d9"/><path d="M162 272q8 11 23 9m70 0q16 2 23-9" stroke="#b5744a" stroke-width="2.8" stroke-linecap="round"/>
+ <path d="M99 112 93 27q0-8 8-4 40 16 77 60 23-9 42-9t42 9q36-44 77-60 8-4 8 4l-6 85q20 23 21 57 0 82-142 82T78 169q1-34 21-57Z" fill="url(#fur1)" stroke="#b5744a" stroke-width="3.4" stroke-linejoin="round"/>
+ <path d="m109 43 7 64 45-21q-26-30-52-43Zm222 0-7 64-45-21q26-30 52-43Z" fill="#f3a3a2"/>
+ <path d="M84 152q64 3 136 66 72-63 136-66 7 11 6 23 0 75-142 75T78 175q-1-12 6-23Z" fill="#fff3d9"/>
+ <ellipse cx="166" cy="161" rx="10" ry="13" fill="#2d313b"/><ellipse cx="274" cy="161" rx="10" ry="13" fill="#2d313b"/><circle cx="163" cy="157" r="3.2" fill="#fff"/><circle cx="271" cy="157" r="3.2" fill="#fff"/>
+ <ellipse cx="137" cy="190" rx="17" ry="8" fill="#f2a09b" opacity=".7"/><ellipse cx="303" cy="190" rx="17" ry="8" fill="#f2a09b" opacity=".7"/>
+ <path d="M210 192q10-7 20 0 0 8-10 10-10-2-10-10Z" fill="#3f3540"/><path d="M220 202q0 9-11 8m11-8q0 9 11 8" stroke="#3f3540" stroke-width="2.8" stroke-linecap="round"/>
+ <path d="M183 239q37 13 74 0l-10 18h-54z" fill="#5b9a78" stroke="#b5744a" stroke-width="2.1"/><path d="m237 253 14 25-20-4-4-20" fill="#5b9a78" stroke="#b5744a" stroke-width="2.1"/>
+ <path d="m220 247 2 4 5 .7-3.5 3.4.8 4.8-4.3-2.2-4.3 2.2.8-4.8-3.5-3.4 5-.7z" fill="#fff6cb"/>
+ </svg>

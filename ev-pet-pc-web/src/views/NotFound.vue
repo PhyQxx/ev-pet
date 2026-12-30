@@ -18,7 +18,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #FFF5F5 0%, #FFF0F5 100%);
+  background: linear-gradient(135deg, #FFF5F5 0%, #f9eee1 100%);
 }
 
 .not-found-content {
@@ -33,20 +33,20 @@
 
 h1 {
   font-size: 72px;
-  color: #FFB3C6;
+  color: #367d62;
   margin: 0 0 16px;
 }
 
 p {
   font-size: 20px;
-  color: #7A6B8A;
+  color: #56695d;
   margin: 0 0 32px;
 }
 
 .back-btn {
   display: inline-block;
   padding: 12px 32px;
-  background: linear-gradient(135deg, #FFB3C6 0%, #FF8FAB 100%);
+  background: linear-gradient(135deg, #367d62 0%, #255b46 100%);
   color: white;
   border-radius: 24px;
   text-decoration: none;

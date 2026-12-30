@@ -14,14 +14,14 @@
         </div>
       </div>
       <div class="stat-card">
-        <div class="stat-icon">⭐</div>
+        <div class="stat-icon"><EvIcon name="star" /></div>
         <div class="stat-info">
           <div class="stat-num">{{ mutationCount }}</div>
           <div class="stat-label">变异宠物</div>
         </div>
       </div>
       <div class="stat-card">
-        <div class="stat-icon">💰</div>
+        <div class="stat-icon"><EvIcon name="coin" /></div>
         <div class="stat-info">
           <div class="stat-num">{{ totalValue }}</div>
           <div class="stat-label">宠物总价值</div>
@@ -47,6 +47,7 @@
 </template>
 
 <script setup>
+import EvIcon from "../../components/EvIcon.vue"
 import { ref, computed, onMounted } from 'vue'
 import { useUserStore } from '../../store'
 import { pet as petApi } from '../../api'
@@ -107,25 +108,25 @@ onMounted(async () => {
 .pets-page { padding: 0; }
 .page-header { margin-bottom: 24px; }
 .page-header h2 { font-size: 20px; font-weight: 600; margin: 0 0 4px 0; }
-.page-sub { font-size: 13px; color: var(--text-secondary, #7A6B8A); margin: 0; }
+.page-sub { font-size: 13px; color: var(--text-secondary, #56695d); margin: 0; }
 .stats-row { display: flex; gap: 16px; margin-bottom: 24px; }
-.stat-card { flex: 1; background: #FAF8FF; border-radius: 16px; padding: 16px 20px; display: flex; align-items: center; gap: 14px; border: 1px solid #F0E8F8; }
+.stat-card { flex: 1; background: #f5f7ee; border-radius: 16px; padding: 16px 20px; display: flex; align-items: center; gap: 14px; border: 1px solid #e3e9db; }
 .stat-icon { font-size: 32px; }
 .stat-num { font-size: 22px; font-weight: 700; }
-.stat-label { font-size: 12px; color: var(--text-secondary, #7A6B8A); }
+.stat-label { font-size: 12px; color: var(--text-secondary, #56695d); }
 .pets-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.pet-card { background: #fff; border-radius: 16px; padding: 20px; border: 1px solid #F0E8F8; display: flex; flex-direction: column; align-items: center; gap: 12px; transition: all 0.2s; }
-.pet-card:hover { box-shadow: 0 4px 16px rgba(180,150,200,0.12); }
-.pet-card.mutation { background: linear-gradient(135deg, #FFF9E6, #FFF0F5); border-color: #FFE5A0; }
-.pet-avatar { font-size: 48px; width: 80px; height: 80px; background: #F5F0FF; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.pet-card { background: #fff; border-radius: 16px; padding: 20px; border: 1px solid #e3e9db; display: flex; flex-direction: column; align-items: center; gap: 12px; transition: all 0.2s; }
+.pet-card:hover { box-shadow: 0 4px 16px rgba(40,62,52,0.12); }
+.pet-card.mutation { background: linear-gradient(135deg, #FFF9E6, #f9eee1); border-color: #f7dfaa; }
+.pet-avatar { font-size: 48px; width: 80px; height: 80px; background: #edf3e6; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
 .pet-info { width: 100%; text-align: center; }
 .pet-info h4 { font-size: 16px; font-weight: 600; margin: 0 0 8px 0; }
 .pet-status { display: flex; gap: 8px; justify-content: center; margin-bottom: 6px; }
-.pet-level { background: linear-gradient(135deg, #FFB3C6, #D5AAFF); color: #fff; font-size: 12px; padding: 2px 8px; border-radius: 10px; font-weight: 600; }
+.pet-level { background: linear-gradient(135deg, #367d62, #a1bfa2); color: #fff; font-size: 12px; padding: 2px 8px; border-radius: 10px; font-weight: 600; }
 .pet-state { font-size: 12px; padding: 2px 8px; border-radius: 10px; }
-.pet-state.normal { background: #B8F1CC; color: #2e7d32; }
-.pet-state.happy { background: #B8F1CC; color: #2e7d32; }
+.pet-state.normal { background: #b8dfbe; color: #2e7d32; }
+.pet-state.happy { background: #b8dfbe; color: #2e7d32; }
 .pet-state.low { background: #FFE5E5; color: #c62828; }
-.pet-state.mutation { background: #FFE5A0; color: #7d4e00; }
-.pet-mood, .pet-hunger { font-size: 12px; color: var(--text-secondary, #7A6B8A); }
+.pet-state.mutation { background: #f7dfaa; color: #7d4e00; }
+.pet-mood, .pet-hunger { font-size: 12px; color: var(--text-secondary, #56695d); }
 </style>

@@ -10,7 +10,7 @@
     <!-- Logo区域 -->
     <view class="logo-section">
       <view class="pet-avatar">
-        <text class="pet-emoji">🐾</text>
+        <image class="ev-brand-art" src="/static/ui/brand.png" mode="aspectFit" />
       </view>
       <text class="app-title">EV Pet</text>
       <text class="app-subtitle">AI虚拟宠物养成</text>
@@ -22,13 +22,13 @@
       
       <!-- 微信登录 -->
       <button class="login-btn wechat-btn" @click="wechatLogin">
-        <text class="btn-icon">📱</text>
+        <view class="btn-icon"><image class="ev-icon" src="/static/ui/chat.png" mode="aspectFit" /></view>
         <text class="btn-text">微信登录</text>
       </button>
       
       <!-- 手机号登录 -->
       <button class="login-btn phone-btn" @click="showPhoneLogin = true">
-        <text class="btn-icon">📞</text>
+        <view class="btn-icon"><image class="ev-icon" src="/static/ui/chat.png" mode="aspectFit" /></view>
         <text class="btn-text">手机号登录</text>
       </button>
       
@@ -201,7 +201,7 @@ export default {
 <style scoped>
 .login-container {
   min-height: 100vh;
-  background: linear-gradient(135deg, #FFD5E5 0%, #D5AAFF 50%, #A8D8EA 100%);
+  background: linear-gradient(135deg, #e4f0df 0%, #367d62 50%, #73b3bf 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -225,7 +225,7 @@ export default {
 .circle-1 {
   width: 300rpx;
   height: 300rpx;
-  background: #FFB3C6;
+  background: #367d62;
   top: -100rpx;
   right: -100rpx;
 }
@@ -233,7 +233,7 @@ export default {
 .circle-2 {
   width: 200rpx;
   height: 200rpx;
-  background: #D5AAFF;
+  background: #367d62;
   bottom: 200rpx;
   left: -80rpx;
 }
@@ -241,7 +241,7 @@ export default {
 .circle-3 {
   width: 150rpx;
   height: 150rpx;
-  background: #A8D8EA;
+  background: #73b3bf;
   bottom: 100rpx;
   right: 50rpx;
 }
@@ -256,12 +256,12 @@ export default {
 .pet-avatar {
   width: 180rpx;
   height: 180rpx;
-  background: linear-gradient(135deg, #FFB3C6 0%, #D5AAFF 100%);
+  background: linear-gradient(135deg, #367d62 0%, #367d62 100%);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 20rpx 40rpx rgba(213, 170, 255, 0.4);
+  box-shadow: 0 20rpx 40rpx rgba(54,125,98, 0.4);
 }
 
 .pet-emoji {
@@ -271,7 +271,7 @@ export default {
 .app-title {
   font-size: 56rpx;
   font-weight: 700;
-  color: #FFFFFF;
+  color: #fffdfa;
   margin-top: 30rpx;
   text-shadow: 0 4rpx 8rpx rgba(0, 0, 0, 0.1);
 }
@@ -292,7 +292,7 @@ export default {
 
 .welcome-text {
   font-size: 32rpx;
-  color: #FFFFFF;
+  color: #fffdfa;
   margin-bottom: 60rpx;
   font-weight: 500;
 }
@@ -311,12 +311,12 @@ export default {
 
 .wechat-btn {
   background: #07C160;
-  color: #FFFFFF;
+  color: #fffdfa;
 }
 
 .phone-btn {
-  background: #FFFFFF;
-  color: #4A3F55;
+  background: #fffdfa;
+  color: #283e34;
 }
 
 .btn-icon {
@@ -351,7 +351,7 @@ export default {
 
 .link {
   font-size: 22rpx;
-  color: #FFFFFF;
+  color: #fffdfa;
   text-decoration: underline;
 }
 
@@ -371,7 +371,7 @@ export default {
 
 .phone-panel {
   width: 100%;
-  background: #FFFFFF;
+  background: #fffdfa;
   border-radius: 40rpx 40rpx 0 0;
   padding: 60rpx 40rpx;
   display: flex;
@@ -382,7 +382,7 @@ export default {
 .panel-title {
   font-size: 36rpx;
   font-weight: 600;
-  color: #4A3F55;
+  color: #283e34;
   margin-bottom: 50rpx;
 }
 
@@ -394,7 +394,7 @@ export default {
 .phone-input, .verify-input {
   width: 100%;
   height: 96rpx;
-  background: #F8F8F8;
+  background: #f7f3eb;
   border-radius: 20rpx;
   padding: 0 30rpx;
   font-size: 30rpx;
@@ -412,9 +412,9 @@ export default {
 .send-code-btn {
   width: 240rpx;
   height: 96rpx;
-  background: linear-gradient(135deg, #FFB3C6 0%, #D5AAFF 100%);
+  background: linear-gradient(135deg, #367d62 0%, #367d62 100%);
   border-radius: 20rpx;
-  color: #FFFFFF;
+  color: #fffdfa;
   font-size: 26rpx;
   display: flex;
   align-items: center;
@@ -425,9 +425,9 @@ export default {
 .confirm-btn {
   width: 100%;
   height: 96rpx;
-  background: linear-gradient(135deg, #FFB3C6 0%, #D5AAFF 100%);
+  background: linear-gradient(135deg, #367d62 0%, #367d62 100%);
   border-radius: 48rpx;
-  color: #FFFFFF;
+  color: #fffdfa;
   font-size: 32rpx;
   font-weight: 500;
   margin-top: 20rpx;
@@ -437,8 +437,19 @@ export default {
 .cancel-btn {
   background: transparent;
   border: none;
-  color: #A898B8;
+  color: #68786d;
   font-size: 28rpx;
   margin-top: 20rpx;
 }
+
+/* 治愈小岛：统一功能图标尺寸、宠物插画和触控反馈。 */
+.ev-icon { width: 22px; height: 22px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+.ev-pet-art { width: 100%; height: 100%; display: block; }
+.ev-brand-art { width: 146rpx; height: 146rpx; display: block; }
+.login-container { background:linear-gradient(180deg,#d9edce,#f7f3eb 65%); } .logo-section { margin-top:140rpx; } .pet-avatar { background:transparent; box-shadow:none; border-radius:0; width:180rpx;height:180rpx; } .ev-brand-art { width:180rpx;height:180rpx; } .app-title,.welcome-text { color:#283e34; text-shadow:none; } .app-subtitle,.guest-text { color:#6b7b71; } .login-section { width: min(600rpx, 88%); margin-top:68rpx; } .phone-btn { border:1px solid #e3e9db; } .btn-icon .ev-icon { width:22px;height:22px; } .agreement { color:#6b7b71; }
+
+.agreement-text { color:#6b7b71; }
+.agreement .link { color:#367d62; }
+.wechat-btn { background:#367d62; }
+.wechat-btn .btn-icon { display:flex; align-items:center; justify-content:center; width:29px;height:29px;background:#e4f0df;border-radius:8px; }
 </style>

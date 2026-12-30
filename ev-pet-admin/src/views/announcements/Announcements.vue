@@ -1,12 +1,12 @@
 <template>
   <div class="admin-page">
-    <div class="page-title">📢 公告管理</div>
+    <div class="page-title"><GardenIcon name="announce" /> 公告管理</div>
     <div class="page-sub">创建、编辑全端推送公告与弹窗</div>
 
     <!-- Toolbar -->
     <div class="card" style="margin-bottom:20px;">
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-        <button class="btn btn-primary" @click="openAddModal">+ 创建公告</button>
+        <button class="btn btn-primary" @click="openAddModal"><GardenIcon name="plus" /> 创建公告</button>
         <el-select v-model="typeFilter" placeholder="全部类型" style="width:130px;" clearable @change="loadData">
           <el-option label="全部类型" value="" />
           <el-option label="系统公告" value="system" />
@@ -20,7 +20,7 @@
     <div class="card">
       <div style="display:flex;flex-direction:column;gap:12px;">
         <div v-for="item in filteredList" :key="item.id" class="announce-item">
-          <div class="announce-icon" :style="{ background: item.iconBg }">{{ item.icon }}</div>
+          <div class="announce-icon" :style="{ background: item.iconBg }"><GardenIcon :name="item.icon" /></div>
           <div class="announce-body">
             <div class="announce-title">{{ item.title }}</div>
             <div class="announce-meta">{{ item.time }} · {{ item.scope }} · <span :class="['badge', item.statusBadge]">{{ item.statusText }}</span></div>
@@ -30,7 +30,7 @@
             <button class="btn btn-sm btn-danger" @click="withdraw(item)" v-if="item.statusText === '已发布'">撤回</button>
           </div>
         </div>
-        <div v-if="filteredList.length === 0" style="text-align:center;padding:40px;color:#A898B8;">暂无公告</div>
+        <div v-if="filteredList.length === 0" style="text-align:center;padding:40px;color:#6b7b71;">暂无公告</div>
       </div>
     </div>
 
@@ -64,7 +64,7 @@
       <div class="form-item">
         <div class="form-label">推送时间</div>
         <el-date-picker v-model="form.publishTime" type="datetime" placeholder="选择发布时间" style="width:100%;" clearable />
-        <div style="font-size:11px;color:#A898B8;margin-top:4px;">留空则立即发布</div>
+        <div style="font-size:11px;color:#6b7b71;margin-top:4px;">留空则立即发布</div>
       </div>
       <template #footer>
         <button class="btn" @click="showModal = false">取消</button>
@@ -105,7 +105,7 @@ const getIconForType = (type) => {
 }
 
 const getIconBgForType = (type) => {
-  return { system: '#D5AAFF', activity: '#FFD166', maintenance: '#A8D8EA' }[type] || '#D5AAFF'
+  return { system: '#e4f0df', activity: '#f5e5c4', maintenance: '#dce9e4' }[type] || '#e4f0df'
 }
 
 const loadData = async () => {
@@ -219,7 +219,7 @@ onMounted(() => {
   align-items: center;
   gap: 14px;
   padding: 16px;
-  background: #FAFAFA;
+  background: #f5f7ef;
   border-radius: 14px;
 }
 
@@ -236,5 +236,5 @@ onMounted(() => {
 
 .announce-body { flex: 1; }
 .announce-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
-.announce-meta { font-size: 12px; color: #7A6B8A; display: flex; align-items: center; gap: 6px; }
+.announce-meta { font-size: 12px; color: #6b7b71; display: flex; align-items: center; gap: 6px; }
 </style>

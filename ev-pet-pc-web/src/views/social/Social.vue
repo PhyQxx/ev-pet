@@ -4,10 +4,10 @@
     <div class="layout">
       <!-- Left Sidebar: Friends List -->
       <aside class="left-bar">
-        <div class="left-bar-title">👥 我的好友 <span style="font-size:12px;color:#7A6B8A;font-weight:400;">({{ friends.length }})</span></div>
+        <div class="left-bar-title"><EvIcon name="people"/>  我的好友 <span style="font-size:12px;color:#7A6B8A;font-weight:400;">({{ friends.length }})</span></div>
         <div class="search-bar">
           <input v-model="friendSearch" type="text" class="search-input" placeholder="搜索好友...">
-          <button class="search-btn">🔍</button>
+          <button class="search-btn"><EvIcon name="search"/> </button>
         </div>
 
         <template v-for="group in friendGroups" :key="group.label">
@@ -38,14 +38,14 @@
 
       <!-- Main Content -->
       <main class="main-content">
-        <div class="page-title">👥 社交中心</div>
+        <div class="page-title"><EvIcon name="people"/>  社交中心</div>
         <div class="page-sub">探访好友宠物，互赞互动，记录美好时刻</div>
 
         <!-- Page Tabs -->
         <div class="page-tabs">
-          <div class="page-tab" :class="{ active: activeTab === 'friends' }" @click="activeTab = 'friends'">🐾 好友</div>
-          <div class="page-tab" :class="{ active: activeTab === 'photos' }" @click="activeTab = 'photos'">📷 动态</div>
-          <div class="page-tab" :class="{ active: activeTab === 'ranking' }" @click="activeTab = 'ranking'">🏆 排行</div>
+          <div class="page-tab" :class="{ active: activeTab === 'friends' }" @click="activeTab = 'friends'"><EvIcon name="paw"/>  好友</div>
+          <div class="page-tab" :class="{ active: activeTab === 'photos' }" @click="activeTab = 'photos'"><EvIcon name="camera"/>  动态</div>
+          <div class="page-tab" :class="{ active: activeTab === 'ranking' }" @click="activeTab = 'ranking'"><EvIcon name="award"/>  排行</div>
         </div>
 
         <!-- ===== 好友页 ===== -->
@@ -56,7 +56,7 @@
               <div class="invite-title">邀请好友加入</div>
               <div class="invite-desc">双方各获得限定服装一件</div>
             </div>
-            <button class="invite-btn" @click="showAddFriend">📱 邀请</button>
+            <button class="invite-btn" @click="showAddFriend"><EvIcon name="phone"/>  邀请</button>
           </div>
 
           <!-- Friend Requests -->
@@ -105,7 +105,7 @@
                 <button class="pet-action-btn" :class="{ liked: friend.liked }" @click="likePet(friend)">
                   ❤️ {{ friend.likes }}
                 </button>
-                <button class="pet-action-btn primary" @click="photoWithPet(friend)">📷 合照</button>
+                <button class="pet-action-btn primary" @click="photoWithPet(friend)"><EvIcon name="camera"/>  合照</button>
               </div>
             </div>
           </div>
@@ -144,7 +144,7 @@
         <div v-show="activeTab === 'ranking'" class="page">
           <div class="rank-tabs-row">
             <div class="rank-tab" :class="{ active: rankType === 'gold' }" @click="rankType = 'gold'">
-              💰 金币
+              <EvIcon name="coin"/>  金币
             </div>
             <div class="rank-tab" :class="{ active: rankType === 'exp' }" @click="rankType = 'exp'">
               ⭐ 经验
@@ -230,7 +230,7 @@
 
         <!-- Recent Photos -->
         <div class="right-section">
-          <div class="right-section-title">📷 最新动态</div>
+          <div class="right-section-title"><EvIcon name="camera"/>  最新动态</div>
           <div class="mini-photo">
             <div v-for="(photo, idx) in recentPhotos" :key="idx" class="mini-photo-item" :style="{ background: photo.bg }">
               {{ photo.emoji }}
@@ -240,7 +240,7 @@
 
         <!-- Wealth Ranking -->
         <div class="right-section">
-          <div class="right-section-title">💰 财富排行</div>
+          <div class="right-section-title"><EvIcon name="coin"/>  财富排行</div>
           <div class="rank-list">
             <div v-for="(item, idx) in wealthRank" :key="item.id" class="rank-item">
               <div class="rank-num" :class="{ gold: idx === 0, silver: idx === 1, bronze: idx === 2 }">{{ idx + 1 }}</div>
@@ -272,6 +272,7 @@
 </template>
 
 <script setup>
+import EvIcon from "../../components/EvIcon.vue"
 import { ref, computed, onMounted } from 'vue'
 import { ElMessage } from 'element-plus'
 import { useUserStore, usePetStore } from '../../store'
@@ -536,7 +537,7 @@ onMounted(() => {
   padding: 8px 12px;
   border-radius: 10px;
   border: 1px solid $ev-purple-light;
-  background: #FAFAFA;
+  background: #f7f3eb;
   font-size: 12px;
   font-family: inherit;
   color: $ev-text;
@@ -560,7 +561,7 @@ onMounted(() => {
 .friend-section-label {
   font-size: 11px;
   font-weight: 700;
-  color: #A898B8;
+  color: #6b7b71;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin-bottom: 8px;
@@ -579,11 +580,11 @@ onMounted(() => {
 }
 
 .friend-item:hover {
-  background: #F9F5FF;
+  background: #f5f7ed;
 }
 
 .friend-item.active {
-  background: #F9F5FF;
+  background: #f5f7ed;
   border: 1px solid $ev-purple-light;
 }
 
@@ -605,7 +606,7 @@ onMounted(() => {
   right: 0;
   width: 10px;
   height: 10px;
-  background: #B8F1CC;
+  background: #b8dfbe;
   border-radius: 50%;
   border: 2px solid #fff;
 }
@@ -625,7 +626,7 @@ onMounted(() => {
 
 .friend-pet {
   font-size: 11px;
-  color: #7A6B8A;
+  color: #56695d;
 }
 
 .pet-status {
@@ -635,7 +636,7 @@ onMounted(() => {
 }
 
 .status-happy {
-  background: #F0FFF5;
+  background: #edf6e9;
   color: #3BAF5D;
 }
 
@@ -656,7 +657,7 @@ onMounted(() => {
   background: #fff;
   border: 1px dashed $ev-border;
   border-radius: $ev-radius-sm;
-  color: #7A6B8A;
+  color: #56695d;
   font-size: 13px;
   cursor: pointer;
   transition: all 0.2s;
@@ -680,7 +681,7 @@ onMounted(() => {
 
 .page-sub {
   font-size: 13px;
-  color: #7A6B8A;
+  color: #56695d;
   margin-bottom: 20px;
 }
 
@@ -698,7 +699,7 @@ onMounted(() => {
   cursor: pointer;
   border: 1px solid $ev-purple-light;
   background: #fff;
-  color: #7A6B8A;
+  color: #56695d;
   transition: all 0.2s;
 }
 
@@ -714,7 +715,7 @@ onMounted(() => {
 }
 
 .invite-banner {
-  background: linear-gradient(135deg, #FFE5A0, #FFD5E5);
+  background: linear-gradient(135deg, #f7dfaa, #e4f0df);
   border-radius: 18px;
   padding: 20px;
   margin-bottom: 20px;
@@ -741,7 +742,7 @@ onMounted(() => {
 
 .invite-desc {
   font-size: 12px;
-  color: #7A6B8A;
+  color: #56695d;
 }
 
 .invite-btn {
@@ -794,7 +795,7 @@ onMounted(() => {
   align-items: center;
   gap: 12px;
   padding: 12px;
-  background: #FAFAFA;
+  background: #f7f3eb;
   border-radius: 14px;
 }
 
@@ -821,7 +822,7 @@ onMounted(() => {
 
 .req-desc {
   font-size: 12px;
-  color: #7A6B8A;
+  color: #56695d;
 }
 
 .req-actions {
@@ -833,7 +834,7 @@ onMounted(() => {
 .req-accept {
   padding: 7px 14px;
   border-radius: 10px;
-  background: #B8F1CC;
+  background: #b8dfbe;
   color: #2D8A4E;
   font-size: 12px;
   font-weight: 700;
@@ -899,7 +900,7 @@ onMounted(() => {
 
 .pet-level {
   font-size: 10px;
-  background: #F9F5FF;
+  background: #f5f7ed;
   color: $ev-purple;
   padding: 2px 8px;
   border-radius: 10px;
@@ -908,7 +909,7 @@ onMounted(() => {
 
 .pet-type {
   font-size: 11px;
-  color: #7A6B8A;
+  color: #56695d;
 }
 
 .pet-display {
@@ -929,7 +930,7 @@ onMounted(() => {
 
 .pet-display-level {
   font-size: 12px;
-  color: #7A6B8A;
+  color: #56695d;
   margin-top: 2px;
 }
 
@@ -947,7 +948,7 @@ onMounted(() => {
   cursor: pointer;
   border: 1px solid $ev-purple-light;
   background: #fff;
-  color: #7A6B8A;
+  color: #56695d;
   transition: all 0.2s;
   display: flex;
   align-items: center;
@@ -961,20 +962,20 @@ onMounted(() => {
 }
 
 .pet-action-btn.primary {
-  background: linear-gradient(135deg, $ev-primary, $ev-purple);
+  background: linear-gradient(135deg, $ev-primary, #43886a);
   color: #fff;
   border: none;
 }
 
 .pet-action-btn.primary:hover {
   transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(213, 170, 255, 0.3);
+  box-shadow: 0 4px 14px rgba(54, 125, 98, 0.3);
 }
 
 .pet-action-btn.liked {
   background: #FFF0F0;
   color: #FF6B6B;
-  border-color: #FFD5E5;
+  border-color: #e4f0df;
 }
 
 .photo-card {
@@ -1011,7 +1012,7 @@ onMounted(() => {
 
 .photo-user-time {
   font-size: 11px;
-  color: #A898B8;
+  color: #6b7b71;
 }
 
 .photo-image {
@@ -1039,7 +1040,7 @@ onMounted(() => {
 
 .photo-tag {
   padding: 4px 10px;
-  background: #F9F5FF;
+  background: #f5f7ed;
   border-radius: 20px;
   font-size: 11px;
   color: $ev-purple;
@@ -1066,7 +1067,7 @@ onMounted(() => {
   cursor: pointer;
   border: none;
   background: #fff;
-  color: #7A6B8A;
+  color: #56695d;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1075,7 +1076,7 @@ onMounted(() => {
 }
 
 .photo-action-btn:hover {
-  background: #F9F5FF;
+  background: #f5f7ed;
   color: $ev-purple;
 }
 
@@ -1097,14 +1098,14 @@ onMounted(() => {
   cursor: pointer;
   border: 1px solid $ev-purple-light;
   background: #fff;
-  color: #7A6B8A;
+  color: #56695d;
   transition: all 0.2s;
 }
 
 .rank-tab.active {
-  background: #FFD166;
+  background: #e0a751;
   color: $ev-text;
-  border-color: #FFD166;
+  border-color: #e0a751;
 }
 
 .podium {
@@ -1113,7 +1114,7 @@ onMounted(() => {
   justify-content: center;
   gap: 12px;
   padding: 24px 20px;
-  background: linear-gradient(180deg, #FFF9FB, #fff);
+  background: linear-gradient(180deg, #fffdfa, #fff);
   border-bottom: 1px solid $ev-bg;
 }
 
@@ -1148,15 +1149,15 @@ onMounted(() => {
   width: 64px;
   height: 64px;
   font-size: 34px;
-  border: 3px solid #FFD166;
+  border: 3px solid #e0a751;
 }
 
 .podium-item.silver .podium-avatar {
-  border-color: #C9A9FF;
+  border-color: #a1bfa2;
 }
 
 .podium-item.bronze .podium-avatar {
-  border-color: #7EC8D8;
+  border-color: #59a6b6;
 }
 
 .podium-name {
@@ -1166,7 +1167,7 @@ onMounted(() => {
 
 .podium-val {
   font-size: 11px;
-  color: #7A6B8A;
+  color: #56695d;
 }
 
 .podium-item.gold .podium-name {
@@ -1192,7 +1193,7 @@ onMounted(() => {
   text-align: left;
   padding: 8px 0;
   font-size: 11px;
-  color: #A898B8;
+  color: #6b7b71;
   font-weight: 700;
 }
 
@@ -1223,7 +1224,7 @@ onMounted(() => {
 
 .rank-pet {
   font-size: 11px;
-  color: #7A6B8A;
+  color: #56695d;
 }
 
 .rank-gold-val {
@@ -1286,7 +1287,7 @@ onMounted(() => {
   right: 0;
   width: 9px;
   height: 9px;
-  background: #B8F1CC;
+  background: #b8dfbe;
   border-radius: 50%;
   border: 1.5px solid #fff;
 }
@@ -1302,7 +1303,7 @@ onMounted(() => {
 
 .online-status {
   font-size: 11px;
-  color: #7A6B8A;
+  color: #56695d;
 }
 
 .mini-photo {
@@ -1339,7 +1340,7 @@ onMounted(() => {
 }
 
 .rank-item:hover {
-  background: #FAFAFA;
+  background: #f7f3eb;
 }
 
 .rank-num {
@@ -1351,7 +1352,7 @@ onMounted(() => {
 }
 
 .rank-num.gold {
-  color: #FFD166;
+  color: #e0a751;
 }
 
 .rank-num.silver {
@@ -1428,7 +1429,7 @@ onMounted(() => {
 
 .modal-sub {
   font-size: 13px;
-  color: #7A6B8A;
+  color: #56695d;
   text-align: center;
   margin-bottom: 20px;
 }
@@ -1441,7 +1442,7 @@ onMounted(() => {
   font-size: 14px;
   font-family: inherit;
   color: $ev-text;
-  background: #FAFAFA;
+  background: #f7f3eb;
   transition: all 0.2s;
 }
 
@@ -1449,14 +1450,14 @@ onMounted(() => {
   outline: none;
   border-color: $ev-purple;
   background: #fff;
-  box-shadow: 0 0 0 3px rgba(213, 170, 255, 0.1);
+  box-shadow: 0 0 0 3px rgba(54, 125, 98, 0.1);
 }
 
 .modal-start-btn {
   width: 100%;
   padding: 13px;
   border-radius: 16px;
-  background: linear-gradient(135deg, $ev-primary, $ev-purple);
+  background: linear-gradient(135deg, $ev-primary, #43886a);
   color: #fff;
   font-size: 15px;
   font-weight: 700;
@@ -1468,7 +1469,7 @@ onMounted(() => {
   text-align: center;
   margin-top: 10px;
   font-size: 12px;
-  color: #A898B8;
+  color: #6b7b71;
   cursor: pointer;
 }
 

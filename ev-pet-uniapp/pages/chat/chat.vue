@@ -1,8 +1,8 @@
 <template>
   <view class="chat-container">
     <!-- Header -->
-    <header class="header">
-      <view class="pet-mini-avatar">{{ petEmoji }}</view>
+    <view class="header">
+      <view class="pet-mini-avatar"><image class="ev-pet-art" src="/static/ui/fox.png" mode="aspectFit" /></view>
       <view class="header-info">
         <text class="pet-header-name">{{ petInfo?.name || '小福' }}</text>
         <text class="pet-header-status">
@@ -12,20 +12,20 @@
       </view>
       <view class="header-actions">
         <button class="icon-btn" @click="showToast('语音通话')">
-          <text style="font-size:16px;">📞</text>
+          <image class="ev-icon" src="/static/ui/chat.png" mode="aspectFit" />
         </button>
         <button class="icon-btn" @click="showToast('宠物详情')">
-          <text style="font-size:16px;">ℹ️</text>
+          <image class="ev-icon" src="/static/ui/gear.png" mode="aspectFit" />
         </button>
       </view>
-    </header>
+    </view>
 
     <!-- Chat Messages -->
     <scroll-view class="chat-area" scroll-y :scroll-top="scrollTop" scroll-with-animation>
       <view class="msg-date-divider">今天</view>
 
       <view :class="msg.role === 'user' ? 'msg-user' : 'msg-pet'" v-for="(msg, index) in messages" :key="index">
-        <view class="msg-pet-avatar" v-if="msg.role !== 'user'">{{ petEmoji }}</view>
+        <view class="msg-pet-avatar" v-if="msg.role !== 'user'"><image class="ev-pet-art" src="/static/ui/fox.png" mode="aspectFit" /></view>
         <view :class="msg.role === 'user' ? 'msg-user-content' : 'msg-pet-content'">
           <view :class="msg.role === 'user' ? 'msg-bubble-user' : 'msg-bubble-pet'">{{ msg.content }}</view>
           <view class="msg-reaction" v-if="msg.reactions && msg.reactions.length">
@@ -39,7 +39,7 @@
 
       <!-- Typing Indicator -->
       <view class="typing-indicator" v-if="loading">
-        <view class="msg-pet-avatar" style="width:32px;height:32px;font-size:18px;">{{ petEmoji }}</view>
+        <view class="msg-pet-avatar" style="width:32px;height:32px;font-size:18px;"><image class="ev-pet-art" src="/static/ui/fox.png" mode="aspectFit" /></view>
         <view>
           <view class="typing-dots">
             <view class="typing-dot"></view>
@@ -68,7 +68,7 @@
         confirm-type="send"
       ></textarea>
       <button class="send-btn" @click="sendMessage">
-        <text style="font-size:18px;">📤</text>
+        <image class="ev-icon" src="/static/ui/arrow.png" mode="aspectFit" />
       </button>
     </view>
   </view>
@@ -165,18 +165,18 @@ export default {
 
 <style scoped>
 page {
-  --primary: #FFB3C6;
-  --primary-dark: #FF8FAB;
-  --primary-light: #FFD5E5;
-  --secondary: #A8D8EA;
-  --purple: #D5AAFF;
-  --purple-light: #EDE4FF;
-  --yellow: #FFE5A0;
-  --bg: #F5EEF8;
-  --bg-page: #EEE8F5;
-  --text: #4A3F55;
-  --text-secondary: #7A6B8A;
-  --text-muted: #A898B8;
+  --primary: #367d62;
+  --primary-dark: #28664e;
+  --primary-light: #e4f0df;
+  --secondary: #73b3bf;
+  --purple: #367d62;
+  --purple-light: #e4f0df;
+  --yellow: #f4d89b;
+  --bg: #e3e9db;
+  --bg-page: #f7f3eb;
+  --text: #283e34;
+  --text-secondary: #6b7b71;
+  --text-muted: #68786d;
   --radius: 20px;
   --radius-sm: 12px;
   --radius-full: 999px;
@@ -186,7 +186,7 @@ page {
   height: 100vh;
   display: flex;
   flex-direction: column;
-  background: #EEE8F5;
+  background: #f7f3eb;
 }
 
 /* Header */
@@ -205,24 +205,24 @@ page {
 .pet-mini-avatar {
   width: 36px; height: 36px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #FFD5E5, #EDE4FF);
+  background: linear-gradient(135deg, #e4f0df, #e4f0df);
   border: 2px solid white;
   display: flex; align-items: center; justify-content: center;
   font-size: 20px;
-  box-shadow: 0 2px 8px rgba(255,179,198,0.3);
+  box-shadow: 0 2px 8px rgba(54,125,98,0.3);
   flex-shrink: 0;
 }
 .header-info { flex: 1; }
-.pet-header-name { font-size: 15px; font-weight: 700; color: #4A3F55; display: block; }
+.pet-header-name { font-size: 15px; font-weight: 700; color: #283e34; display: block; }
 .pet-header-status {
   font-size: 11px;
-  color: #A898B8;
+  color: #68786d;
   display: flex; align-items: center; gap: 4px;
 }
 .status-dot {
   width: 6px; height: 6px;
   border-radius: 50%;
-  background: #4ECDC4;
+  background: #367d62;
   animation: blinkDot 2s ease-in-out infinite;
 }
 @keyframes blinkDot {
@@ -234,13 +234,13 @@ page {
   width: 34px; height: 34px;
   border-radius: 50%;
   border: none;
-  background: #EEE8F5;
-  color: #7A6B8A;
+  background: #f7f3eb;
+  color: #6b7b71;
   display: flex; align-items: center; justify-content: center;
   cursor: pointer; transition: all 150ms;
   padding: 0;
 }
-.icon-btn:active { transform: scale(0.92); background: #FFD5E5; }
+.icon-btn:active { transform: scale(0.92); background: #e4f0df; }
 .icon-btn svg { width: 16px; height: 16px; }
 
 /* Chat Messages */
@@ -258,7 +258,7 @@ page {
 .msg-date-divider {
   text-align: center;
   font-size: 11px;
-  color: #A898B8;
+  color: #68786d;
   padding: 4px 0;
   position: relative;
 }
@@ -276,7 +276,7 @@ page {
 .msg-pet-avatar {
   width: 32px; height: 32px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #FFD5E5, #EDE4FF);
+  background: linear-gradient(135deg, #e4f0df, #e4f0df);
   border: 1.5px solid white;
   display: flex; align-items: center; justify-content: center;
   font-size: 18px;
@@ -284,13 +284,13 @@ page {
 }
 .msg-pet-content { display: flex; flex-direction: column; gap: 4px; max-width: 75%; }
 .msg-bubble-pet {
-  background: #EDE4FF;
+  background: #e4f0df;
   border-radius: 4px 20px 20px 20px;
   padding: 10px 14px;
   font-size: 14px;
-  color: #4A3F55;
+  color: #283e34;
   line-height: 1.7;
-  box-shadow: 0 2px 8px rgba(80,60,100,0.06);
+  box-shadow: 0 2px 8px rgba(40,62,52,0.06);
   position: relative;
 }
 .msg-bubble-pet::before {
@@ -298,7 +298,7 @@ page {
   position: absolute;
   bottom: 0; left: -6px;
   width: 12px; height: 12px;
-  background: #EDE4FF;
+  background: #e4f0df;
   border-radius: 50%;
 }
 .msg-reaction {
@@ -312,13 +312,13 @@ page {
   border-radius: 999px;
   background: white;
   font-size: 12px;
-  box-shadow: 0 1px 4px rgba(80,60,100,0.08);
-  border: 1px solid rgba(255,179,198,0.3);
+  box-shadow: 0 1px 4px rgba(40,62,52,0.08);
+  border: 1px solid rgba(54,125,98,0.3);
   cursor: pointer;
   transition: all 150ms;
 }
 .reaction-chip .emoji { font-size: 14px; }
-.reaction-chip .count { font-size: 11px; color: #7A6B8A; }
+.reaction-chip .count { font-size: 11px; color: #6b7b71; }
 .reaction-chip:active { transform: scale(0.93); }
 
 .msg-user {
@@ -330,15 +330,15 @@ page {
 }
 .msg-user-content { display: flex; flex-direction: column; gap: 4px; max-width: 75%; align-items: flex-end; }
 .msg-bubble-user {
-  background: linear-gradient(135deg, #FFD5E5, #FFD5E8);
-  border-radius: 20px 4px 20px 20px;
+  background: linear-gradient(135deg, #e4f0df, #e4f0df);
+  border-radius: 16px 4px 20px 20px;
   padding: 10px 14px;
   font-size: 14px;
-  color: #4A3F55;
+  color: #283e34;
   line-height: 1.7;
-  box-shadow: 0 2px 8px rgba(255,179,198,0.2);
+  box-shadow: 0 2px 8px rgba(54,125,98,0.2);
 }
-.msg-time { font-size: 10px; color: #A898B8; }
+.msg-time { font-size: 10px; color: #68786d; }
 
 /* Typing Indicator */
 .typing-indicator {
@@ -349,14 +349,14 @@ page {
 }
 .typing-dots {
   display: flex; gap: 3px; align-items: center;
-  background: #EDE4FF;
+  background: #e4f0df;
   border-radius: 4px 20px 20px 20px;
   padding: 12px 16px;
 }
 .typing-dot {
   width: 6px; height: 6px;
   border-radius: 50%;
-  background: #D5AAFF;
+  background: #367d62;
   animation: typingBounce 1.2s ease-in-out infinite;
 }
 .typing-dot:nth-child(2) { animation-delay: 0.2s; }
@@ -365,7 +365,7 @@ page {
   0%, 60%, 100% { transform: translateY(0); }
   30% { transform: translateY(-6px); }
 }
-.typing-label { font-size: 11px; color: #A898B8; margin-top: 4px; }
+.typing-label { font-size: 11px; color: #68786d; margin-top: 4px; }
 
 /* Quick Replies */
 .quick-replies {
@@ -381,8 +381,8 @@ page {
   padding: 7px 14px;
   border-radius: 999px;
   background: rgba(255,255,255,0.9);
-  border: 1.5px solid #FFD5E5;
-  color: #FF8FAB;
+  border: 1.5px solid #e4f0df;
+  color: #28664e;
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
@@ -390,7 +390,7 @@ page {
   white-space: nowrap;
   font-family: inherit;
 }
-.quick-reply:active { background: #FFD5E5; transform: scale(0.96); }
+.quick-reply:active { background: #e4f0df; transform: scale(0.96); }
 
 /* Input Area */
 .input-area {
@@ -405,12 +405,12 @@ page {
 }
 .input-box {
   flex: 1;
-  background: #EEE8F5;
-  border: 1.5px solid rgba(213,170,255,0.3);
-  border-radius: 20px;
+  background: #f7f3eb;
+  border: 1.5px solid rgba(54,125,98,0.3);
+  border-radius: 16px;
   padding: 10px 16px;
   font-size: 14px;
-  color: #4A3F55;
+  color: #283e34;
   outline: none;
   resize: none;
   max-height: 120px;
@@ -418,21 +418,39 @@ page {
   transition: border-color 200ms;
   line-height: 1.5;
 }
-.input-box:focus { border-color: #D5AAFF; box-shadow: 0 0 0 3px rgba(213,170,255,0.1); }
-.input-box::placeholder { color: #A898B8; }
+.input-box:focus { border-color: #367d62; box-shadow: 0 0 0 3px rgba(54,125,98,0.1); }
+.input-box::placeholder { color: #68786d; }
 .send-btn {
   width: 44px; height: 44px;
   border-radius: 50%;
   border: none;
-  background: linear-gradient(135deg, #FFB3C6, #D5AAFF);
+  background: #367d62;
   color: white;
   display: flex; align-items: center; justify-content: center;
   cursor: pointer;
   transition: all 150ms;
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(255,179,198,0.4);
+  box-shadow: 0 4px 12px rgba(54,125,98,0.4);
   padding: 0;
 }
-.send-btn:active { transform: scale(0.9); box-shadow: 0 2px 6px rgba(255,179,198,0.3); }
+.send-btn:active { transform: scale(0.9); box-shadow: 0 2px 6px rgba(54,125,98,0.3); }
 .send-btn svg { width: 18px; height: 18px; }
+
+/* 治愈小岛：统一功能图标尺寸、宠物插画和触控反馈。 */
+.ev-icon { width: 22px; height: 22px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+.ev-pet-art { width: 100%; height: 100%; display: block; }
+.ev-brand-art { width: 146rpx; height: 146rpx; display: block; }
+.pet-mini-avatar,.msg-pet-avatar { border-radius:12px; overflow:hidden; } .send-btn .ev-icon { width:20px;height:20px; } .input-box { color:#283e34; } .msg-bubble-user { background:#367d62; color:#fffdfa; } .quick-reply { background:#e4f0df; color:#283e34; }
+
+/* 小屏下消息区独立滚动；输入栏和原生 TabBar 始终可见。 */
+.chat-container { width:100%; box-sizing:border-box; height:calc(100vh - var(--window-top, 0px) - var(--window-bottom, 0px)); overflow:hidden; }
+.header,.chat-area,.quick-replies,.input-area { width:100%; box-sizing:border-box; min-width:0; }
+.header,.quick-replies,.input-area { flex-shrink:0; }
+.chat-area { min-height:0; height:0; flex:1; padding:14px 16px 8px; }
+.msg-pet-content,.msg-user-content { min-width:0; }
+.msg-bubble-user,.msg-bubble-pet { overflow-wrap:anywhere; }
+.quick-replies { padding-bottom:7px; }
+.input-area { padding:8px 12px; }
+.input-box { width:0; min-width:0; min-height:42px; height:42px; box-sizing:border-box; }
+.send-btn { margin:0; background:#e4f0df; border:1px solid #367d62; box-shadow:none; }
 </style>

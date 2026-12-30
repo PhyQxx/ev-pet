@@ -71,7 +71,7 @@
               </div>
               <div class="achievement-actions">
                 <div class="reward-info">
-                  <span class="coin-icon">💰</span>
+                  <span class="coin-icon"><EvIcon name="coin" /></span>
                   <span class="coin-num">{{ item.reward }}</span>
                 </div>
                 <el-button
@@ -95,6 +95,7 @@
 </template>
 
 <script setup>
+import EvIcon from "../../components/EvIcon.vue"
 import { ref, computed, onMounted } from 'vue'
 import { ElMessage } from 'element-plus'
 import { achievement as achievementApi } from '../../api/index.js'
@@ -165,7 +166,7 @@ onMounted(() => {
 
 .stats-card {
   padding: 24px;
-  background: linear-gradient(180deg, #FFFFFF 0%, #FAF8FF 100%);
+  background: linear-gradient(180deg, #FFFFFF 0%, #f5f7ee 100%);
 }
 
 .stats-header {
@@ -202,7 +203,7 @@ onMounted(() => {
 .big-num {
   font-size: 56px;
   font-weight: 700;
-  background: linear-gradient(135deg, #FFB3C6, #D5AAFF);
+  background: linear-gradient(135deg, #367d62, #a1bfa2);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -227,7 +228,7 @@ onMounted(() => {
   justify-content: space-between;
   align-items: center;
   padding: 14px 16px;
-  background: linear-gradient(135deg, rgba(255, 179, 198, 0.15), rgba(213, 170, 255, 0.15));
+  background: linear-gradient(135deg, rgba(54, 125, 98, 0.15), rgba(54, 125, 98, 0.15));
   border-radius: $ev-radius-sm;
   margin-top: 8px;
 }
@@ -278,7 +279,7 @@ onMounted(() => {
   align-items: center;
   gap: 16px;
   padding: 20px;
-  background: #FAF8FF;
+  background: #f5f7ee;
   border-radius: $ev-radius;
   border: 1px solid transparent;
   transition: all 0.2s;
@@ -290,7 +291,7 @@ onMounted(() => {
 }
 
 .achievement-card.completed {
-  background: linear-gradient(135deg, rgba(184, 241, 204, 0.2), rgba(213, 170, 255, 0.15));
+  background: linear-gradient(135deg, rgba(184, 241, 204, 0.2), rgba(54, 125, 98, 0.15));
   border-color: rgba(184, 241, 204, 0.5);
 }
 
@@ -305,7 +306,7 @@ onMounted(() => {
 .achievement-icon {
   width: 60px;
   height: 60px;
-  background: linear-gradient(135deg, #FFE5A0, #FFD166);
+  background: linear-gradient(135deg, #f7dfaa, #e0a751);
   border-radius: $ev-radius;
   display: flex;
   align-items: center;
@@ -314,7 +315,7 @@ onMounted(() => {
 }
 
 .achievement-icon.locked {
-  background: #E8E0F0;
+  background: #e3e9db;
   filter: grayscale(0.5);
 }
 
@@ -324,7 +325,7 @@ onMounted(() => {
   right: -4px;
   width: 20px;
   height: 20px;
-  background: #B8F1CC;
+  background: #b8dfbe;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -392,7 +393,7 @@ onMounted(() => {
 }
 
 .claim-btn {
-  background: linear-gradient(135deg, #FFB3C6, #D5AAFF) !important;
+  background: linear-gradient(135deg, #367d62, #a1bfa2) !important;
   border: none !important;
   color: white !important;
   font-weight: 600;
@@ -405,8 +406,8 @@ onMounted(() => {
 }
 
 .claimed-tag {
-  background: #B8F1CC !important;
-  border-color: #B8F1CC !important;
+  background: #b8dfbe !important;
+  border-color: #b8dfbe !important;
   color: #2e7d32 !important;
 }
 

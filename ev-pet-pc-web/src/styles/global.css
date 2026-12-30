@@ -1,30 +1,30 @@
-/* EV Pet PC Web 全局样式 - 对齐原型设计 */
+/* EV Pet PC Web 全局样式 - 治愈小岛：跨端品牌令牌 */
 
 :root {
   /* 原型配色 */
-  --primary: #FFB3C6;
-  --primary-dark: #FF8FAB;
-  --primary-light: #FFD5E5;
-  --secondary: #A8D8EA;
-  --secondary-dark: #7EC8D8;
-  --secondary-light: #D5E8F0;
-  --yellow: #FFE5A0;
-  --yellow-dark: #FFD166;
-  --purple: #D5AAFF;
-  --purple-light: #EDE4FF;
-  --green: #B8F1CC;
-  --coral: #FFACA8;
+  --primary: #367d62;
+  --primary-dark: #255b46;
+  --primary-light: #e4f0df;
+  --secondary: #a5d0d5;
+  --secondary-dark: #59a6b6;
+  --secondary-light: #e3f0f1;
+  --yellow: #f7dfaa;
+  --yellow-dark: #e0a751;
+  --purple: #a1bfa2;
+  --purple-light: #e8efdf;
+  --green: #b8dfbe;
+  --coral: #efb1a9;
 
   /* 背景 & 边框 */
-  --bg: #F5EEF8;
-  --bg-page: #EEE8F5;
-  --bg-sidebar: #F0EBF8;
-  --border: #E8E0F0;
+  --bg: #f7f3eb;
+  --bg-page: #f7f3eb;
+  --bg-sidebar: #fffdfa;
+  --border: #e3e9db;
 
   /* 文字 */
-  --text: #4A3F55;
-  --text-secondary: #7A6B8A;
-  --text-muted: #A898B8;
+  --text: #283e34;
+  --text-secondary: #56695d;
+  --text-muted: #6b7b71;
 
   /* 圆角 */
   --radius: 16px;
@@ -32,8 +32,8 @@
   --radius-full: 999px;
 
   /* 阴影 */
-  --shadow: 0 2px 12px rgba(80, 60, 100, 0.06);
-  --shadow-lg: 0 4px 20px rgba(80, 60, 100, 0.10);
+  --shadow: 0 2px 12px rgba(40, 62, 52, 0.06);
+  --shadow-lg: 0 4px 20px rgba(40, 62, 52, 0.10);
 
   /* Element Plus 覆盖 */
   --el-color-primary: var(--primary);
@@ -42,7 +42,15 @@
   --el-border-radius-base: var(--radius-sm);
   --el-border-color: var(--border);
   --el-fill-color-light: var(--bg);
-  --el-bg-color: var(--bg-page);
+  --el-bg-color: #fffdfa;
+  --el-color-primary-light-5: #9bc6b0;
+  --el-color-primary-light-7: #c7e0ce;
+  --el-color-primary-light-9: #eaf4e6;
+  --el-text-color-primary: var(--text);
+  --el-text-color-regular: var(--text-secondary);
+  --text-primary: var(--text);
+  --text-placeholder: var(--text-muted);
+  --surface: #fffdfa;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -58,7 +66,7 @@ body {
 
 /* 通用卡片 */
 .card {
-  background: white;
+  background: #fffdfa;
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   overflow: hidden;
@@ -80,13 +88,13 @@ body {
   font-family: inherit;
 }
 .btn-primary {
-  background: linear-gradient(135deg, var(--primary), var(--purple));
+  background: var(--primary);
   color: white;
-  box-shadow: 0 4px 12px rgba(255, 179, 198, 0.35);
+  box-shadow: 0 4px 12px rgba(54, 125, 98, 0.35);
 }
-.btn-primary:hover { filter: brightness(1.05); box-shadow: 0 6px 16px rgba(255, 179, 198, 0.45); }
+.btn-primary:hover { filter: brightness(1.05); box-shadow: 0 6px 16px rgba(54, 125, 98, 0.45); }
 .btn-secondary {
-  background: white;
+  background: #fffdfa;
   color: var(--text-secondary);
   border: 1px solid var(--border);
   box-shadow: var(--shadow);
@@ -121,15 +129,23 @@ body {
 }
 .el-input__wrapper {
   border-radius: var(--radius-sm);
-  background: white;
+  background: #fffdfa;
   border: 1px solid var(--border);
   box-shadow: none !important;
 }
 .el-input__wrapper:hover { border-color: var(--primary); }
-.el-input__wrapper.is-focus { border-color: var(--primary) !important; box-shadow: 0 0 0 2px rgba(255, 179, 198, 0.2) !important; }
+.el-input__wrapper.is-focus { border-color: var(--primary) !important; box-shadow: 0 0 0 2px rgba(54, 125, 98, 0.2) !important; }
 .el-progress-bar__outer { border-radius: 4px; }
 .el-menu { border-right: none !important; }
 
 /* 滚动条 */
 ::-webkit-scrollbar { width: 4px; height: 4px; }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* 统一交互反馈与键盘可见焦点。 */
+body { font-variant-numeric: tabular-nums; }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #59a68a; outline-offset: 3px; }
+button:disabled { cursor: not-allowed; opacity: .55; }
+img { max-width: 100%; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+@media (max-width: 750px) { .page-container { padding: 14px; } .el-dialog { max-width: 92vw; } }

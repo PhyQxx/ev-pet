@@ -1,14 +1,14 @@
 <template>
   <div class="admin-page">
-    <div class="page-title">⚙️ 账号权限</div>
+    <div class="page-title"><GardenIcon name="gear" /> 账号权限</div>
     <div class="page-sub">权限管理、角色配置、系统参数</div>
 
     <!-- Admin Accounts Card -->
     <div class="card" style="margin-bottom:20px;">
-      <div class="card-title">👥 管理员账号</div>
+      <div class="card-title"><GardenIcon name="people" /> 管理员账号</div>
       <div style="display:flex;flex-direction:column;gap:0;">
         <div v-for="admin in admins" :key="admin.id" class="admin-item">
-          <div class="admin-avatar" :style="{ background: admin.avatarBg }">{{ admin.avatarEmoji }}</div>
+          <div class="admin-avatar" :style="{ background: admin.avatarBg }"><GardenIcon :name="admin.avatarEmoji" /></div>
           <div class="admin-info">
             <div class="admin-name">{{ admin.name }}</div>
             <div class="admin-meta">{{ admin.role }} · 上次登录：{{ admin.lastLogin }}</div>
@@ -20,12 +20,12 @@
           </div>
         </div>
       </div>
-      <button class="btn btn-primary" style="margin-top:16px;" @click="openAddAdmin">+ 添加管理员</button>
+      <button class="btn btn-primary" style="margin-top:16px;" @click="openAddAdmin"><GardenIcon name="plus" /> 添加管理员</button>
     </div>
 
     <!-- Role Permissions Card -->
     <div class="card" style="margin-bottom:20px;">
-      <div class="card-title">🔐 角色权限</div>
+      <div class="card-title"><GardenIcon name="shield" /> 角色权限</div>
       <div class="table-wrap">
         <table>
           <thead>
@@ -57,64 +57,64 @@
 
     <!-- AI Model Config Card -->
     <div class="card" style="margin-bottom:20px;">
-      <div class="card-title">🤖 AI 模型配置</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
-        <div class="form-item" style="padding:12px;background:#FAFAFA;border-radius:12px;border:none;">
+      <div class="card-title"><GardenIcon name="spark" /> AI 模型配置</div>
+      <div class="settings-grid">
+        <div class="form-item" style="padding:12px;background:#f5f7ef;border-radius:12px;border:none;">
           <div class="form-label">API 类型</div>
           <el-select v-model="aiConfig.ai_api_type" style="margin-top:6px;width:100%;">
             <el-option label="OpenAI 兼容（MiMo / DeepSeek / 通义等）" value="openai" />
             <el-option label="MiniMax" value="minimax" />
           </el-select>
         </div>
-        <div class="form-item" style="padding:12px;background:#FAFAFA;border-radius:12px;border:none;">
+        <div class="form-item" style="padding:12px;background:#f5f7ef;border-radius:12px;border:none;">
           <div class="form-label">模型名称</div>
           <el-input v-model="aiConfig.ai_model" placeholder="如 mimo-v2.5-pro / MiniMax-Text-01" style="margin-top:6px;" />
         </div>
-        <div class="form-item" style="padding:12px;background:#FAFAFA;border-radius:12px;border:none;grid-column:1/-1;">
+        <div class="form-item" style="padding:12px;background:#f5f7ef;border-radius:12px;border:none;grid-column:1/-1;">
           <div class="form-label">API 地址</div>
           <el-input v-model="aiConfig.ai_api_url" placeholder="https://api.xiaomimimo.com/v1/chat/completions" style="margin-top:6px;" />
         </div>
-        <div class="form-item" style="padding:12px;background:#FAFAFA;border-radius:12px;border:none;grid-column:1/-1;">
+        <div class="form-item" style="padding:12px;background:#f5f7ef;border-radius:12px;border:none;grid-column:1/-1;">
           <div class="form-label">API Key</div>
           <el-input v-model="aiConfig.ai_api_key" type="password" placeholder="请输入 API Key" show-password style="margin-top:6px;" />
         </div>
       </div>
       <div style="display:flex;gap:10px;margin-top:14px;">
-        <button class="btn btn-primary" @click="saveAIConfig">💾 保存 AI 配置</button>
-        <button class="btn" @click="testAIConfig">🔍 测试连接</button>
+        <button class="btn btn-primary" @click="saveAIConfig"><GardenIcon name="save" /> 保存 AI 配置</button>
+        <button class="btn" @click="testAIConfig"><GardenIcon name="search" /> 测试连接</button>
       </div>
     </div>
 
     <!-- System Parameters Card -->
     <div class="card">
-      <div class="card-title">🔧 系统参数配置</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
-        <div class="form-item" style="padding:12px;background:#FAFAFA;border-radius:12px;border:none;">
+      <div class="card-title"><GardenIcon name="gear" /> 系统参数配置</div>
+      <div class="settings-grid">
+        <div class="form-item" style="padding:12px;background:#f5f7ef;border-radius:12px;border:none;">
           <div class="form-label">单用户最大宠物数</div>
           <el-input-number v-model="params.maxPets" :min="1" style="margin-top:6px;width:100%;" />
         </div>
-        <div class="form-item" style="padding:12px;background:#FAFAFA;border-radius:12px;border:none;">
+        <div class="form-item" style="padding:12px;background:#f5f7ef;border-radius:12px;border:none;">
           <div class="form-label">体力上限</div>
           <el-input-number v-model="params.maxHealth" :min="1" style="margin-top:6px;width:100%;" />
         </div>
-        <div class="form-item" style="padding:12px;background:#FAFAFA;border-radius:12px;border:none;">
+        <div class="form-item" style="padding:12px;background:#f5f7ef;border-radius:12px;border:none;">
           <div class="form-label">AI 对话频率限制（条/分钟）</div>
           <el-input-number v-model="params.aiLimit" :min="1" style="margin-top:6px;width:100%;" />
         </div>
-        <div class="form-item" style="padding:12px;background:#FAFAFA;border-radius:12px;border:none;">
+        <div class="form-item" style="padding:12px;background:#f5f7ef;border-radius:12px;border:none;">
           <div class="form-label">免费用户每日最大对话数</div>
           <el-input-number v-model="params.dailyChatLimit" :min="1" style="margin-top:6px;width:100%;" />
         </div>
-        <div class="form-item" style="padding:12px;background:#FAFAFA;border-radius:12px;border:none;">
+        <div class="form-item" style="padding:12px;background:#f5f7ef;border-radius:12px;border:none;">
           <div class="form-label">打工每次消耗体力</div>
           <el-input-number v-model="params.workHealthCost" :min="0" style="margin-top:6px;width:100%;" />
         </div>
-        <div class="form-item" style="padding:12px;background:#FAFAFA;border-radius:12px;border:none;">
+        <div class="form-item" style="padding:12px;background:#f5f7ef;border-radius:12px;border:none;">
           <div class="form-label">连续登录奖励天数上限</div>
           <el-input-number v-model="params.maxLoginDays" :min="1" style="margin-top:6px;width:100%;" />
         </div>
       </div>
-      <button class="btn btn-primary" style="margin-top:14px;" @click="saveParams">💾 保存参数</button>
+      <button class="btn btn-primary" style="margin-top:14px;" @click="saveParams"><GardenIcon name="save" /> 保存参数</button>
     </div>
 
     <!-- Add/Edit Admin Modal -->
@@ -232,7 +232,7 @@ const loadAdmins = async () => {
       admins.value = res.data.map(a => ({
         id: a.id,
         name: a.name || '',
-        avatarBg: a.avatarBg || '#D5AAFF',
+        avatarBg: a.avatarBg || '#e4f0df',
         avatarEmoji: a.avatarEmoji || '👨‍💻',
         role: a.role || 'SUPPORT',
         roleName: a.roleName || a.role,
@@ -424,11 +424,12 @@ onMounted(() => {
   align-items: center;
   gap: 12px;
   padding: 12px 0;
-  border-bottom: 1px solid #F5EEF8;
+  border-bottom: 1px solid #e3e9db;
 }
 .admin-item:last-child { border-bottom: none; }
 
 .admin-avatar {
+  color: var(--ev-primary);
   width: 36px;
   height: 36px;
   border-radius: 50%;
@@ -440,5 +441,5 @@ onMounted(() => {
 
 .admin-info { flex: 1; }
 .admin-name { font-weight: 600; }
-.admin-meta { font-size: 12px; color: #7A6B8A; }
+.admin-meta { font-size: 12px; color: #6b7b71; }
 </style>

@@ -4,11 +4,11 @@
     <view class="shop-header" :style="{ paddingTop: statusBarHeight + 'px' }">
       <view class="header-top">
         <view class="back-btn" @click="goBack">
-          <text class="back-icon">←</text>
+          <view class="back-icon"><image class="ev-icon" src="/static/ui/arrow.png" mode="aspectFit" /></view>
         </view>
-        <view class="header-title">🛒 商店</view>
+        <view class="header-title">商店</view>
         <view class="coin-chip">
-          <text class="coin-icon">🪙</text>
+          <view class="coin-icon"><image class="ev-icon" src="/static/ui/coin.png" mode="aspectFit" /></view>
           <text class="coin-num">{{ userInfo?.gold || 0 }}</text>
         </view>
       </view>
@@ -18,7 +18,7 @@
     <!-- Currency Bar -->
     <view class="currency-bar">
       <view class="currency-chip">
-        <text class="currency-icon">🪙</text>
+        <view class="currency-icon"><image class="ev-icon" src="/static/ui/coin.png" mode="aspectFit" /></view>
         <text class="currency-val">{{ userInfo?.gold || 0 }}</text>
       </view>
       <view class="currency-chip">
@@ -33,7 +33,7 @@
 
     <!-- Banner -->
     <view class="banner">
-      <text class="banner-emoji">🎁</text>
+      <view class="banner-emoji"><image class="ev-icon" src="/static/ui/shop.png" mode="aspectFit" /></view>
       <view class="banner-text">
         <view class="banner-title">新人专属礼包</view>
         <view class="banner-desc">500钻石+限定服装，仅¥6.8</view>
@@ -57,7 +57,7 @@
       <!-- Featured Deals -->
       <view class="section" v-if="currentCategory === 'all' || currentCategory === 'food'">
         <view class="section-header">
-          <view class="section-title">🔥 限时折扣</view>
+          <view class="section-title">限时折扣</view>
           <view class="countdown">剩余 <text class="countdown-val">{{ countdown }}</text></view>
         </view>
         <view class="deal-card" v-for="deal in deals" :key="deal.id" @click="buyDeal(deal)">
@@ -108,7 +108,7 @@
       <!-- Packs Section -->
       <view class="section" v-if="currentCategory === 'all' || currentCategory === 'packs'">
         <view class="section-header">
-          <view class="section-title">📦 特惠礼包</view>
+          <view class="section-title">特惠礼包</view>
         </view>
         <scroll-view class="pack-scroll" scroll-x>
           <view v-for="pack in packs" :key="pack.id" class="pack-card" :class="{ featured: pack.featured }" @click="buyPack(pack)">
@@ -130,7 +130,7 @@
       <!-- Lucky Draw -->
       <view class="section" v-if="currentCategory === 'all' || currentCategory === 'packs'">
         <view class="section-header">
-          <view class="section-title">🎰 幸运转盘</view>
+          <view class="section-title">幸运转盘</view>
         </view>
         <view class="luckydraw-card" @click="showToast('每日免费抽奖')">
           <text class="luckydraw-emoji">🎰</text>
@@ -149,7 +149,8 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onShow, onHide, onUnload } from 'vue'
+import { ref, computed, onMounted } from 'vue'
+import { onHide, onUnload } from '@dcloudio/uni-app'
 import { shop as shopApi, getUserInfo } from '@/utils/api.js'
 
 const statusBarHeight = ref(0)
@@ -356,13 +357,13 @@ onUnload(() => {
 <style scoped>
 .shop-container {
   min-height: 100vh;
-  background: var(--bg, #FFF8FA);
+  background: var(--bg, #f7f3eb);
   max-width: 430px;
   margin: 0 auto;
 }
 
 .shop-header {
-  background: linear-gradient(135deg, #FFB3C6, #D5AAFF);
+  background: #367d62;
   padding: 12px 16px 14px;
   position: sticky;
   top: 0;
@@ -384,7 +385,7 @@ onUnload(() => {
   cursor: pointer;
 }
 .back-icon {
-  color: #fff;
+  color: #fffdfa;
   font-size: 18px;
   font-weight: 700;
 }
@@ -392,7 +393,7 @@ onUnload(() => {
   flex: 1;
   font-size: 18px;
   font-weight: 700;
-  color: #fff;
+  color: #fffdfa;
 }
 .coin-chip {
   display: flex;
@@ -400,12 +401,12 @@ onUnload(() => {
   gap: 4px;
   background: rgba(255,255,255,0.9);
   padding: 6px 12px;
-  border-radius: 20px;
+  border-radius: 16px;
   font-size: 13px;
   font-weight: 600;
 }
 .coin-icon { font-size: 14px; }
-.coin-num { color: #4A3F55; }
+.coin-num { color: #283e34; }
 .header-sub {
   font-size: 12px;
   color: rgba(255,255,255,0.8);
@@ -416,26 +417,26 @@ onUnload(() => {
   display: flex;
   gap: 10px;
   padding: 12px 16px;
-  background: #fff;
-  border-bottom: 1px solid #F5EEF8;
+  background: #fffdfa;
+  border-bottom: 1px solid #e3e9db;
 }
 .currency-chip {
   display: flex;
   align-items: center;
   gap: 5px;
   padding: 5px 12px;
-  background: #FAFAFA;
-  border-radius: 20px;
+  background: #f7f3eb;
+  border-radius: 16px;
   font-size: 13px;
   font-weight: 600;
-  border: 1px solid #EDE4FF;
+  border: 1px solid #e4f0df;
 }
 .currency-icon { font-size: 13px; }
-.currency-val { color: #4A3F55; }
+.currency-val { color: #283e34; }
 
 .banner {
   margin: 14px 16px 0;
-  background: linear-gradient(135deg, #FFE5A0, #FFD5E5);
+  background: linear-gradient(135deg, #f4d89b, #e4f0df);
   border-radius: 18px;
   padding: 16px 18px;
   display: flex;
@@ -444,11 +445,11 @@ onUnload(() => {
 }
 .banner-emoji { font-size: 38px; flex-shrink: 0; }
 .banner-text { flex: 1; }
-.banner-title { font-size: 14px; font-weight: 700; color: #4A3F55; margin-bottom: 2px; }
-.banner-desc { font-size: 12px; color: #7A6B8A; }
+.banner-title { font-size: 14px; font-weight: 700; color: #283e34; margin-bottom: 2px; }
+.banner-desc { font-size: 12px; color: #6b7b71; }
 .banner-btn {
-  background: #4A3F55;
-  color: #fff;
+  background: #283e34;
+  color: #fffdfa;
   padding: 8px 16px;
   border-radius: 12px;
   font-size: 12px;
@@ -470,16 +471,16 @@ onUnload(() => {
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  border: 1px solid #EDE4FF;
-  background: #fff;
-  color: #7A6B8A;
+  border: 1px solid #e4f0df;
+  background: #fffdfa;
+  color: #6b7b71;
   transition: all 0.2s;
   white-space: nowrap;
 }
 .tab.active {
-  background: #D5AAFF;
-  color: #fff;
-  border-color: #D5AAFF;
+  background: #367d62;
+  color: #fffdfa;
+  border-color: #367d62;
 }
 
 .content {
@@ -500,44 +501,44 @@ onUnload(() => {
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #4A3F55;
+  color: #283e34;
 }
 .section-title::before {
   content: '';
   width: 3px;
   height: 14px;
-  background: linear-gradient(180deg, #FFB3C6, #D5AAFF);
+  background: linear-gradient(180deg, #367d62, #367d62);
   border-radius: 2px;
 }
-.countdown { font-size: 11px; color: #FF6B6B; }
+.countdown { font-size: 11px; color: #bf4745; }
 .countdown-val { font-weight: 700; }
 
 .deal-card {
-  background: #fff;
+  background: #fffdfa;
   border-radius: 18px;
   padding: 14px;
   margin-bottom: 10px;
   display: flex;
   align-items: center;
   gap: 12px;
-  box-shadow: 0 2px 8px rgba(180,150,200,0.06);
-  border: 1px solid #F5EEF8;
+  box-shadow: 0 2px 8px rgba(40,62,52,0.06);
+  border: 1px solid #e3e9db;
 }
 .deal-left { text-align: center; }
 .deal-emoji { font-size: 34px; margin-bottom: 4px; display: block; }
-.deal-name { font-size: 10px; font-weight: 600; color: #7A6B8A; }
+.deal-name { font-size: 10px; font-weight: 600; color: #6b7b71; }
 .deal-right { flex: 1; }
-.deal-title { font-size: 14px; font-weight: 700; color: #4A3F55; margin-bottom: 2px; display: block; }
-.deal-desc { font-size: 11px; color: #7A6B8A; margin-bottom: 4px; display: block; }
+.deal-title { font-size: 14px; font-weight: 700; color: #283e34; margin-bottom: 2px; display: block; }
+.deal-desc { font-size: 11px; color: #6b7b71; margin-bottom: 4px; display: block; }
 .deal-price { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
-.deal-price-current { font-size: 16px; font-weight: 700; color: #FF6B6B; }
-.deal-price-old { font-size: 11px; color: #A898B8; text-decoration: line-through; }
-.deal-countdown { font-size: 11px; color: #7A6B8A; }
+.deal-price-current { font-size: 16px; font-weight: 700; color: #bf4745; }
+.deal-price-old { font-size: 11px; color: #68786d; text-decoration: line-through; }
+.deal-countdown { font-size: 11px; color: #6b7b71; }
 .deal-buy {
   padding: 8px 14px;
   border-radius: 12px;
-  background: #FF6B6B;
-  color: #fff;
+  background: #bf4745;
+  color: #fffdfa;
   font-size: 12px;
   font-weight: 700;
   flex-shrink: 0;
@@ -549,40 +550,40 @@ onUnload(() => {
   gap: 12px;
 }
 .item-card {
-  background: #fff;
+  background: #fffdfa;
   border-radius: 18px;
   padding: 14px 12px;
   text-align: center;
-  border: 1px solid #F5EEF8;
-  box-shadow: 0 2px 8px rgba(180,150,200,0.06);
+  border: 1px solid #e3e9db;
+  box-shadow: 0 2px 8px rgba(40,62,52,0.06);
   position: relative;
   overflow: hidden;
   transition: all 0.2s;
 }
 .item-card:active { transform: scale(0.97); }
 .item-card.hot::before { content: '🔥'; position: absolute; top: 5px; left: 5px; font-size: 11px; }
-.item-card.new::before { content: '🆕'; position: absolute; top: 5px; left: 5px; font-size: 10px; background: #FF6B6B; color: #fff; padding: 1px 4px; border-radius: 5px; }
-.item-card.owned { border-color: #B8F1CC; }
-.item-card.owned::after { content: '✓'; position: absolute; top: 5px; left: 5px; width: 16px; height: 16px; background: #B8F1CC; color: #fff; border-radius: 50%; font-size: 9px; display: flex; align-items: center; justify-content: center; }
+.item-card.new::before { content: '🆕'; position: absolute; top: 5px; left: 5px; font-size: 10px; background: #bf4745; color: #fffdfa; padding: 1px 4px; border-radius: 5px; }
+.item-card.owned { border-color: #badbbe; }
+.item-card.owned::after { content: '✓'; position: absolute; top: 5px; left: 5px; width: 16px; height: 16px; background: #badbbe; color: #fffdfa; border-radius: 50%; font-size: 9px; display: flex; align-items: center; justify-content: center; }
 .item-card.locked { opacity: 0.65; }
 .item-emoji { font-size: 38px; margin-bottom: 6px; display: block; }
-.item-name { font-size: 13px; font-weight: 700; color: #4A3F55; margin-bottom: 2px; display: block; }
-.item-desc { font-size: 10px; color: #7A6B8A; margin-bottom: 6px; line-height: 1.4; min-height: 26px; display: block; }
+.item-name { font-size: 13px; font-weight: 700; color: #283e34; margin-bottom: 2px; display: block; }
+.item-desc { font-size: 10px; color: #6b7b71; margin-bottom: 6px; line-height: 1.4; min-height: 26px; display: block; }
 .item-price { display: flex; align-items: center; justify-content: center; gap: 3px; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
 .price-icon { font-size: 13px; }
-.price-num { color: #4A3F55; }
+.price-num { color: #283e34; }
 .item-buy-btn {
   width: 100%;
   padding: 7px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #FFB3C6, #D5AAFF);
-  color: #fff;
+  background: #367d62;
+  color: #fffdfa;
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
 }
-.item-buy-btn.owned { background: #B8F1CC; color: #2D8A4E; }
-.item-buy-btn.locked { background: #E0E0E0; color: #A898B8; cursor: not-allowed; }
+.item-buy-btn.owned { background: #badbbe; color: #28664e; }
+.item-buy-btn.locked { background: #e3e9db; color: #68786d; cursor: not-allowed; }
 
 .pack-scroll {
   display: flex;
@@ -594,37 +595,37 @@ onUnload(() => {
 .pack-scroll::-webkit-scrollbar { display: none; }
 .pack-card {
   min-width: 200px;
-  background: #fff;
+  background: #fffdfa;
   border-radius: 18px;
   padding: 14px;
   text-align: center;
   border: 2px solid transparent;
   flex-shrink: 0;
-  box-shadow: 0 2px 8px rgba(180,150,200,0.07);
+  box-shadow: 0 2px 8px rgba(40,62,52,0.07);
 }
-.pack-card.featured { border-color: #FFD166; background: linear-gradient(180deg, #FFFBEF 0%, #fff 60%); }
+.pack-card.featured { border-color: #e6b35b; background: linear-gradient(180deg, #fff5da 0%, #fffdfa 60%); }
 .pack-emoji { font-size: 38px; margin-bottom: 4px; display: block; }
-.pack-name { font-size: 13px; font-weight: 700; color: #4A3F55; margin-bottom: 2px; display: block; }
-.pack-desc { font-size: 11px; color: #7A6B8A; margin-bottom: 8px; display: block; }
-.pack-items { text-align: left; background: #FAFAFA; border-radius: 10px; padding: 8px 10px; margin-bottom: 10px; }
+.pack-name { font-size: 13px; font-weight: 700; color: #283e34; margin-bottom: 2px; display: block; }
+.pack-desc { font-size: 11px; color: #6b7b71; margin-bottom: 8px; display: block; }
+.pack-items { text-align: left; background: #f7f3eb; border-radius: 10px; padding: 8px 10px; margin-bottom: 10px; }
 .pack-item { display: flex; align-items: center; gap: 5px; font-size: 11px; padding: 2px 0; }
 .pack-item-emoji { font-size: 13px; }
-.pack-item-text { color: #7A6B8A; }
-.pack-price { font-size: 20px; font-weight: 700; color: #4A3F55; margin-bottom: 8px; }
-.old { font-size: 11px; color: #A898B8; text-decoration: line-through; margin-left: 4px; }
+.pack-item-text { color: #6b7b71; }
+.pack-price { font-size: 20px; font-weight: 700; color: #283e34; margin-bottom: 8px; }
+.old { font-size: 11px; color: #68786d; text-decoration: line-through; margin-left: 4px; }
 .pack-buy-btn {
   width: 100%;
   padding: 8px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #FFD166, #FFB3C6);
-  color: #4A3F55;
+  background: linear-gradient(135deg, #e6b35b, #367d62);
+  color: #283e34;
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
 }
 
 .luckydraw-card {
-  background: linear-gradient(135deg, #FFE5A0, #FFD5E5);
+  background: linear-gradient(135deg, #f4d89b, #e4f0df);
   border-radius: 18px;
   padding: 20px;
   display: flex;
@@ -634,11 +635,11 @@ onUnload(() => {
 }
 .luckydraw-emoji { font-size: 48px; flex-shrink: 0; }
 .luckydraw-text { flex: 1; }
-.luckydraw-title { font-size: 15px; font-weight: 700; color: #4A3F55; display: block; margin-bottom: 2px; }
-.luckydraw-desc { font-size: 12px; color: #7A6B8A; display: block; }
+.luckydraw-title { font-size: 15px; font-weight: 700; color: #283e34; display: block; margin-bottom: 2px; }
+.luckydraw-desc { font-size: 12px; color: #6b7b71; display: block; }
 .luckydraw-btn {
-  background: #4A3F55;
-  color: #fff;
+  background: #283e34;
+  color: #fffdfa;
   padding: 9px 16px;
   border-radius: 14px;
   font-size: 13px;
@@ -646,6 +647,19 @@ onUnload(() => {
   flex-shrink: 0;
   cursor: pointer;
 }
-.draw-times { font-size: 11px; color: #A898B8; display: block; text-align: center; }
-.times-val { color: #FF6B6B; font-weight: 700; }
+.draw-times { font-size: 11px; color: #68786d; display: block; text-align: center; }
+.times-val { color: #bf4745; font-weight: 700; }
+
+/* 治愈小岛：统一功能图标尺寸、宠物插画和触控反馈。 */
+.ev-icon { width: 22px; height: 22px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+.ev-pet-art { width: 100%; height: 100%; display: block; }
+.ev-brand-art { width: 146rpx; height: 146rpx; display: block; }
+.back-icon .ev-icon { transform:rotate(180deg); }
+
+.shop-container { width:100%; box-sizing:border-box; }
+.content { width:100%; box-sizing:border-box; padding:14px 16px 16px; height:calc(100vh - 310px - var(--window-top, 0px) - var(--window-bottom, 0px)); min-height:200px; }
+.deal-card,.item-grid,.section { min-width:0; box-sizing:border-box; }
+.deal-right,.item-card { min-width:0; }
+.tabs { overflow-x:auto; box-sizing:border-box; }
+.back-btn { background:#e4f0df; }
 </style>

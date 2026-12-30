@@ -2,9 +2,9 @@
   <div class="work-page">
     <!-- Tabs -->
     <div class="tabbar">
-      <div class="tab" :class="{ active: activeTab === 'jobs' }" @click="activeTab = 'jobs'">📋 打工</div>
-      <div class="tab" :class="{ active: activeTab === 'earnings' }" @click="activeTab = 'earnings'">💰 收益</div>
-      <div class="tab" :class="{ active: activeTab === 'history' }" @click="activeTab = 'history'">📜 履历</div>
+      <div class="tab" :class="{ active: activeTab === 'jobs' }" @click="activeTab = 'jobs'"><EvIcon name="list"/>  打工</div>
+      <div class="tab" :class="{ active: activeTab === 'earnings' }" @click="activeTab = 'earnings'"><EvIcon name="coin"/>  收益</div>
+      <div class="tab" :class="{ active: activeTab === 'history' }" @click="activeTab = 'history'"><EvIcon name="list"/>  履历</div>
     </div>
 
     <!-- Main Content -->
@@ -35,25 +35,25 @@
         <!-- Idle Pet Card -->
         <div v-if="!currentWork" class="idle-card">
           <div class="idle-content">
-            <div class="idle-avatar">{{ petStore.petInfo?.emoji || '🐱' }}</div>
+            <div class="idle-avatar"><PetArt /></div>
             <div class="idle-info">
               <div class="idle-name">{{ petStore.petInfo?.name || '小甜饼' }}</div>
-              <div class="idle-type">{{ petStore.petInfo?.type || '布偶猫' }} · LV.{{ petStore.petInfo?.level || 12 }} {{ petStore.petInfo?.stage || '幼年期' }}</div>
+              <div class="idle-type">{{ petStore.petInfo?.type || '宠物伙伴' }} · LV.{{ petStore.petInfo?.level || 12 }} {{ petStore.petInfo?.stage || '幼年期' }}</div>
               <div class="idle-attrs">
                 <div class="idle-attr">
-                  <span class="idle-attr-label">⚡ 体力</span>
+                  <span class="idle-attr-label"><EvIcon name="bolt"/>  体力</span>
                   <div class="idle-attr-bar">
                     <div class="idle-attr-fill" :style="{ width: (petStore.petInfo?.stamina || 70) + '%', background: '#FFE5A0' }"></div>
                   </div>
                 </div>
                 <div class="idle-attr">
-                  <span class="idle-attr-label">😊 心情</span>
+                  <span class="idle-attr-label"><EvIcon name="heart"/>  心情</span>
                   <div class="idle-attr-bar">
                     <div class="idle-attr-fill" :style="{ width: (petStore.petInfo?.mood || 92) + '%', background: '#B8F1CC' }"></div>
                   </div>
                 </div>
                 <div class="idle-attr">
-                  <span class="idle-attr-label">🍖 饱食</span>
+                  <span class="idle-attr-label"><EvIcon name="feed"/>  饱食</span>
                   <div class="idle-attr-bar">
                     <div class="idle-attr-fill" :style="{ width: (petStore.petInfo?.fullness || 85) + '%', background: '#D5AAFF' }"></div>
                   </div>
@@ -61,7 +61,7 @@
               </div>
             </div>
             <div class="idle-actions">
-              <button class="work-btn" @click="showQuickWork">🚀 开始打工</button>
+              <button class="work-btn" @click="showQuickWork"><EvIcon name="spark"/>  开始打工</button>
               <div class="work-hint">每次消耗 ⚡30 体力</div>
             </div>
           </div>
@@ -76,19 +76,19 @@
             <div class="stat-change up">↑ 本周 +{{ workStats.weeklyCount }}</div>
           </div>
           <div class="stat-card">
-            <div class="stat-icon" style="background:#FFFBEF;">💰</div>
+            <div class="stat-icon" style="background:#FFFBEF;"><EvIcon name="coin" /></div>
             <div class="stat-val">{{ workStats.totalEarnings.toLocaleString() }}</div>
             <div class="stat-label">累计收益 (🪙)</div>
             <div class="stat-change up">↑ 今日 +{{ workStats.todayEarnings }}</div>
           </div>
           <div class="stat-card">
-            <div class="stat-icon" style="background:#F0FFF5;">⭐</div>
+            <div class="stat-icon" style="background:#F0FFF5;"><EvIcon name="star" /></div>
             <div class="stat-val">{{ workStats.unlockedJobs }}</div>
             <div class="stat-label">已解锁工作</div>
             <div class="stat-change">共 {{ jobs.length }} 种</div>
           </div>
           <div class="stat-card">
-            <div class="stat-icon" style="background:#F0F8FF;">⏱️</div>
+            <div class="stat-icon" style="background:#F0F8FF;"><EvIcon name="clock"/> </div>
             <div class="stat-val">{{ workStats.weeklyHours }}</div>
             <div class="stat-label">本周打工时长 (h)</div>
             <div class="stat-change up">↑ 昨日 +{{ workStats.yesterdayHours }}h</div>
@@ -97,7 +97,7 @@
 
         <!-- Quick Jobs -->
         <div class="card" style="margin-bottom:24px;">
-          <div class="card-title">⚡ 快速打工 <span class="more" @click="activeTab = 'jobs'">全部 →</span></div>
+          <div class="card-title"><EvIcon name="bolt"/>  快速打工 <span class="more" @click="activeTab = 'jobs'">全部 →</span></div>
           <div class="quick-grid">
             <div v-for="job in quickJobs" :key="job.id" class="quick-card" :class="{ locked: !isJobUnlocked(job) }" @click="openJobModal(job)">
               <div class="quick-icon">{{ job.icon }}</div>
@@ -111,7 +111,7 @@
 
         <!-- All Jobs -->
         <div class="card">
-          <div class="card-title">📋 全部工作</div>
+          <div class="card-title"><EvIcon name="list"/>  全部工作</div>
           <div class="job-grid">
             <div v-for="job in jobs" :key="job.id" class="job-card" :class="{ locked: !isJobUnlocked(job) }" @click="openJobModal(job)">
               <div class="job-icon" :style="getJobIconStyle(job.id)">{{ job.icon }}</div>
@@ -141,7 +141,7 @@
             <!-- Stats -->
             <div class="stats-row" style="grid-template-columns:repeat(3,1fr);">
               <div class="stat-card">
-                <div class="stat-icon" style="background:#FFFBEF;">💰</div>
+                <div class="stat-icon" style="background:#FFFBEF;"><EvIcon name="coin" /></div>
                 <div class="stat-val">{{ workStats.todayEarnings }}</div>
                 <div class="stat-label">今日收益</div>
                 <div class="stat-change up">↑ 较昨日 +{{ workStats.todayEarnings - 220 }}</div>
@@ -153,7 +153,7 @@
                 <div class="stat-change up">↑ 持续增长</div>
               </div>
               <div class="stat-card">
-                <div class="stat-icon" style="background:#FFF0F5;">🏆</div>
+                <div class="stat-icon" style="background:#FFF0F5;"><EvIcon name="award" /></div>
                 <div class="stat-val">TOP 35%</div>
                 <div class="stat-label">收益排名</div>
                 <div class="stat-change up">↑ 升 2 位</div>
@@ -162,7 +162,7 @@
 
             <!-- Earnings Table -->
             <div class="card">
-              <div class="card-title">💰 收益明细</div>
+              <div class="card-title"><EvIcon name="coin"/>  收益明细</div>
               <table class="rank-table">
                 <thead>
                   <tr>
@@ -218,7 +218,7 @@
       <div v-show="activeTab === 'history'" class="page">
         <div class="history-layout">
           <div class="card" style="flex:1;">
-            <div class="card-title">📜 打工履历</div>
+            <div class="card-title"><EvIcon name="list"/>  打工履历</div>
             <div class="history-list">
               <div v-for="item in workHistory" :key="item.id" class="history-item">
                 <div class="history-icon">{{ item.icon }}</div>
@@ -247,12 +247,12 @@
         <div class="modal-sub">{{ selectedJob.description }}</div>
         <div class="modal-stats">
           <div class="modal-stat">
-            <div class="modal-stat-icon">💰</div>
+            <div class="modal-stat-icon"><EvIcon name="coin" /></div>
             <div class="modal-stat-val">+{{ selectedJob.earnings }}</div>
             <div class="modal-stat-label">金币收益</div>
           </div>
           <div class="modal-stat">
-            <div class="modal-stat-icon">⭐</div>
+            <div class="modal-stat-icon"><EvIcon name="star" /></div>
             <div class="modal-stat-val">+{{ selectedJob.exp }}</div>
             <div class="modal-stat-label">经验值</div>
           </div>
@@ -262,7 +262,7 @@
             <div class="modal-stat-label">分钟</div>
           </div>
           <div class="modal-stat">
-            <div class="modal-stat-icon">⚡</div>
+            <div class="modal-stat-icon"><EvIcon name="bolt" /></div>
             <div class="modal-stat-val">{{ selectedJob.staminaCost }}</div>
             <div class="modal-stat-label">体力消耗</div>
           </div>
@@ -295,6 +295,8 @@
 </template>
 
 <script setup>
+import PetArt from "../../components/PetArt.vue"
+import EvIcon from "../../components/EvIcon.vue"
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { ElMessage } from 'element-plus'
 import { useUserStore, usePetStore } from '../../store'
@@ -561,7 +563,7 @@ onUnmounted(() => {
   border: 1px solid transparent;
   border-bottom: none;
   background: #fff;
-  color: #7A6B8A;
+  color: #56695d;
   transition: all 0.2s;
   margin-bottom: -1px;
 }
@@ -614,7 +616,7 @@ onUnmounted(() => {
 }
 
 .working-banner {
-  background: linear-gradient(135deg, $ev-primary, $ev-purple);
+  background: linear-gradient(135deg, $ev-primary, #43886a);
   border-radius: 20px;
   padding: 24px;
   margin-bottom: 24px;
@@ -716,7 +718,7 @@ onUnmounted(() => {
 }
 
 .idle-card {
-  background: linear-gradient(135deg, $ev-primary, $ev-purple);
+  background: linear-gradient(135deg, $ev-primary, #43886a);
   border-radius: 20px;
   padding: 24px;
   margin-bottom: 24px;
@@ -867,7 +869,7 @@ onUnmounted(() => {
 
 .stat-label {
   font-size: 11px;
-  color: #7A6B8A;
+  color: #56695d;
 }
 
 .stat-change {
@@ -930,7 +932,7 @@ onUnmounted(() => {
 
 .quick-time {
   font-size: 11px;
-  color: #7A6B8A;
+  color: #56695d;
   margin-bottom: 10px;
 }
 
@@ -938,7 +940,7 @@ onUnmounted(() => {
   width: 100%;
   padding: 8px;
   border-radius: 10px;
-  background: linear-gradient(135deg, $ev-primary, $ev-purple);
+  background: linear-gradient(135deg, $ev-primary, #43886a);
   color: #fff;
   font-size: 12px;
   font-weight: 700;
@@ -1004,7 +1006,7 @@ onUnmounted(() => {
 
 .job-desc {
   font-size: 12px;
-  color: #7A6B8A;
+  color: #56695d;
   margin-bottom: 8px;
   line-height: 1.4;
 }
@@ -1017,7 +1019,7 @@ onUnmounted(() => {
 
 .job-tag {
   padding: 3px 10px;
-  background: #F9F5FF;
+  background: #f5f7ed;
   border-radius: 8px;
   font-size: 11px;
   color: $ev-purple;
@@ -1027,7 +1029,7 @@ onUnmounted(() => {
 .job-tag.hard {
   background: #FFFBEF;
   color: #8B6914;
-  border-color: #FFD166;
+  border-color: #e0a751;
 }
 
 .job-reward {
@@ -1046,7 +1048,7 @@ onUnmounted(() => {
 
 .job-time {
   font-size: 11px;
-  color: #7A6B8A;
+  color: #56695d;
   margin-top: 4px;
 }
 
@@ -1054,7 +1056,7 @@ onUnmounted(() => {
   margin-top: 10px;
   padding: 8px 18px;
   border-radius: 10px;
-  background: linear-gradient(135deg, $ev-primary, $ev-purple);
+  background: linear-gradient(135deg, $ev-primary, #43886a);
   color: #fff;
   font-size: 12px;
   font-weight: 700;
@@ -1064,7 +1066,7 @@ onUnmounted(() => {
 
 .job-card.locked .job-start-btn {
   background: #E0E0E0;
-  color: #A898B8;
+  color: #6b7b71;
   cursor: not-allowed;
 }
 
@@ -1123,7 +1125,7 @@ onUnmounted(() => {
 
 .modal-sub {
   font-size: 13px;
-  color: #7A6B8A;
+  color: #56695d;
   text-align: center;
   margin-bottom: 20px;
 }
@@ -1136,7 +1138,7 @@ onUnmounted(() => {
 }
 
 .modal-stat {
-  background: #F9F5FF;
+  background: #f5f7ed;
   border-radius: 14px;
   padding: 14px;
   text-align: center;
@@ -1154,12 +1156,12 @@ onUnmounted(() => {
 
 .modal-stat-label {
   font-size: 11px;
-  color: #7A6B8A;
+  color: #56695d;
 }
 
 .modal-desc {
   font-size: 13px;
-  color: #7A6B8A;
+  color: #56695d;
   line-height: 1.6;
   margin-bottom: 20px;
 }
@@ -1168,7 +1170,7 @@ onUnmounted(() => {
   width: 100%;
   padding: 13px;
   border-radius: 16px;
-  background: linear-gradient(135deg, $ev-primary, $ev-purple);
+  background: linear-gradient(135deg, $ev-primary, #43886a);
   color: #fff;
   font-size: 15px;
   font-weight: 700;
@@ -1180,7 +1182,7 @@ onUnmounted(() => {
   text-align: center;
   margin-top: 10px;
   font-size: 12px;
-  color: #A898B8;
+  color: #6b7b71;
   cursor: pointer;
 }
 
@@ -1194,7 +1196,7 @@ onUnmounted(() => {
   padding: 10px 12px;
   font-size: 11px;
   font-weight: 700;
-  color: #A898B8;
+  color: #6b7b71;
   letter-spacing: 0.5px;
   border-bottom: 2px solid $ev-bg;
 }
@@ -1206,7 +1208,7 @@ onUnmounted(() => {
 }
 
 .rank-table tr:hover {
-  background: #FAFAFA;
+  background: #f7f3eb;
 }
 
 .rank-user {
@@ -1242,14 +1244,14 @@ onUnmounted(() => {
   text-align: center;
   padding: 20px 0;
   margin-bottom: 16px;
-  background: linear-gradient(135deg, #FFFBEF, #FFF9FB);
+  background: linear-gradient(135deg, #FFFBEF, #fffdfa);
   border-radius: $ev-radius-sm;
   border: 1px solid #FFF4C2;
 }
 
 .earnings-total-label {
   font-size: 12px;
-  color: #7A6B8A;
+  color: #56695d;
   margin-bottom: 6px;
 }
 
@@ -1297,7 +1299,7 @@ onUnmounted(() => {
 
 .earnings-date {
   font-size: 11px;
-  color: #A898B8;
+  color: #6b7b71;
 }
 
 .earnings-amount {
@@ -1342,7 +1344,7 @@ onUnmounted(() => {
 
 .history-time {
   font-size: 11px;
-  color: #A898B8;
+  color: #6b7b71;
   margin-top: 2px;
 }
 
@@ -1387,7 +1389,7 @@ onUnmounted(() => {
 .reward-amount {
   font-size: 42px;
   font-weight: 700;
-  color: #FFE5A0;
+  color: #f7dfaa;
   margin-bottom: 4px;
 }
 

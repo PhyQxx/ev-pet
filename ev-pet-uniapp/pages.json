@@ -11,7 +11,7 @@
       "path": "pages/social/social",
       "style": {
         "navigationBarTitleText": "社交中心",
-        "navigationBarBackgroundColor": "#FFF9FB"
+        "navigationBarBackgroundColor": "#fffdfa"
       }
     },
     {
@@ -25,57 +25,57 @@
       "path": "pages/care/care",
       "style": {
         "navigationBarTitleText": "养成",
-        "navigationBarBackgroundColor": "#FFD5E5"
+        "navigationBarBackgroundColor": "#fffdfa"
       }
     },
     {
       "path": "pages/chat/chat",
       "style": {
         "navigationBarTitleText": "AI对话",
-        "navigationBarBackgroundColor": "#EDE4FF"
+        "navigationBarBackgroundColor": "#fffdfa"
       }
     },
     {
       "path": "pages/shop/shop",
       "style": {
         "navigationBarTitleText": "商店",
-        "navigationBarBackgroundColor": "#FFF4C2"
+        "navigationBarBackgroundColor": "#fffdfa"
       }
     },
     {
       "path": "pages/mine/mine",
       "style": {
         "navigationBarTitleText": "我的",
-        "navigationBarBackgroundColor": "#D5E8F0"
+        "navigationBarBackgroundColor": "#fffdfa"
       }
     },
     {
       "path": "pages/achievement/achievement",
       "style": {
         "navigationBarTitleText": "成就系统",
-        "navigationBarBackgroundColor": "#FFF9FB"
+        "navigationBarBackgroundColor": "#fffdfa"
       }
     },
     {
       "path": "pages/work/work",
       "style": {
         "navigationBarTitleText": "打工系统",
-        "navigationBarBackgroundColor": "#F5EEF8"
+        "navigationBarBackgroundColor": "#fffdfa"
       }
     },
     {
       "path": "pages/backpack/backpack",
       "style": {
         "navigationBarTitleText": "我的背包",
-        "navigationBarBackgroundColor": "#EDE4FF"
+        "navigationBarBackgroundColor": "#fffdfa"
       }
     }
   ],
   "tabBar": {
-    "color": "#7A6B8A",
-    "selectedColor": "#FFB3C6",
+    "color": "#6b7b71",
+    "selectedColor": "#367d62",
     "borderStyle": "white",
-    "backgroundColor": "#FFFFFF",
+    "backgroundColor": "#fffdfa",
     "list": [
       {
         "pagePath": "pages/index/index",
@@ -112,7 +112,7 @@
   "globalStyle": {
     "navigationBarTextStyle": "black",
     "navigationBarTitleText": "EV Pet",
-    "navigationBarBackgroundColor": "#FFFFFF",
-    "backgroundColor": "#F8F8F8"
+    "navigationBarBackgroundColor": "#fffdfa",
+    "backgroundColor": "#f7f3eb"
   }
 }

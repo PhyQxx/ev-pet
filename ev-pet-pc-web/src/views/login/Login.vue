@@ -1,17 +1,12 @@
 <template>
   <div class="login-page">
-    <div class="login-decoration">
-      <div class="circle circle-1"></div>
-      <div class="circle circle-2"></div>
-      <div class="circle circle-3"></div>
-    </div>
+    <div class="login-decoration" aria-hidden="true"><div class="circle circle-1"></div><div class="circle circle-2"></div></div>
     
     <div class="login-container">
+      <section class="login-landscape"><div class="login-kicker">COZY GARDEN · EV PET</div><h1>把每天的温柔，<br/>留给你的小伙伴。</h1><p>照料、成长、陪伴，开启属于你的小岛日记。</p><PetArt width="340px" /></section>
       <div class="login-card">
         <div class="login-header">
-          <div class="pet-avatar">
-            <span>🐾</span>
-          </div>
+          <div class="pet-avatar"><img :src="brand" alt="EV Pet"/></div>
           <h1 class="app-title">EV Pet</h1>
           <p class="app-subtitle">AI虚拟宠物养成平台</p>
         </div>
@@ -20,12 +15,12 @@
           <p class="welcome-text">欢迎回家，小主人~</p>
           
           <button class="login-btn wechat" @click="wechatLogin">
-            <span class="btn-icon">📱</span>
+            <span class="btn-icon"><EvIcon name="phone"/> </span>
             <span>微信登录</span>
           </button>
           
           <button class="login-btn phone" @click="showPhoneDialog = true">
-            <span class="btn-icon">📞</span>
+            <span class="btn-icon"><EvIcon name="phone"/> </span>
             <span>手机号登录</span>
           </button>
           
@@ -70,6 +65,9 @@
 </template>
 
 <script setup>
+import EvIcon from "../../components/EvIcon.vue"
+import PetArt from "../../components/PetArt.vue"
+import brand from "../../assets/cozy/brand.svg"
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
@@ -158,7 +156,7 @@ const phoneLogin = async () => {
 <style scoped>
 .login-page {
   min-height: 100vh;
-  background: linear-gradient(135deg, #FFD5E5 0%, #D5AAFF 50%, #A8D8EA 100%);
+  background: linear-gradient(135deg, #e4f0df 0%, #a1bfa2 50%, #a5d0d5 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -182,7 +180,7 @@ const phoneLogin = async () => {
 .circle-1 {
   width: 400px;
   height: 400px;
-  background: #FFB3C6;
+  background: #367d62;
   top: -150px;
   right: -100px;
 }
@@ -190,7 +188,7 @@ const phoneLogin = async () => {
 .circle-2 {
   width: 300px;
   height: 300px;
-  background: #D5AAFF;
+  background: #a1bfa2;
   bottom: -100px;
   left: -100px;
 }
@@ -198,7 +196,7 @@ const phoneLogin = async () => {
 .circle-3 {
   width: 200px;
   height: 200px;
-  background: #A8D8EA;
+  background: #a5d0d5;
   bottom: 200px;
   right: 50px;
 }
@@ -213,7 +211,7 @@ const phoneLogin = async () => {
   border-radius: 40px;
   padding: 60px 50px;
   width: 440px;
-  box-shadow: 0 40px 80px rgba(213, 170, 255, 0.4);
+  box-shadow: 0 40px 80px rgba(54, 125, 98, 0.4);
 }
 
 .login-header {
@@ -224,20 +222,20 @@ const phoneLogin = async () => {
 .pet-avatar {
   width: 120px;
   height: 120px;
-  background: linear-gradient(135deg, #FFB3C6 0%, #D5AAFF 100%);
+  background: linear-gradient(135deg, #367d62 0%, #43886a 100%);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto 20px;
   font-size: 60px;
-  box-shadow: 0 20px 40px rgba(213, 170, 255, 0.4);
+  box-shadow: 0 20px 40px rgba(54, 125, 98, 0.4);
 }
 
 .app-title {
   font-size: 40px;
   font-weight: 700;
-  background: linear-gradient(135deg, #FFB3C6 0%, #D5AAFF 100%);
+  background: linear-gradient(135deg, #367d62 0%, #43886a 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   margin-bottom: 8px;
@@ -316,7 +314,7 @@ const phoneLogin = async () => {
   width: 100%;
   height: 48px;
   border-radius: 24px;
-  background: linear-gradient(135deg, #FFB3C6 0%, #D5AAFF 100%);
+  background: linear-gradient(135deg, #367d62 0%, #43886a 100%);
   border: none;
   font-size: 16px;
 }
@@ -324,4 +322,6 @@ const phoneLogin = async () => {
 .phone-dialog :deep(.el-dialog) {
   border-radius: 20px;
 }
+
+.login-page{background:#f7f3eb;padding:28px;min-height:100dvh}.login-container{display:grid;grid-template-columns:1fr minmax(340px,430px);width:min(100%,960px);border:1px solid #d9e5d0;border-radius:27px;overflow:hidden;background:#fffdfa;box-shadow:0 20px 55px #283e3417}.login-landscape{background:linear-gradient(#d9edce,#b8d6a6);padding:42px 34px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#254d3d}.login-landscape h1{font-family:"Songti SC",serif;font-size:32px;line-height:1.5;letter-spacing:1px;margin:12px 0}.login-landscape p{font-size:13px;color:#4c6e56}.login-kicker{font-size:11px;letter-spacing:1.5px;font-weight:750;color:#367d62}.login-card{width:auto;padding:36px 36px;border-radius:0;box-shadow:none}.login-header{margin-bottom:22px}.pet-avatar{width:76px;height:76px;border-radius:23px;background:none;box-shadow:none;margin:0 auto 12px}.pet-avatar img{width:76px;height:76px}.app-title{font-size:30px;background:none;-webkit-text-fill-color:var(--text);color:var(--text)}.login-btn{border-radius:11px;font-size:14px;height:46px;margin-bottom:10px}.login-btn.pnkx{background:var(--primary);color:white}.login-btn.phone{border:1px solid var(--border)}.login-btn.guest{margin-top:4px}.login-footer{margin-top:18px}.welcome-text{margin-bottom:18px}.circle{background:#d9edce!important}@media(max-width:700px){.login-page{padding:15px}.login-container{display:block;max-width:430px}.login-landscape{display:none}.login-card{padding:30px 24px}}
 </style>

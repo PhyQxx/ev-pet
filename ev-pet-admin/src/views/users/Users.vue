@@ -1,6 +1,6 @@
 <template>
   <div class="admin-page">
-    <div class="page-title">👥 用户管理</div>
+    <div class="page-title"><GardenIcon name="people" /> 用户管理</div>
     <div class="page-sub">查看、搜索、管理所有注册用户 · 共 {{ (total > 0 ? total : users.length).toLocaleString() }} 人</div>
 
     <!-- Search / Filter Bar -->
@@ -13,7 +13,7 @@
           clearable
           @change="searchUsers"
         >
-          <template #prefix>🔍</template>
+          <template #prefix><GardenIcon name="search" /></template>
         </el-input>
         <el-select v-model="statusFilter" placeholder="全部状态" style="width:140px;" clearable @change="searchUsers">
           <el-option label="全部状态" value="" />
@@ -27,8 +27,8 @@
           <el-option label="手机号用户" value="phone" />
           <el-option label="游客" value="guest" />
         </el-select>
-        <button class="btn btn-primary" @click="searchUsers">🔍 搜索</button>
-        <button class="btn">📤 导出</button>
+        <button class="btn btn-primary" @click="searchUsers"><GardenIcon name="search" /> 搜索</button>
+        <button class="btn"><GardenIcon name="export" /> 导出</button>
       </div>
     </div>
 
@@ -65,7 +65,7 @@
                 </span>
               </td>
               <td>{{ user.lastActive }}</td>
-              <td :style="user.paidAmount > 0 ? 'color:#D4A000;font-weight:600;' : 'color:#A898B8;'">
+              <td :style="user.paidAmount > 0 ? 'color:#926020;font-weight:600;' : 'color:#6b7b71;'">
                 {{ user.paidAmount > 0 ? '¥' + user.paidAmount : '—' }}
               </td>
               <td>
@@ -75,7 +75,7 @@
               </td>
               <td>
                 <span class="action-link" @click="openEditModal(user)">编辑</span>
-                <span class="action-link" :style="{ color: user.status === '正常' ? '#FF6B6B' : '#3BAF5D' }" @click="toggleBan(user)">
+                <span class="action-link" :style="{ color: user.status === '正常' ? '#ac3d42' : '#27724e' }" @click="toggleBan(user)">
                   {{ user.status === '正常' ? '禁用' : '启用' }}
                 </span>
               </td>
@@ -85,7 +85,7 @@
       </div>
       <!-- Pagination -->
       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap;gap:10px;">
-        <div style="font-size:12px;color:#7A6B8A;">显示 1-{{ users.length }} 条，共 {{ total > 0 ? total : users.length }} 条</div>
+        <div style="font-size:12px;color:#6b7b71;">显示 1-{{ users.length }} 条，共 {{ total > 0 ? total : users.length }} 条</div>
         <el-pagination
           background
           layout="prev, pager, next"
@@ -173,7 +173,7 @@ const loadUsers = async () => {
       users.value = (res.data.list || []).map(u => ({
         id: u.id,
         nickname: u.nickname || '未知',
-        avatarBg: '#FFD5E5',
+        avatarBg: '#f6e8d4',
         avatarEmoji: '🐱',
         petName: '小布',
         petEmoji: '🐱',

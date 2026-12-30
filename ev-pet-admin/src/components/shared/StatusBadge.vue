@@ -26,31 +26,31 @@ defineProps({
 
 .status-success {
   background: rgba(39, 174, 96, 0.12);
-  color: #27ae60;
+  color: #27724e;
 }
 
 .status-danger {
   background: rgba(231, 76, 60, 0.12);
-  color: #e74c3c;
+  color: #a6373f;
 }
 
 .status-warning {
   background: rgba(243, 156, 18, 0.12);
-  color: #f39c12;
+  color: #986022;
 }
 
 .status-info {
   background: rgba(52, 152, 219, 0.12);
-  color: #3498db;
+  color: #356e8d;
 }
 
 .status-purple {
   background: rgba(142, 68, 173, 0.12);
-  color: #8e44ad;
+  color: #75549b;
 }
 
 .status-default {
   background: rgba(149, 165, 166, 0.12);
-  color: #7f8c8d;
+  color: #586b61;
 }
 </style>

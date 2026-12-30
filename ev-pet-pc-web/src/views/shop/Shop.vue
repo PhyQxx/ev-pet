@@ -11,7 +11,7 @@
     <!-- Currency Bar -->
     <div class="currency-bar">
       <div class="currency-card">
-        <div class="currency-icon">🪙</div>
+        <div class="currency-icon"><EvIcon name="coin"/> </div>
         <div class="currency-info">
           <div class="currency-name">金币</div>
           <div class="currency-value">{{ userInfo?.gold?.toLocaleString() || '12,580' }}</div>
@@ -124,11 +124,11 @@
 
     <!-- Category Tabs -->
     <div class="tabs">
-      <div class="tab" :class="{ active: category === '' }" @click="changeCategory('')">🍖 全部</div>
-      <div class="tab" :class="{ active: category === 'food' }" @click="changeCategory('food')">🍖 食物</div>
+      <div class="tab" :class="{ active: category === '' }" @click="changeCategory('')"><EvIcon name="feed"/>  全部</div>
+      <div class="tab" :class="{ active: category === 'food' }" @click="changeCategory('food')"><EvIcon name="feed"/>  食物</div>
       <div class="tab" :class="{ active: category === 'clothing' }" @click="changeCategory('clothing')">👗 服装</div>
       <div class="tab" :class="{ active: category === 'accessory' }" @click="changeCategory('accessory')">🎀 配饰</div>
-      <div class="tab" :class="{ active: category === 'decoration' }" @click="changeCategory('decoration')">✨ 特效</div>
+      <div class="tab" :class="{ active: category === 'decoration' }" @click="changeCategory('decoration')"><EvIcon name="spark"/>  特效</div>
       <div class="tab" :class="{ active: category === 'consumable' }" @click="changeCategory('consumable')">🧴 消耗品</div>
     </div>
 
@@ -145,7 +145,7 @@
         <div class="item-name">{{ item.name }}</div>
         <div class="item-desc">{{ item.description }}</div>
         <div class="item-price">
-          <span class="item-price-icon">🪙</span>
+          <span class="item-price-icon"><EvIcon name="coin"/> </span>
           {{ item.price }}
         </div>
         <button class="item-buy-btn">{{ item.owned ? '已拥有' : '购买' }}</button>
@@ -167,6 +167,7 @@
 </template>
 
 <script setup>
+import EvIcon from "../../components/EvIcon.vue"
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { useUserStore } from '../../store'
@@ -556,7 +557,7 @@ const buyDealItem = (id, price, currency) => {
 
 .pack-card.premium {
   border-color: $ev-purple;
-  background: linear-gradient(180deg, #F5F0FF 0%, #fff 60%);
+  background: linear-gradient(180deg, #edf3e6 0%, #fff 60%);
 }
 
 .pack-emoji {
@@ -580,7 +581,7 @@ const buyDealItem = (id, price, currency) => {
 
 .pack-items {
   text-align: left;
-  background: #FAFAFA;
+  background: #f7f3eb;
   border-radius: 12px;
   padding: 12px;
   margin-bottom: 14px;

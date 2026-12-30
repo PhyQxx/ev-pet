@@ -1,7 +1,7 @@
 <template>
   <div class="admin-page">
-    <div class="page-title">📈 运营报表</div>
-    <div class="page-sub">核心业务数据统计与趋势分析</div>
+    <div class="page-title"><GardenIcon name="report" /> 运营报表</div>
+    <div class="page-sub">核心业务数据统计与趋势分析 · 部分汇总、增长率和每日明细为示例</div>
 
     <!-- Date Range Filter -->
     <div class="filter-bar">
@@ -29,25 +29,25 @@
     <!-- KPI Cards -->
     <div class="kpi-row">
       <div class="kpi-card">
-        <div class="kpi-icon" style="background:#FFF0F5;">👥</div>
+        <div class="kpi-icon" style="background:#f4eadb;"><GardenIcon name="people" /></div>
         <div class="kpi-val">{{ kpi.totalUsers.toLocaleString() }}</div>
         <div class="kpi-label">累计用户</div>
         <div class="kpi-change up">↑ {{ kpi.userGrowth }}%</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-icon" style="background:#F0FFF5;">📅</div>
+        <div class="kpi-icon" style="background:#e4f0df;"><GardenIcon name="calendar" /></div>
         <div class="kpi-val">{{ kpi.monthActive.toLocaleString() }}</div>
         <div class="kpi-label">本月活跃</div>
         <div class="kpi-change up">↑ {{ kpi.activeGrowth }}%</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-icon" style="background:#FFE5A0;">💰</div>
+        <div class="kpi-icon" style="background:#f5e5c4;"><GardenIcon name="coin" /></div>
         <div class="kpi-val">¥{{ kpi.totalRevenue.toLocaleString() }}</div>
         <div class="kpi-label">累计收入</div>
         <div class="kpi-change up">↑ {{ kpi.revenueGrowth }}%</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-icon" style="background:#F5F0FF;">🐾</div>
+        <div class="kpi-icon" style="background:#e6f0e5;"><GardenIcon name="paw" /></div>
         <div class="kpi-val">{{ kpi.totalPets.toLocaleString() }}</div>
         <div class="kpi-label">宠物总数</div>
         <div class="kpi-change up">↑ {{ kpi.petGrowth }}%</div>
@@ -58,7 +58,7 @@
     <div class="charts-row">
       <!-- User Trend Chart -->
       <div class="card">
-        <div class="card-title">📊 用户趋势</div>
+        <div class="card-title"><GardenIcon name="dashboard" /> 用户趋势</div>
         <div class="chart-bars">
           <div
             v-for="(bar, idx) in dauChartData"
@@ -79,7 +79,7 @@
 
       <!-- Revenue Trend Chart -->
       <div class="card">
-        <div class="card-title">💰 收入趋势</div>
+        <div class="card-title"><GardenIcon name="coin" /> 收入趋势</div>
         <div class="chart-bars">
           <div
             v-for="(bar, idx) in revenueChartData"
@@ -101,7 +101,7 @@
 
     <!-- Data Table -->
     <div class="card" style="margin-top:20px;">
-      <div class="card-title">📋 每日明细</div>
+      <div class="card-title"><GardenIcon name="document" /> 每日明细（示例）</div>
       <div class="table-wrap">
         <table>
           <thead>
@@ -120,7 +120,7 @@
               <td>{{ row.newUsers }}</td>
               <td>{{ row.activeUsers.toLocaleString() }}</td>
               <td>{{ row.payingUsers }}</td>
-              <td style="color:#3BAF5D;">¥{{ row.revenue.toLocaleString() }}</td>
+              <td style="color:#27724e;">¥{{ row.revenue.toLocaleString() }}</td>
               <td>{{ row.newPets }}</td>
             </tr>
           </tbody>
@@ -154,7 +154,7 @@ const dailyTable = ref([
   { date: '2026-04-16', newUsers: 16, activeUsers: 865, payingUsers: 45, revenue: 1380, newPets: 31 },
 ])
 
-const COLORS = ['#FFB3C6', '#D5AAFF', '#A8D8EA', '#B8F1CC', '#FFE5A0', '#FFACA8', '#FFD5E5']
+const COLORS = ['#719d85', '#5d8d76', '#719d85', '#5d8d76', '#719d85', '#5d8d76', '#367d62']
 
 const buildChartData = (labels, values, prefix = '') => {
   if (!values || values.length === 0) return []
@@ -224,15 +224,15 @@ onMounted(() => {
 .filter-label { font-size: 13px; color: var(--ev-text-secondary); }
 .filter-select { padding: 6px 12px; border: 1px solid var(--ev-border); border-radius: var(--ev-radius-xs); background: #fff; font-size: 13px; }
 .kpi-change { font-size: 11px; margin-top: 6px; }
-.kpi-change.up { color: #3BAF5D; }
+.kpi-change.up { color: #27724e; }
 .charts-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .chart-bars { display: flex; align-items: flex-end; gap: 8px; height: 180px; padding: 0 10px; }
-.chart-bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; }
-.chart-bar { width: 100%; border-radius: 6px 6px 0 0; opacity: 0.8; transition: opacity 0.2s; cursor: pointer; position: relative; min-height: 4px; }
+.chart-bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: calc(100% - 20px); position: relative; }
+.chart-bar { flex: 0 0 auto; width: 100%; border-radius: 6px 6px 0 0; opacity: 0.8; transition: opacity 0.2s; cursor: pointer; position: relative; min-height: 4px; }
 .chart-bar:hover { opacity: 1; }
 .bar-tooltip { position: absolute; top: -28px; left: 50%; transform: translateX(-50%); background: #333; color: #fff; font-size: 11px; padding: 2px 6px; border-radius: 4px; white-space: nowrap; opacity: 0; transition: opacity 0.2s; pointer-events: none; }
 .chart-bar:hover .bar-tooltip { opacity: 1; }
-.bar-label { font-size: 11px; color: #A898B8; margin-top: 6px; text-align: center; }
-.chart-summary { display: flex; justify-content: space-between; font-size: 12px; color: #7A6B8A; margin-top: 12px; padding: 0 4px; }
-.chart-summary .up { color: #3BAF5D; }
+.bar-label { font-size: 11px; color: #6b7b71; position: absolute; bottom: -19px; text-align: center; white-space: nowrap; }
+.chart-summary { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; font-size: 12px; color: #6b7b71; margin-top: 27px; padding: 0 4px; }
+.chart-summary .up { color: #27724e; }
 </style>

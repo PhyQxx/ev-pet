@@ -9,9 +9,9 @@
         <!-- Pet Preview -->
         <div class="card pet-preview-area">
           <div class="pet-preview-card">
-            <div class="pet-preview-avatar">{{ petEmoji }}</div>
+            <div class="pet-preview-avatar"><PetArt width="100%"/></div>
             <div class="pet-preview-name">{{ petName }}</div>
-            <div class="pet-preview-type">{{ petType }} · {{ petLevel }}</div>
+            <div class="pet-preview-type">品牌小福形象 · {{ petLevel }}</div>
             <div class="pet-tags">
               <span v-for="item in equippedItems" :key="item.id" class="pet-tag equipped">
                 {{ item.icon }} {{ item.name }}
@@ -20,8 +20,8 @@
             </div>
           </div>
           <div class="preview-buttons">
-            <button class="btn-secondary">📷 截图分享</button>
-            <button class="btn-secondary btn-reset" @click="resetOutfit">🔄 重置默认</button>
+            <button class="btn-secondary"><EvIcon name="camera"/>  截图分享</button>
+            <button class="btn-secondary btn-reset" @click="resetOutfit"><EvIcon name="refresh"/>  重置默认</button>
           </div>
         </div>
 
@@ -29,7 +29,7 @@
         <div class="card">
           <div class="tabs">
             <div v-for="tab in tabs" :key="tab.id" class="tab" :class="{ active: activeTab === tab.id }" @click="activeTab = tab.id">
-              {{ tab.icon }} {{ tab.label }}
+              <EvIcon :name="tab.icon"/> {{ tab.label }}
             </div>
           </div>
 
@@ -151,7 +151,7 @@
       <div class="acc-panel">
         <!-- Currently Equipped -->
         <div class="card">
-          <div class="acc-section-title">📋 当前穿戴</div>
+          <div class="acc-section-title"><EvIcon name="list"/>  当前穿戴</div>
           <div class="equipped-list">
             <div v-for="item in equippedItems" :key="item.id" class="equipped-item">
               <div class="equipped-item-icon">{{ item.icon }}</div>
@@ -189,6 +189,8 @@
 </template>
 
 <script setup>
+import EvIcon from "../../components/EvIcon.vue"
+import PetArt from "../../components/PetArt.vue"
 import { ref, computed, onMounted } from 'vue'
 import { ElMessage } from 'element-plus'
 import { usePetStore, useUserStore } from '../../store'
@@ -203,11 +205,11 @@ const selectedColor = ref('樱花粉')
 const selectedPreset = ref('马卡龙')
 
 const tabs = [
-  { id: 'costumes', label: '服装', icon: '👗' },
-  { id: 'hats', label: '发饰', icon: '🎀' },
-  { id: 'colors', label: '颜色', icon: '🎨' },
-  { id: 'effects', label: '特效', icon: '✨' },
-  { id: 'backgrounds', label: '背景', icon: '🖼️' }
+  { id: 'costumes', label: '服装', icon: 'shirt' },
+  { id: 'hats', label: '发饰', icon: 'bow' },
+  { id: 'colors', label: '颜色', icon: 'palette' },
+  { id: 'effects', label: '特效', icon: 'spark' },
+  { id: 'backgrounds', label: '背景', icon: 'image' }
 ]
 
 const colorOptions = [
@@ -423,7 +425,7 @@ onMounted(async () => {
 
 /* Pet Preview Card */
 .pet-preview-card {
-  background: linear-gradient(135deg, #FFF0F5 0%, #F5F0FF 100%);
+  background: linear-gradient(135deg, #f9eee1 0%, #edf3e6 100%);
   border-radius: 24px;
   padding: 40px 32px 32px;
   display: flex;
@@ -499,7 +501,7 @@ onMounted(async () => {
 
 .pet-tag.equipped {
   background: $ev-primary-light;
-  color: #FF6B9D;
+  color: #367d62;
   border-color: $ev-primary-light;
 }
 
@@ -531,7 +533,7 @@ onMounted(async () => {
 }
 
 .btn-reset {
-  background: #F0FFF5;
+  background: #edf6e9;
   color: #3BAF5D;
   border-color: $ev-green;
 }
@@ -581,7 +583,7 @@ onMounted(async () => {
 }
 
 .item-card {
-  background: #FAFAFA;
+  background: #f7f3eb;
   border-radius: 16px;
   padding: 16px 12px;
   text-align: center;
@@ -599,7 +601,7 @@ onMounted(async () => {
 
 .item-card.equipped {
   border-color: $ev-primary;
-  background: #FFF9FB;
+  background: #fffdfa;
 }
 
 .item-card.locked {
@@ -640,7 +642,7 @@ onMounted(async () => {
 }
 
 .rarity-common {
-  background: #F0EDF5;
+  background: #e9eee4;
   color: $ev-text-sec;
 }
 
@@ -650,8 +652,8 @@ onMounted(async () => {
 }
 
 .rarity-epic {
-  background: #F5E8FF;
-  color: #9B6FD4;
+  background: #e8efdf;
+  color: #627d69;
 }
 
 .rarity-legend {
@@ -783,9 +785,9 @@ onMounted(async () => {
   align-items: center;
   gap: 10px;
   padding: 10px 12px;
-  background: #FAFAFA;
+  background: #f7f3eb;
   border-radius: 12px;
-  border: 1px solid #F0EDF5;
+  border: 1px solid #e9eee4;
 }
 
 .equipped-item-icon {
@@ -840,7 +842,7 @@ onMounted(async () => {
   align-items: center;
   gap: 8px;
   padding: 8px 10px;
-  background: #FAFAFA;
+  background: #f7f3eb;
   border-radius: 10px;
 }
 
@@ -908,4 +910,9 @@ onMounted(async () => {
     cursor: not-allowed;
   }
 }
+
+.pet-preview-avatar{width:190px;height:160px;display:grid;place-items:center;margin:auto;}
+@media(max-width:750px){.studio-layout{grid-template-columns:minmax(0,1fr)}.item-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.pet-tag{color:#36654c}.btn-secondary:hover,.btn-reset{color:#255b46}.tabs .tab.active{background:#367d62;color:#fff}
 </style>

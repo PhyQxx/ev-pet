@@ -3,9 +3,9 @@
     <!-- Header -->
     <view class="bp-header">
       <view class="back-btn" @click="goBack">
-        <text class="back-icon">←</text>
+        <view class="back-icon"><image class="ev-icon" src="/static/ui/arrow.png" mode="aspectFit" /></view>
       </view>
-      <view class="header-title">🎒 我的背包</view>
+      <view class="header-title">我的背包</view>
       <view class="header-count">共 {{ items.length }} 件</view>
     </view>
 
@@ -43,7 +43,7 @@
 
     <!-- Empty State -->
     <view class="empty-state" v-else>
-      <text class="empty-icon">🎒</text>
+      <view class="empty-icon"><image class="ev-icon" src="/static/ui/shop.png" mode="aspectFit" /></view>
       <text class="empty-text">背包空空如也</text>
       <text class="empty-hint">去商店逛逛吧~</text>
       <view class="shop-btn" @click="goShop">去商店</view>
@@ -120,12 +120,12 @@ onMounted(() => {
 <style scoped>
 .backpack-container {
   min-height: 100vh;
-  background: #F8F4FF;
+  background: #f7f3eb;
   padding-bottom: 40rpx;
 }
 
 .bp-header {
-  background: linear-gradient(135deg, #EDE4FF, #D5AAFF);
+  background: linear-gradient(135deg, #e4f0df, #367d62);
   padding: 20rpx 24rpx 24rpx;
   display: flex;
   align-items: center;
@@ -144,19 +144,19 @@ onMounted(() => {
 
 .back-icon {
   font-size: 28rpx;
-  color: #4A3F55;
+  color: #283e34;
 }
 
 .header-title {
   font-size: 32rpx;
   font-weight: 800;
-  color: #2C2040;
+  color: #283e34;
   flex: 1;
 }
 
 .header-count {
   font-size: 24rpx;
-  color: #6B5B8A;
+  color: #6b7b71;
 }
 
 .category-tabs {
@@ -173,16 +173,16 @@ onMounted(() => {
   gap: 6rpx;
   padding: 12rpx 20rpx;
   border-radius: 24rpx;
-  background: #fff;
+  background: #fffdfa;
   font-size: 24rpx;
-  color: #7A6B8A;
+  color: #6b7b71;
   flex-shrink: 0;
   box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.04);
 }
 
 .tab-item.active {
-  background: #D5AAFF;
-  color: #fff;
+  background: #367d62;
+  color: #fffdfa;
   font-weight: 600;
 }
 
@@ -199,7 +199,7 @@ onMounted(() => {
 
 .item-card {
   width: calc(50% - 8rpx);
-  background: #fff;
+  background: #fffdfa;
   border-radius: 16rpx;
   padding: 20rpx;
   display: flex;
@@ -216,13 +216,13 @@ onMounted(() => {
 .item-name {
   font-size: 26rpx;
   font-weight: 600;
-  color: #2C2040;
+  color: #283e34;
   text-align: center;
 }
 
 .item-qty {
   font-size: 22rpx;
-  color: #B8A0CC;
+  color: #6b7b71;
   margin-top: 4rpx;
 }
 
@@ -243,8 +243,8 @@ onMounted(() => {
 }
 
 .use-btn {
-  background: linear-gradient(135deg, #FFB3C6, #FF8FAB);
-  color: #fff;
+  background: linear-gradient(135deg, #367d62, #28664e);
+  color: #fffdfa;
   font-size: 24rpx;
   font-weight: 600;
   text-align: center;
@@ -267,22 +267,28 @@ onMounted(() => {
 .empty-text {
   font-size: 30rpx;
   font-weight: 600;
-  color: #4A3F55;
+  color: #283e34;
 }
 
 .empty-hint {
   font-size: 24rpx;
-  color: #B8A0CC;
+  color: #6b7b71;
   margin-top: 8rpx;
 }
 
 .shop-btn {
   margin-top: 32rpx;
-  background: linear-gradient(135deg, #FFB3C6, #D5AAFF);
-  color: #fff;
+  background: #367d62;
+  color: #fffdfa;
   font-size: 28rpx;
   font-weight: 600;
   padding: 16rpx 48rpx;
   border-radius: 24rpx;
 }
+
+/* 治愈小岛：统一功能图标尺寸、宠物插画和触控反馈。 */
+.ev-icon { width: 22px; height: 22px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+.ev-pet-art { width: 100%; height: 100%; display: block; }
+.ev-brand-art { width: 146rpx; height: 146rpx; display: block; }
+.bp-header { background:#e4f0df; } .back-icon .ev-icon { transform:rotate(180deg); }
 </style>

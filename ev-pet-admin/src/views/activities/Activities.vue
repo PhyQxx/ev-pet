@@ -1,12 +1,12 @@
 <template>
   <div class="admin-page">
-    <div class="page-title">🎉 活动管理</div>
+    <div class="page-title"><GardenIcon name="spark" /> 活动管理</div>
     <div class="page-sub">配置节日活动、限时任务、运营活动</div>
 
     <!-- Toolbar -->
     <div class="card" style="margin-bottom:20px;">
       <div style="display:flex;gap:10px;">
-        <button class="btn btn-primary" @click="openAddModal">+ 创建活动</button>
+        <button class="btn btn-primary" @click="openAddModal"><GardenIcon name="plus" /> 创建活动</button>
       </div>
     </div>
 
@@ -17,10 +17,10 @@
         :key="activity.id"
         class="activity-card"
         :class="{ 'card-active': activity.statusText === '进行中', 'card-ended': activity.statusText === '已结束' }"
-        :style="activity.statusText === '进行中' ? 'border:2px solid #FFD166;' : ''"
+        :style="activity.statusText === '进行中' ? 'border:2px solid #d5a04b;' : ''"
       >
         <div class="activity-card-header">
-          <div style="font-size:14px;font-weight:700;">{{ activity.icon }} {{ activity.name }}</div>
+          <div style="font-size:14px;font-weight:700;"><GardenIcon :name="activity.icon" /> {{ activity.name }}</div>
           <span :class="['badge', activity.statusBadge]">{{ activity.statusText }}</span>
         </div>
         <div class="activity-card-time">{{ activity.startTime }} ~ {{ activity.endTime }}</div>
@@ -32,7 +32,7 @@
           <button class="btn btn-sm" v-if="activity.statusText === '已结束'" @click="viewData(activity)">查看数据</button>
         </div>
       </div>
-      <div v-if="activities.length === 0" style="grid-column:1/-1;text-align:center;padding:60px;color:#A898B8;">暂无活动</div>
+      <div v-if="activities.length === 0" style="grid-column:1/-1;text-align:center;padding:60px;color:#6b7b71;">暂无活动</div>
     </div>
 
     <!-- Create/Edit Activity Modal -->
@@ -220,12 +220,12 @@ onMounted(() => {
   background: #fff;
   border-radius: 18px;
   padding: 20px;
-  box-shadow: 0 2px 10px rgba(180, 150, 200, 0.07);
-  border: 1px solid #F5EEF8;
+  box-shadow: 0 2px 10px rgba(54, 125, 98, 0.05);
+  border: 1px solid #e3e9db;
 }
 
 .card-active {
-  border: 2px solid #FFD166;
+  border: 2px solid #d5a04b;
 }
 
 .card-ended {
@@ -241,7 +241,7 @@ onMounted(() => {
 
 .activity-card-time {
   font-size: 12px;
-  color: #7A6B8A;
+  color: #6b7b71;
   margin-bottom: 8px;
 }
 
@@ -252,7 +252,7 @@ onMounted(() => {
 
 .activity-card-participants {
   font-size: 12px;
-  color: #7A6B8A;
+  color: #6b7b71;
   margin-bottom: 12px;
 }
 

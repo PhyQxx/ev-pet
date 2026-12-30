@@ -1,14 +1,14 @@
 <template>
   <div class="dashboard">
-    <PageHeader icon="📊" title="数据看板" :subtitle="'实时数据一览 · ' + new Date().toLocaleDateString('zh-CN') + ' 更新'" />
+    <PageHeader icon="📊" title="数据看板" :subtitle="'运营数据概览 · 部分增长率、趋势和动态为示例 · ' + new Date().toLocaleDateString('zh-CN') + ' 更新'" />
 
     <!-- Stat Cards Row -->
     <div class="stat-row">
-      <StatCard icon="👥" color="#FFF0F5" :value="statsData.dau || '—'" label="今日活跃用户 (DAU)" :change="8.3" />
-      <StatCard icon="📅" color="#F0FFF5" :value="statsData.mau || '—'" label="本月活跃用户 (MAU)" :change="12.6" />
-      <StatCard icon="💰" color="#FFE5A0" :value="statsData.revenue || '—'" label="今日收入" :change="5.1" format="currency" />
-      <StatCard icon="💳" color="#FFF4C2" :value="statsData.payingUsers || '—'" label="今日付费人数" :change="3.2" />
-      <StatCard icon="📊" color="#F5F0FF" :value="statsData.arpu || '—'" label="ARPU" :change="2.1" format="decimal" />
+      <StatCard icon="👥" color="#f4eadb" :value="statsData.dau || '—'" label="今日活跃用户 (DAU)" :change="8.3" />
+      <StatCard icon="📅" color="#e4f0df" :value="statsData.mau || '—'" label="本月活跃用户 (MAU)" :change="12.6" />
+      <StatCard icon="💰" color="#f5e5c4" :value="statsData.revenue || '—'" label="今日收入" :change="5.1" format="currency" />
+      <StatCard icon="💳" color="#f8edda" :value="statsData.payingUsers || '—'" label="今日付费人数" :change="3.2" />
+      <StatCard icon="📊" color="#e6f0e5" :value="statsData.arpu || '—'" label="ARPU" :change="2.1" format="decimal" />
     </div>
 
     <!-- Dashboard Grid: Chart + Activity -->
@@ -18,18 +18,18 @@
         <!-- DAU Chart Card -->
         <div class="card">
           <div class="card-title">
-            📈 近7日 DAU 趋势
+            <GardenIcon name="report" /> 近7日 DAU 趋势（示例）
             <span class="more">查看全部 →</span>
           </div>
           <div class="chart-placeholder">
             <div class="chart-bars">
-              <div class="chart-bar" style="height:55%;background:#FFB3C6;" data-label="周一"><div class="bar-tooltip">9,240</div></div>
-              <div class="chart-bar" style="height:60%;background:#FFB3C6;" data-label="周二"><div class="bar-tooltip">10,120</div></div>
-              <div class="chart-bar" style="height:70%;background:#D5AAFF;" data-label="周三"><div class="bar-tooltip">11,580</div></div>
-              <div class="chart-bar" style="height:65%;background:#D5AAFF;" data-label="周四"><div class="bar-tooltip">10,890</div></div>
-              <div class="chart-bar" style="height:80%;background:#A8D8EA;" data-label="周五"><div class="bar-tooltip">13,200</div></div>
-              <div class="chart-bar" style="height:90%;background:#A8D8EA;" data-label="周六"><div class="bar-tooltip">14,560</div></div>
-              <div class="chart-bar" style="height:100%;background:#B8F1CC;" data-label="周日"><div class="bar-tooltip">12,840</div></div>
+              <div class="chart-bar" style="height:63%;background:#719d85;" data-label="周一"><div class="bar-tooltip">9,240</div></div>
+              <div class="chart-bar" style="height:70%;background:#719d85;" data-label="周二"><div class="bar-tooltip">10,120</div></div>
+              <div class="chart-bar" style="height:80%;background:#578a70;" data-label="周三"><div class="bar-tooltip">11,580</div></div>
+              <div class="chart-bar" style="height:75%;background:#578a70;" data-label="周四"><div class="bar-tooltip">10,890</div></div>
+              <div class="chart-bar" style="height:91%;background:#84aa94;" data-label="周五"><div class="bar-tooltip">13,200</div></div>
+              <div class="chart-bar" style="height:100%;background:#84aa94;" data-label="周六"><div class="bar-tooltip">14,560</div></div>
+              <div class="chart-bar" style="height:88%;background:#367d62;" data-label="周日"><div class="bar-tooltip">12,840</div></div>
             </div>
           </div>
           <div class="chart-summary">
@@ -42,7 +42,7 @@
         <!-- Recent Users Table Card -->
         <div class="card">
           <div class="card-title">
-            👥 最新注册用户
+            <GardenIcon name="people" /> 最新注册用户
             <span class="more">查看全部 →</span>
           </div>
           <div class="table-wrap">
@@ -62,7 +62,7 @@
                   <td>{{ user.pet }} {{ user.petEmoji }} LV.{{ user.level }}</td>
                   <td>{{ user.time }}</td>
                   <td><StatusBadge :type="user.status === '禁用' ? 'danger' : user.status === '待验证' ? 'warning' : 'success'" :label="user.status" /></td>
-                  <td><span class="action-link">详情</span><span class="action-link" style="color:#FF6B6B;">禁用</span></td>
+                  <td><span class="action-link">详情</span><span class="action-link" style="color:#ac3d42;">禁用</span></td>
                 </tr>
               </tbody>
             </table>
@@ -75,7 +75,7 @@
         <!-- User List Card -->
         <div class="card">
           <div class="card-title">
-            👑 活跃用户
+            <GardenIcon name="award" /> 活跃用户
             <span class="more">查看全部 →</span>
           </div>
           <div class="user-list">
@@ -92,11 +92,11 @@
 
         <!-- Activity Feed Card -->
         <div class="card">
-          <div class="card-title">🔔 实时动态</div>
+          <div class="card-title"><GardenIcon name="bell" /> 动态示例</div>
           <div class="activity-feed">
             <div v-for="(item, index) in activities" :key="index" class="activity-item">
               <div class="activity-dot" :style="{ background: item.dot }"></div>
-              <div class="activity-icon">{{ item.icon }}</div>
+              <div class="activity-icon"><GardenIcon :name="item.icon" /></div>
               <div class="activity-text" v-html="item.text"></div>
               <div class="activity-time">{{ item.time }}</div>
             </div>
@@ -162,7 +162,7 @@ const loadDauTrend = async () => {
         label: d.label,
         value: d.value,
         height: Math.round((d.value / maxVal) * 100),
-        color: '#FFB3C6'
+        color: '#85b89c'
       }))
     }
   } catch (e) {
@@ -178,7 +178,7 @@ const loadRecentUsers = async () => {
         id: u.id,
         nickname: u.nickname || '未知',
         avatar: '🐱',
-        bg: '#FFD5E5',
+        bg: '#f6e8d4',
         pet: '小布',
         petEmoji: '🐱',
         level: u.level || 1,
@@ -198,7 +198,7 @@ const loadActiveUsers = async () => {
       activeUsers.value = res.data.list.slice(0, 5).map(u => ({
         name: u.nickname || '未知',
         avatar: '🐱',
-        bg: '#FFD5E5',
+        bg: '#f6e8d4',
         meta: `LV.${u.level || 1}`,
         badge: '正常',
         badgeClass: 'badge-green'
@@ -216,11 +216,11 @@ onMounted(() => {
   loadActiveUsers()
   // 活动动态使用模拟数据
   activities.value = [
-    { dot: '#B8F1CC', icon: '👤', text: '用户 <b>阿雪</b> 完成了宠物进化，获得「小火狐」', time: '1分钟前' },
-    { dot: '#FFE5A0', icon: '🛒', text: '用户 <b>小玲</b> 购买了「月卡·急速成长」', time: '3分钟前' },
-    { dot: '#FFD5E5', icon: '🐾', text: '新用户 <b>小华</b> 刚刚领取了第一只宠物「小布」', time: '5分钟前' },
-    { dot: '#A8D8EA', icon: '🏆', text: '用户 <b>小明</b> 达成了「连续登录7天」成就', time: '8分钟前' },
-    { dot: '#FFACA8', icon: '🚨', text: '内容审核：发现 1 条违规宠物昵称，已标记', time: '12分钟前' }
+    { dot: '#d4e9d3', icon: '👤', text: '用户 <b>阿雪</b> 完成了宠物进化，获得「小火狐」', time: '1分钟前' },
+    { dot: '#f5e5c4', icon: '🛒', text: '用户 <b>小玲</b> 购买了「月卡·急速成长」', time: '3分钟前' },
+    { dot: '#f6e8d4', icon: '🐾', text: '新用户 <b>小华</b> 刚刚领取了第一只宠物「小布」', time: '5分钟前' },
+    { dot: '#dce9e4', icon: '🏆', text: '用户 <b>小明</b> 达成了「连续登录7天」成就', time: '8分钟前' },
+    { dot: '#f3dbd7', icon: '🚨', text: '内容审核：发现 1 条违规宠物昵称，已标记', time: '12分钟前' }
   ]
 })
 </script>
@@ -231,7 +231,7 @@ onMounted(() => {
 /* Stat card hover */
 .stat-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(180, 150, 200, 0.12);
+  box-shadow: 0 8px 24px rgba(54, 125, 98, .08);
 }
 
 /* Bar tooltip */
@@ -240,7 +240,7 @@ onMounted(() => {
   top: -28px;
   left: 50%;
   transform: translateX(-50%);
-  background: #4A3F55;
+  background: #283e34;
   color: #fff;
   font-size: 11px;
   padding: 2px 6px;
@@ -259,15 +259,15 @@ onMounted(() => {
 /* Dashboard table overrides — transparent background, lighter borders */
 table thead th {
   background: transparent;
-  border-bottom: 2px solid #EDE4FF;
+  border-bottom: 2px solid #e3e9db;
 }
 
 table tbody tr {
-  border-bottom: 1px solid rgba(237, 228, 255, 0.3);
+  border-bottom: 1px solid rgba(227,233,219,.7);
 }
 
 table tbody tr:hover {
-  background: #FAF8FF;
+  background: #f4f7ef;
 }
 
 table tbody td {
@@ -288,7 +288,7 @@ table tbody td {
 }
 
 .user-item:hover {
-  background: #FAF8FF;
+  background: #f4f7ef;
 }
 
 .user-item-badge {
@@ -304,7 +304,7 @@ table tbody td {
 
 .activity-item {
   padding: 10px 0;
-  border-bottom: 1px solid rgba(237, 228, 255, 0.25);
+  border-bottom: 1px solid rgba(227,233,219,.7);
 }
 
 .activity-item:last-child {
@@ -320,11 +320,11 @@ table tbody td {
 }
 
 .activity-feed .activity-text {
-  color: #7A6B8A;
+  color: #6b7b71;
 }
 
 .activity-feed .activity-time {
   font-size: 11px;
-  color: #A898B8;
+  color: #6b7b71;
 }
 </style>

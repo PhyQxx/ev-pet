@@ -1,11 +1,11 @@
 <template>
   <div class="admin-page">
-    <div class="page-title">🔧 系统配置</div>
+    <div class="page-title"><GardenIcon name="gear" /> 系统配置</div>
     <div class="page-sub">版本管理、弹窗配置、系统参数调整</div>
 
     <!-- Version Management Card -->
     <div class="card" style="margin-bottom:20px;">
-      <div class="card-title">📋 版本管理</div>
+      <div class="card-title"><GardenIcon name="document" /> 版本管理</div>
       <div class="table-wrap">
         <table>
           <thead>
@@ -34,29 +34,29 @@
           </tbody>
         </table>
       </div>
-      <button class="btn btn-primary" style="margin-top:14px;" @click="openAddVersion">+ 添加版本</button>
+      <button class="btn btn-primary" style="margin-top:14px;" @click="openAddVersion"><GardenIcon name="plus" /> 添加版本</button>
     </div>
 
     <!-- Popup Management Card -->
     <div class="card" style="margin-bottom:20px;">
-      <div class="card-title">📢 弹窗管理</div>
+      <div class="card-title"><GardenIcon name="announce" /> 弹窗管理</div>
       <div style="display:flex;flex-direction:column;gap:10px;">
         <div v-for="popup in popups" :key="popup.id" class="popup-item">
           <div class="popup-body">
-            <div style="font-weight:600;font-size:13px;">{{ popup.icon }} {{ popup.title }}</div>
-            <div style="font-size:12px;color:#7A6B8A;">{{ popup.time }}</div>
+            <div style="font-weight:600;font-size:13px;"><GardenIcon :name="popup.icon" /> {{ popup.title }}</div>
+            <div style="font-size:12px;color:#6b7b71;">{{ popup.time }}</div>
           </div>
           <span :class="['badge', popup.statusBadge]">{{ popup.statusText }}</span>
           <button class="btn btn-sm" @click="openEditPopup(popup)">编辑</button>
         </div>
       </div>
-      <button class="btn btn-primary" style="margin-top:14px;" @click="openAddPopup">+ 添加弹窗</button>
+      <button class="btn btn-primary" style="margin-top:14px;" @click="openAddPopup"><GardenIcon name="plus" /> 添加弹窗</button>
     </div>
 
     <!-- System Parameters Card -->
     <div class="card">
-      <div class="card-title">🔧 系统参数</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+      <div class="card-title"><GardenIcon name="gear" /> 系统参数</div>
+      <div class="settings-grid" style="margin-bottom:16px;">
         <div class="param-item">
           <div class="param-label">单用户最大宠物数</div>
           <div class="param-control">
@@ -97,7 +97,7 @@
           </div>
         </div>
       </div>
-      <button class="btn btn-primary" @click="saveParams">💾 保存参数</button>
+      <button class="btn btn-primary" @click="saveParams"><GardenIcon name="save" /> 保存参数</button>
     </div>
 
     <!-- Version Modal -->
@@ -263,7 +263,7 @@ const saveParams = () => {
   align-items: center;
   gap: 12px;
   padding: 14px;
-  background: #FAFAFA;
+  background: #f5f7ef;
   border-radius: 12px;
 }
 
@@ -271,7 +271,7 @@ const saveParams = () => {
 
 .param-item {
   padding: 14px;
-  background: #FAFAFA;
+  background: #f5f7ef;
   border-radius: 12px;
 }
 
@@ -289,6 +289,6 @@ const saveParams = () => {
 
 .param-unit {
   font-size: 12px;
-  color: #7A6B8A;
+  color: #6b7b71;
 }
 </style>

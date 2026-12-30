@@ -10,7 +10,7 @@
           :class="{ active: activeNav === nav.id }"
           @click="activeNav = nav.id"
         >
-          <span class="nav-icon">{{ nav.icon }}</span>
+          <span class="nav-icon"><EvIcon :name="nav.icon"/></span>
           {{ nav.label }}
           <span v-if="nav.count" class="nav-count">{{ nav.count }}</span>
         </div>
@@ -21,7 +21,7 @@
 
         <!-- Profile Section -->
         <div v-show="activeNav === 'profile'" class="settings-section">
-          <div class="settings-section-title">👤 个人信息</div>
+          <div class="settings-section-title"><EvIcon name="user"/>  个人信息</div>
           <div class="profile-header">
             <div class="profile-avatar-wrap">
               <div class="profile-avatar">{{ petStore.petInfo?.emoji || '🐱' }}</div>
@@ -90,7 +90,7 @@
 
         <!-- Notification Section -->
         <div v-show="activeNav === 'notification'" class="settings-section">
-          <div class="settings-section-title">🔔 通知设置</div>
+          <div class="settings-section-title"><EvIcon name="bell"/>  通知设置</div>
           <div v-for="(toggle, key) in notificationSettings" :key="key" class="toggle-row">
             <div class="toggle-info">
               <div class="toggle-title">{{ toggle.title }}</div>
@@ -117,7 +117,7 @@
 
         <!-- Privacy Section -->
         <div v-show="activeNav === 'privacy'" class="settings-section">
-          <div class="settings-section-title">🔒 隐私与安全</div>
+          <div class="settings-section-title"><EvIcon name="lock"/>  隐私与安全</div>
           <div class="form-item">
             <div class="form-label">当前密码</div>
             <div class="form-control">
@@ -170,7 +170,7 @@
 
         <!-- Appearance Section -->
         <div v-show="activeNav === 'appearance'" class="settings-section">
-          <div class="settings-section-title">🎨 外观设置</div>
+          <div class="settings-section-title"><EvIcon name="palette"/>  外观设置</div>
           <div class="form-item">
             <div class="form-label">主题模式</div>
             <div class="form-control">
@@ -237,7 +237,7 @@
 
         <!-- Account Section -->
         <div v-show="activeNav === 'account'" class="settings-section">
-          <div class="settings-section-title">📋 账号管理</div>
+          <div class="settings-section-title"><EvIcon name="list"/>  账号管理</div>
           <div class="form-item">
             <div class="form-label">账号创建时间</div>
             <div class="form-control" style="padding-top:8px;font-size:14px;color:#7A6B8A;">
@@ -259,9 +259,9 @@
           </div>
           <hr class="divider">
           <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap;">
-            <button class="btn btn-danger" @click="confirmDelete">🗑️ 注销账号</button>
-            <button class="btn">📱 绑定设备</button>
-            <button class="btn" @click="switchAccount">🔄 切换账号</button>
+            <button class="btn btn-danger" @click="confirmDelete"><EvIcon name="trash"/>  注销账号</button>
+            <button class="btn"><EvIcon name="phone"/>  绑定设备</button>
+            <button class="btn" @click="switchAccount"><EvIcon name="refresh"/>  切换账号</button>
           </div>
           <div style="margin-top:20px;">
             <button class="btn btn-logout" @click="logout">🚪 退出登录</button>
@@ -270,7 +270,7 @@
 
         <!-- Account Deletion Warning -->
         <div v-show="activeNav === 'delete'" class="settings-section danger-zone">
-          <div class="settings-section-title danger">🗑️ 注销账号</div>
+          <div class="settings-section-title danger"><EvIcon name="trash"/>  注销账号</div>
           <p class="danger-warning">
             注销账号将删除所有个人数据，包括宠物、金币、装扮、成就等。此操作不可恢复！
           </p>
@@ -279,7 +279,7 @@
 
         <!-- About Section -->
         <div v-show="activeNav === 'about'" class="settings-section">
-          <div class="settings-section-title">ℹ️ 关于我们</div>
+          <div class="settings-section-title"><EvIcon name="info"/>  关于我们</div>
           <div class="about-content">
             <div class="about-logo">🐾</div>
             <div class="about-name">EV Pet</div>
@@ -303,6 +303,7 @@
 </template>
 
 <script setup>
+import EvIcon from "../../components/EvIcon.vue"
 import { ref, computed, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
@@ -316,13 +317,13 @@ const petStore = usePetStore()
 const activeNav = ref('profile')
 
 const settingsNav = [
-  { id: 'profile', label: '个人信息', icon: '👤' },
-  { id: 'notification', label: '通知设置', icon: '🔔' },
-  { id: 'privacy', label: '隐私安全', icon: '🔒' },
-  { id: 'appearance', label: '外观设置', icon: '🎨' },
-  { id: 'account', label: '账号管理', icon: '📋' },
-  { id: 'delete', label: '注销账号', icon: '🗑️' },
-  { id: 'about', label: '关于我们', icon: 'ℹ️' }
+  { id: 'profile', label: '个人信息', icon: 'user' },
+  { id: 'notification', label: '通知设置', icon: 'bell' },
+  { id: 'privacy', label: '隐私安全', icon: 'lock' },
+  { id: 'appearance', label: '外观设置', icon: 'palette' },
+  { id: 'account', label: '账号管理', icon: 'list' },
+  { id: 'delete', label: '注销账号', icon: 'trash' },
+  { id: 'about', label: '关于我们', icon: 'info' }
 ]
 
 const petName = computed({
@@ -578,7 +579,7 @@ const confirmDelete = () => {
 .profile-avatar {
   width: 80px;
   height: 80px;
-  background: linear-gradient(135deg, $ev-primary, $ev-purple);
+  background: linear-gradient(135deg, $ev-primary, #43886a);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -616,7 +617,7 @@ const confirmDelete = () => {
 
 .profile-id {
   font-size: 12px;
-  color: #A898B8;
+  color: #6b7b71;
   margin-bottom: 8px;
 }
 
@@ -628,7 +629,7 @@ const confirmDelete = () => {
 
 .profile-tag {
   padding: 4px 12px;
-  background: #F9F5FF;
+  background: #f5f7ed;
   border-radius: 20px;
   font-size: 11px;
   color: $ev-purple;
@@ -660,7 +661,7 @@ const confirmDelete = () => {
 
 .form-hint {
   font-size: 12px;
-  color: #A898B8;
+  color: #6b7b71;
   margin-top: 4px;
 }
 
@@ -672,7 +673,7 @@ const confirmDelete = () => {
   font-size: 14px;
   font-family: inherit;
   color: $ev-text;
-  background: #FAFAFA;
+  background: #f7f3eb;
   transition: all 0.2s;
 }
 
@@ -684,7 +685,7 @@ const confirmDelete = () => {
 }
 
 .input-field::placeholder {
-  color: #A898B8;
+  color: #6b7b71;
 }
 
 textarea.input-field {
@@ -700,7 +701,7 @@ textarea.input-field {
   font-size: 14px;
   font-family: inherit;
   color: $ev-text;
-  background: #FAFAFA;
+  background: #f7f3eb;
   cursor: pointer;
   appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath fill='%237A6B8A' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
@@ -731,7 +732,7 @@ textarea.input-field {
 
 .toggle-desc {
   font-size: 12px;
-  color: #7A6B8A;
+  color: #56695d;
 }
 
 .toggle {
@@ -746,7 +747,7 @@ textarea.input-field {
 }
 
 .toggle.on {
-  background: #B8F1CC;
+  background: #b8dfbe;
 }
 
 .toggle::after {
@@ -799,7 +800,7 @@ textarea.input-field {
   transition: all 0.2s;
   border: 1px solid $ev-purple-light;
   background: #fff;
-  color: #7A6B8A;
+  color: #56695d;
 }
 
 .btn:hover {
@@ -808,7 +809,7 @@ textarea.input-field {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, $ev-primary, $ev-purple);
+  background: linear-gradient(135deg, $ev-primary, #43886a);
   color: #fff;
   border: none;
   padding: 12px 28px;
@@ -834,9 +835,9 @@ textarea.input-field {
 
 .btn-logout {
   width: 100%;
-  color: #7A6B8A;
+  color: #56695d;
   border-color: $ev-purple-light;
-  background: #FAFAFA;
+  background: #f7f3eb;
 }
 
 .btn-logout:hover {
@@ -899,7 +900,7 @@ textarea.input-field {
 
 .about-version {
   font-size: 13px;
-  color: #A898B8;
+  color: #6b7b71;
   margin-bottom: 8px;
 }
 
@@ -928,7 +929,7 @@ textarea.input-field {
   text-align: center;
   padding: 20px;
   font-size: 12px;
-  color: #A898B8;
+  color: #6b7b71;
 }
 
 .version-info a {

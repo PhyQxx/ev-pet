@@ -4,11 +4,11 @@
     <view class="topbar" :style="{ paddingTop: statusBarHeight + 'px' }">
       <view class="topbar-inner">
         <view class="topbar-left">
-          <text class="topbar-title">👥 社交中心</text>
+          <text class="topbar-title">社交中心</text>
           <text class="topbar-sub">探访好友宠物，互赞互动</text>
         </view>
         <view class="gold-chip">
-          <text class="gold-icon">🪙</text>
+          <view class="gold-icon"><image class="ev-icon" src="/static/ui/coin.png" mode="aspectFit" /></view>
           <text class="gold-num">{{ userInfo?.gold || myGold || 0 }}</text>
         </view>
       </view>
@@ -16,9 +16,9 @@
 
     <!-- Tabs -->
     <view class="tabs">
-      <view class="tab" :class="{ active: tab === 'friends' }" @click="tab = 'friends'">🐾 好友</view>
-      <view class="tab" :class="{ active: tab === 'posts' }" @click="tab = 'posts'">📷 动态</view>
-      <view class="tab" :class="{ active: tab === 'ranking' }" @click="tab = 'ranking'">🏆 排行</view>
+      <view class="tab" :class="{ active: tab === 'friends' }" @click="tab = 'friends'">好友</view>
+      <view class="tab" :class="{ active: tab === 'posts' }" @click="tab = 'posts'">动态</view>
+      <view class="tab" :class="{ active: tab === 'ranking' }" @click="tab = 'ranking'">排行</view>
     </view>
 
     <!-- Content -->
@@ -28,7 +28,7 @@
       <view v-show="tab === 'friends'" class="tab-content">
         <!-- 邀请横幅 -->
         <view class="invite-banner" @click="showToast('邀请好友')">
-          <text class="invite-emoji">🤝</text>
+          <view class="invite-emoji"><image class="ev-icon" src="/static/ui/people.png" mode="aspectFit" /></view>
           <view class="invite-text">
             <text class="invite-title">邀请好友加入</text>
             <text class="invite-desc">双方各获得限定服装一件</text>
@@ -62,7 +62,7 @@
 
         <!-- 好友列表 -->
         <view class="section-header" style="margin-top: 16px;">
-          <text class="section-title">🐾 我的好友 ({{ filteredFriends.length }})</text>
+          <text class="section-title">我的好友 ({{ filteredFriends.length }})</text>
         </view>
         <view v-if="filteredFriends.length === 0" class="empty-tip">{{ friendSearch ? '未找到匹配的好友' : '还没有好友，赶快添加吧～' }}</view>
         <view v-for="f in filteredFriends" :key="f.friendId || f.userId" class="pet-card">
@@ -93,7 +93,7 @@
         <!-- 发布框 -->
         <view class="post-box" :class="{ expanded: postExpanded }" @click="expandPost">
           <view v-if="!postExpanded" class="post-placeholder">
-            <text style="color: #A898B8; font-size: 13px;">✨ 点击分享你家宠物的日常...</text>
+            <text style="color: #68786d; font-size: 13px;">✨ 点击分享你家宠物的日常...</text>
           </view>
           <view v-else class="post-form">
             <textarea class="post-textarea" v-model="postContent" placeholder="分享你家宠物的有趣瞬间..." :adjust-position="true" auto-height />
@@ -137,8 +137,8 @@
       <!-- ===== 排行页 ===== -->
       <view v-show="tab === 'ranking'" class="tab-content">
         <view class="rank-tabs">
-          <view class="rank-tab" :class="{ active: rankType === 'gold' }" @click="switchRank('gold')">💰 金币</view>
-          <view class="rank-tab" :class="{ active: rankType === 'exp' }" @click="switchRank('exp')">⭐ 经验</view>
+          <view class="rank-tab" :class="{ active: rankType === 'gold' }" @click="switchRank('gold')">金币</view>
+          <view class="rank-tab" :class="{ active: rankType === 'exp' }" @click="switchRank('exp')">经验</view>
           <view class="rank-tab" :class="{ active: rankType === 'heat' }" @click="switchRank('heat')">❤️ 热度</view>
         </view>
 
@@ -151,7 +151,7 @@
               <view class="rank-item-info">
                 <text class="rank-item-name">
                   {{ r.nickname }}
-                  <text style="font-size: 11px; color: #7A6B8A;">LV.{{ r.level || 1 }}</text>
+                  <text style="font-size: 11px; color: #6b7b71;">LV.{{ r.level || 1 }}</text>
                 </text>
                 <text class="rank-item-stat">
                   <text v-if="rankType === 'gold'">🪙 {{ formatNum(r.gold) }}</text>
@@ -166,7 +166,7 @@
 
         <view v-if="myRank && myRank.rank > 3" class="my-rank-bar">
           <text style="font-size: 13px;">我的排名：第 {{ myRank.rank }} 名</text>
-          <text style="font-size: 12px; color: #7A6B8A;">
+          <text style="font-size: 12px; color: #6b7b71;">
             <text v-if="rankType === 'gold'">🪙 {{ formatNum(myRank.gold) }}</text>
             <text v-else-if="rankType === 'exp'">⭐ {{ formatNum(myRank.exp) }}</text>
             <text v-else>❤️ {{ formatNum(myRank.heat) }}</text>
@@ -466,7 +466,7 @@ function statusText(status) {
 <style scoped>
 .page {
   min-height: 100vh;
-  background: #FFF9FB;
+  background: #f7f3eb;
   max-width: 430px;
   margin: 0 auto;
   padding-bottom: 72px;
@@ -474,7 +474,7 @@ function statusText(status) {
 
 /* Topbar */
 .topbar {
-  background: linear-gradient(135deg, #FFB3C6, #D5AAFF);
+  background: #367d62;
   padding: 12px 16px 14px;
   position: sticky;
   top: 0;
@@ -488,7 +488,7 @@ function statusText(status) {
 .topbar-title {
   font-size: 18px;
   font-weight: 700;
-  color: #fff;
+  color: #fffdfa;
   display: block;
 }
 .topbar-sub {
@@ -506,14 +506,14 @@ function statusText(status) {
   border-radius: 999px;
 }
 .gold-icon { font-size: 14px; }
-.gold-num { font-size: 13px; font-weight: 700; color: #4A3F55; }
+.gold-num { font-size: 13px; font-weight: 700; color: #283e34; }
 
 /* Tabs */
 .tabs {
   display: flex;
   gap: 6px;
   padding: 14px 16px 0;
-  background: #FFF9FB;
+  background: #f7f3eb;
   position: sticky;
   top: 86px;
   z-index: 40;
@@ -525,12 +525,12 @@ function statusText(status) {
   border-radius: 14px;
   font-size: 13px;
   font-weight: 600;
-  color: #7A6B8A;
-  background: #fff;
+  color: #6b7b71;
+  background: #fffdfa;
   border: none;
   transition: all 0.2s;
 }
-.tab.active { background: #D5AAFF; color: #fff; }
+.tab.active { background: #367d62; color: #fffdfa; }
 
 /* Content */
 .content {
@@ -548,14 +548,14 @@ function statusText(status) {
 /* Empty */
 .empty-tip {
   text-align: center;
-  color: #A898B8;
+  color: #68786d;
   font-size: 13px;
   padding: 20px 0;
 }
 
 /* Invite Banner */
 .invite-banner {
-  background: linear-gradient(135deg, #FFE5A0, #FFD5E5);
+  background: linear-gradient(135deg, #f4d89b, #e4f0df);
   border-radius: 18px;
   padding: 16px;
   display: flex;
@@ -565,11 +565,11 @@ function statusText(status) {
 }
 .invite-emoji { font-size: 38px; flex-shrink: 0; }
 .invite-text { flex: 1; display: flex; flex-direction: column; }
-.invite-title { font-size: 14px; font-weight: 700; color: #4A3F55; }
-.invite-desc { font-size: 11px; color: #7A6B8A; margin-top: 2px; }
+.invite-title { font-size: 14px; font-weight: 700; color: #283e34; }
+.invite-desc { font-size: 11px; color: #6b7b71; margin-top: 2px; }
 .invite-btn {
-  background: #4A3F55;
-  color: #fff;
+  background: #283e34;
+  color: #fffdfa;
   padding: 9px 16px;
   border-radius: 14px;
   font-size: 12px;
@@ -588,17 +588,17 @@ function statusText(status) {
   flex: 1;
   padding: 10px 14px;
   border-radius: 14px;
-  border: 1px solid #EDE4FF;
-  background: #fff;
+  border: 1px solid #e4f0df;
+  background: #fffdfa;
   font-size: 13px;
-  color: #4A3F55;
+  color: #283e34;
   font-family: inherit;
 }
-.search-input:focus { outline: none; border-color: #D5AAFF; }
+.search-input:focus { outline: none; border-color: #367d62; }
 .search-btn {
   padding: 10px 14px;
   border-radius: 14px;
-  background: #D5AAFF;
+  background: #367d62;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -613,10 +613,10 @@ function statusText(status) {
   gap: 8px;
   margin-bottom: 10px;
 }
-.section-title { font-size: 14px; font-weight: 700; color: #4A3F55; }
+.section-title { font-size: 14px; font-weight: 700; color: #283e34; }
 .badge {
-  background: #FFB3C6;
-  color: #fff;
+  background: #367d62;
+  color: #fffdfa;
   font-size: 10px;
   padding: 2px 8px;
   border-radius: 10px;
@@ -625,12 +625,12 @@ function statusText(status) {
 
 /* Friend Request Card */
 .friend-req-card {
-  background: #fff;
+  background: #fffdfa;
   border-radius: 18px;
   padding: 14px;
   margin-bottom: 10px;
-  box-shadow: 0 2px 10px rgba(180,150,200,0.08);
-  border: 1px solid #F5EEF8;
+  box-shadow: 0 2px 10px rgba(40,62,52,0.08);
+  border: 1px solid #e3e9db;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -638,7 +638,7 @@ function statusText(status) {
 .req-avatar {
   width: 44px;
   height: 44px;
-  background: linear-gradient(135deg, #FFD5E5, #EDE4FF);
+  background: linear-gradient(135deg, #e4f0df, #e4f0df);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -647,14 +647,14 @@ function statusText(status) {
   flex-shrink: 0;
 }
 .req-info { flex: 1; display: flex; flex-direction: column; }
-.req-name { font-size: 14px; font-weight: 700; color: #4A3F55; }
-.req-desc { font-size: 11px; color: #7A6B8A; margin-top: 2px; }
+.req-name { font-size: 14px; font-weight: 700; color: #283e34; }
+.req-desc { font-size: 11px; color: #6b7b71; margin-top: 2px; }
 .req-actions { display: flex; flex-direction: column; gap: 5px; }
 .btn-accept {
   padding: 7px 14px;
   border-radius: 10px;
-  background: #B8F1CC;
-  color: #2D8A4E;
+  background: #badbbe;
+  color: #28664e;
   font-size: 12px;
   font-weight: 700;
   text-align: center;
@@ -664,7 +664,7 @@ function statusText(status) {
   padding: 7px 14px;
   border-radius: 10px;
   background: #FFF0F0;
-  color: #FF6B6B;
+  color: #bf4745;
   font-size: 12px;
   font-weight: 700;
   border: 1px solid #FFE5E5;
@@ -674,18 +674,18 @@ function statusText(status) {
 
 /* Pet Card */
 .pet-card {
-  background: #fff;
-  border-radius: 20px;
+  background: #fffdfa;
+  border-radius: 16px;
   padding: 16px;
   margin-bottom: 12px;
-  box-shadow: 0 2px 10px rgba(180,150,200,0.08);
-  border: 1px solid #F5EEF8;
+  box-shadow: 0 2px 10px rgba(40,62,52,0.08);
+  border: 1px solid #e3e9db;
 }
 .pet-card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
 .pet-avatar {
   width: 48px;
   height: 48px;
-  background: linear-gradient(135deg, #FFD5E5, #EDE4FF);
+  background: linear-gradient(135deg, #e4f0df, #e4f0df);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -695,13 +695,13 @@ function statusText(status) {
 }
 .pet-meta { flex: 1; }
 .pet-name-row { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
-.pet-name-text { font-size: 15px; font-weight: 700; color: #4A3F55; }
-.pet-level { font-size: 10px; background: #F9F5FF; color: #D5AAFF; padding: 2px 8px; border-radius: 10px; font-weight: 600; }
-.pet-type { font-size: 11px; color: #7A6B8A; }
+.pet-name-text { font-size: 15px; font-weight: 700; color: #283e34; }
+.pet-level { font-size: 10px; background: #f5f7f1; color: #367d62; padding: 2px 8px; border-radius: 10px; font-weight: 600; }
+.pet-type { font-size: 11px; color: #6b7b71; }
 .pet-status-badge { font-size: 10px; padding: 3px 9px; border-radius: 10px; font-weight: 600; }
-.badge-happy { background: #F0FFF5; color: #3BAF5D; }
-.badge-working { background: #FFF4C2; color: #8B6914; }
-.badge-sleeping { background: #F0F4F8; color: #7A9AB0; }
+.badge-happy { background: #e4f0df; color: #367d62; }
+.badge-working { background: #fbefce; color: #8B6914; }
+.badge-sleeping { background: #edf1e6; color: #5e7c85; }
 .pet-pet { font-size: 52px; text-align: center; padding: 8px 0; }
 .pet-actions { display: flex; gap: 8px; }
 .pet-action-btn {
@@ -711,19 +711,19 @@ function statusText(status) {
   font-size: 12px;
   font-weight: 600;
   text-align: center;
-  border: 1px solid #EDE4FF;
-  background: #fff;
-  color: #7A6B8A;
+  border: 1px solid #e4f0df;
+  background: #fffdfa;
+  color: #6b7b71;
   cursor: pointer;
   transition: all 0.2s;
 }
-.pet-action-btn.liked { background: #FFF0F5; color: #FF6B6B; border-color: #FFD5E5; }
+.pet-action-btn.liked { background: #f7eee3; color: #bf4745; border-color: #e4f0df; }
 
 /* Add Friend Button */
 .add-friend-btn {
   text-align: center;
-  background: linear-gradient(135deg, #FFB3C6, #D5AAFF);
-  color: #fff;
+  background: #367d62;
+  color: #fffdfa;
   padding: 14px;
   border-radius: 18px;
   font-size: 14px;
@@ -734,19 +734,19 @@ function statusText(status) {
 
 /* Post Box */
 .post-box {
-  background: #fff;
+  background: #fffdfa;
   border-radius: 18px;
   padding: 14px;
   margin-bottom: 14px;
-  border: 1px solid #EDE4FF;
+  border: 1px solid #e4f0df;
   transition: all 0.25s;
 }
-.post-box.expanded { border-color: #D5AAFF; box-shadow: 0 2px 14px rgba(213,170,255,0.2); }
+.post-box.expanded { border-color: #367d62; box-shadow: 0 2px 14px rgba(54,125,98,0.2); }
 .post-placeholder { text-align: center; padding: 10px; }
 .post-textarea {
   width: 100%;
   font-size: 13px;
-  color: #4A3F55;
+  color: #283e34;
   font-family: inherit;
   border: none;
   resize: none;
@@ -760,20 +760,20 @@ function statusText(status) {
   width: 70px;
   height: 70px;
   border-radius: 10px;
-  background: #F9F5FF;
-  border: 1px dashed #D5AAFF;
+  background: #f5f7f1;
+  border: 1px dashed #367d62;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 24px;
-  color: #D5AAFF;
+  color: #367d62;
 }
 .post-form-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
 .btn-cancel {
   padding: 8px 18px;
   border-radius: 14px;
-  background: #F5EEF8;
-  color: #7A6B8A;
+  background: #e3e9db;
+  color: #6b7b71;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -781,8 +781,8 @@ function statusText(status) {
 .btn-publish {
   padding: 8px 24px;
   border-radius: 14px;
-  background: linear-gradient(135deg, #FFB3C6, #D5AAFF);
-  color: #fff;
+  background: #367d62;
+  color: #fffdfa;
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
@@ -791,18 +791,18 @@ function statusText(status) {
 
 /* Photo Card */
 .photo-card {
-  background: #fff;
-  border-radius: 20px;
+  background: #fffdfa;
+  border-radius: 16px;
   overflow: hidden;
   margin-bottom: 16px;
-  box-shadow: 0 2px 10px rgba(180,150,200,0.08);
-  border: 1px solid #F5EEF8;
+  box-shadow: 0 2px 10px rgba(40,62,52,0.08);
+  border: 1px solid #e3e9db;
 }
 .photo-header { display: flex; align-items: center; gap: 10px; padding: 14px; }
 .photo-user-avatar {
   width: 38px;
   height: 38px;
-  background: linear-gradient(135deg, #FFD5E5, #EDE4FF);
+  background: linear-gradient(135deg, #e4f0df, #e4f0df);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -810,30 +810,30 @@ function statusText(status) {
   font-size: 20px;
   flex-shrink: 0;
 }
-.photo-user-name { font-size: 14px; font-weight: 700; color: #4A3F55; display: block; }
-.photo-user-time { font-size: 11px; color: #A898B8; display: block; margin-top: 1px; }
+.photo-user-name { font-size: 14px; font-weight: 700; color: #283e34; display: block; }
+.photo-user-time { font-size: 11px; color: #68786d; display: block; margin-top: 1px; }
 .photo-image {
   width: 100%;
   aspect-ratio: 1;
-  background: linear-gradient(135deg, #FFF0F5, #F5F0FF);
+  background: linear-gradient(135deg, #f7eee3, #edf1e6);
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.photo-caption { padding: 12px 14px; font-size: 13px; line-height: 1.6; color: #4A3F55; }
+.photo-caption { padding: 12px 14px; font-size: 13px; line-height: 1.6; color: #283e34; }
 .photo-reactions { padding: 0 14px 10px; display: flex; gap: 6px; flex-wrap: wrap; }
 .reaction-tag {
   padding: 4px 10px;
-  background: #F9F5FF;
-  border-radius: 20px;
+  background: #f5f7f1;
+  border-radius: 16px;
   font-size: 11px;
-  color: #D5AAFF;
-  border: 1px solid #EDE4FF;
+  color: #367d62;
+  border: 1px solid #e4f0df;
   display: flex;
   align-items: center;
   gap: 3px;
 }
-.photo-actions { display: flex; padding: 10px 14px; border-top: 1px solid #F5EEF8; gap: 16px; }
+.photo-actions { display: flex; padding: 10px 14px; border-top: 1px solid #e3e9db; gap: 16px; }
 .photo-action-btn {
   flex: 1;
   padding: 8px;
@@ -841,8 +841,8 @@ function statusText(status) {
   border-radius: 10px;
   font-size: 12px;
   font-weight: 600;
-  color: #7A6B8A;
-  background: #fff;
+  color: #6b7b71;
+  background: #fffdfa;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -850,7 +850,7 @@ function statusText(status) {
   transition: all 0.2s;
   cursor: pointer;
 }
-.photo-action-btn.liked { color: #FF6B6B; }
+.photo-action-btn.liked { color: #bf4745; }
 
 /* Rank Tabs */
 .rank-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
@@ -861,20 +861,20 @@ function statusText(status) {
   border-radius: 14px;
   font-size: 12px;
   font-weight: 600;
-  background: #fff;
-  color: #7A6B8A;
+  background: #fffdfa;
+  color: #6b7b71;
   border: none;
   cursor: pointer;
 }
-.rank-tab.active { background: #FFD166; color: #4A3F55; }
+.rank-tab.active { background: #e6b35b; color: #283e34; }
 
 /* Rank Card */
 .rank-card {
-  background: #fff;
-  border-radius: 20px;
+  background: #fffdfa;
+  border-radius: 16px;
   padding: 16px;
-  box-shadow: 0 2px 10px rgba(180,150,200,0.08);
-  border: 1px solid #F5EEF8;
+  box-shadow: 0 2px 10px rgba(40,62,52,0.08);
+  border: 1px solid #e3e9db;
 }
 .rank-list { display: flex; flex-direction: column; gap: 12px; }
 .rank-item {
@@ -885,15 +885,15 @@ function statusText(status) {
   border-radius: 14px;
   transition: background 0.2s;
 }
-.rank-item.rank-self { background: linear-gradient(135deg, #FFE5F0, #F5EEFF); border: 1px solid #D5AAFF; }
+.rank-item.rank-self { background: linear-gradient(135deg, #e4f0df, #f5f7f1); border: 1px solid #367d62; }
 .rank-num { width: 28px; font-size: 16px; font-weight: 700; text-align: center; flex-shrink: 0; }
-.rank-num.gold { color: #FFD166; }
-.rank-num.silver { color: #C9D6E0; }
+.rank-num.gold { color: #e6b35b; }
+.rank-num.silver { color: #e3e9db; }
 .rank-num.bronze { color: #D4A87A; }
 .rank-item-avatar {
   width: 42px;
   height: 42px;
-  background: linear-gradient(135deg, #FFD5E5, #EDE4FF);
+  background: linear-gradient(135deg, #e4f0df, #e4f0df);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -902,8 +902,8 @@ function statusText(status) {
   flex-shrink: 0;
 }
 .rank-item-info { flex: 1; display: flex; flex-direction: column; }
-.rank-item-name { font-size: 14px; font-weight: 700; color: #4A3F55; display: flex; align-items: center; gap: 5px; }
-.rank-item-stat { font-size: 11px; color: #7A6B8A; margin-top: 1px; }
+.rank-item-name { font-size: 14px; font-weight: 700; color: #283e34; display: flex; align-items: center; gap: 5px; }
+.rank-item-stat { font-size: 11px; color: #6b7b71; margin-top: 1px; }
 .rank-item-pet { font-size: 28px; }
 
 /* My Rank Bar */
@@ -911,12 +911,18 @@ function statusText(status) {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: linear-gradient(135deg, #FFE5A0, #FFD5E5);
+  background: linear-gradient(135deg, #f4d89b, #e4f0df);
   border-radius: 14px;
   padding: 12px 16px;
   margin-top: 12px;
   font-size: 13px;
   font-weight: 700;
-  color: #4A3F55;
+  color: #283e34;
 }
+
+/* 治愈小岛：统一功能图标尺寸、宠物插画和触控反馈。 */
+.ev-icon { width: 22px; height: 22px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+.ev-pet-art { width: 100%; height: 100%; display: block; }
+.ev-brand-art { width: 146rpx; height: 146rpx; display: block; }
+.topbar { background:#367d62; }
 </style>

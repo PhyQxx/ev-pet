@@ -14,7 +14,7 @@
           <view class="nickname-row">
             <text class="nickname">{{ userInfo?.nickname || '加载中...' }}</text>
             <view class="level-badge">
-              <text class="level-icon">⭐</text>
+              <view class="level-icon"><image class="ev-icon" src="/static/ui/star.png" mode="aspectFit" /></view>
               <text class="level-text">Lv.{{ userInfo?.level || 1 }}</text>
             </view>
           </view>
@@ -51,7 +51,7 @@
     <!-- Pet Info Card -->
     <view class="pet-card" @click="toPetDetail">
       <view class="pet-card-left">
-        <text class="pet-emoji">{{ petEmoji }}</text>
+        <view class="pet-emoji"><image class="ev-pet-art" src="/static/ui/fox.png" mode="aspectFit" /></view>
         <view class="pet-info">
           <text class="pet-name">{{ petInfo?.name || '小可爱' }}</text>
           <text class="pet-level-text">LV.{{ petInfo?.level || 1 }} · {{ petStageName }}</text>
@@ -63,17 +63,17 @@
       </view>
       <view class="pet-card-right">
         <view class="attr-item">
-          <text class="attr-icon">⚡</text>
+          <view class="attr-icon"><image class="ev-icon" src="/static/ui/bolt.png" mode="aspectFit" /></view>
           <text class="attr-label">体力</text>
           <text class="attr-val">{{ petInfo?.health || 80 }}</text>
         </view>
         <view class="attr-item">
-          <text class="attr-icon">🍎</text>
+          <view class="attr-icon"><image class="ev-icon" src="/static/ui/feed.png" mode="aspectFit" /></view>
           <text class="attr-label">饱食</text>
           <text class="attr-val">{{ petInfo?.fullness || 65 }}</text>
         </view>
         <view class="attr-item">
-          <text class="attr-icon">❤️</text>
+          <view class="attr-icon"><image class="ev-icon" src="/static/ui/heart.png" mode="aspectFit" /></view>
           <text class="attr-label">心情</text>
           <text class="attr-val">{{ petInfo?.mood || 90 }}</text>
         </view>
@@ -83,43 +83,43 @@
     <!-- Menu Section -->
     <view class="menu-section">
       <view class="menu-item" @click="goTo('/pages/achievement/achievement')">
-        <text class="menu-icon">🏆</text>
+        <view class="menu-icon"><image class="ev-icon" src="/static/ui/award.png" mode="aspectFit" /></view>
         <text class="menu-text">成就中心</text>
         <text class="menu-tag">{{ achievementsCount }}个</text>
-        <text class="menu-arrow">›</text>
+        <view class="menu-arrow"><image class="ev-icon" src="/static/ui/arrow.png" mode="aspectFit" /></view>
       </view>
       <view class="menu-item" @click="goTo('/pages/backpack/backpack')">
-        <text class="menu-icon">🎒</text>
+        <view class="menu-icon"><image class="ev-icon" src="/static/ui/shop.png" mode="aspectFit" /></view>
         <text class="menu-text">我的背包</text>
-        <text class="menu-arrow">›</text>
+        <view class="menu-arrow"><image class="ev-icon" src="/static/ui/arrow.png" mode="aspectFit" /></view>
       </view>
       <view class="menu-item" @click="goTo('/pages/shop/shop')">
-        <text class="menu-icon">🛒</text>
+        <view class="menu-icon"><image class="ev-icon" src="/static/ui/shop.png" mode="aspectFit" /></view>
         <text class="menu-text">商店订单</text>
-        <text class="menu-arrow">›</text>
+        <view class="menu-arrow"><image class="ev-icon" src="/static/ui/arrow.png" mode="aspectFit" /></view>
       </view>
     </view>
 
     <view class="menu-section">
       <view class="menu-item" @click="showToast('账号设置')">
-        <text class="menu-icon">👤</text>
+        <view class="menu-icon"><image class="ev-icon" src="/static/ui/user.png" mode="aspectFit" /></view>
         <text class="menu-text">账号</text>
-        <text class="menu-arrow">›</text>
+        <view class="menu-arrow"><image class="ev-icon" src="/static/ui/arrow.png" mode="aspectFit" /></view>
       </view>
       <view class="menu-item" @click="showToast('通知设置')">
-        <text class="menu-icon">🔔</text>
+        <view class="menu-icon"><image class="ev-icon" src="/static/ui/bell.png" mode="aspectFit" /></view>
         <text class="menu-text">通知</text>
-        <text class="menu-arrow">›</text>
+        <view class="menu-arrow"><image class="ev-icon" src="/static/ui/arrow.png" mode="aspectFit" /></view>
       </view>
       <view class="menu-item" @click="showToast('隐私设置')">
-        <text class="menu-icon">🔐</text>
+        <view class="menu-icon"><image class="ev-icon" src="/static/ui/gear.png" mode="aspectFit" /></view>
         <text class="menu-text">隐私</text>
-        <text class="menu-arrow">›</text>
+        <view class="menu-arrow"><image class="ev-icon" src="/static/ui/arrow.png" mode="aspectFit" /></view>
       </view>
       <view class="menu-item" @click="showToast('关于我们')">
-        <text class="menu-icon">ℹ️</text>
+        <view class="menu-icon"><image class="ev-icon" src="/static/ui/gear.png" mode="aspectFit" /></view>
         <text class="menu-text">关于我们</text>
-        <text class="menu-arrow">›</text>
+        <view class="menu-arrow"><image class="ev-icon" src="/static/ui/arrow.png" mode="aspectFit" /></view>
       </view>
     </view>
 
@@ -228,7 +228,7 @@ function logout() {
 <style scoped>
 .mine-container {
   min-height: 100vh;
-  background: #FFF8FA;
+  background: #f7f3eb;
   max-width: 430px;
   margin: 0 auto;
   padding-bottom: 40px;
@@ -246,7 +246,7 @@ function logout() {
   left: 0;
   right: 0;
   height: 180px;
-  background: linear-gradient(180deg, #FFE5F0 0%, #FFF8FA 100%);
+  background: linear-gradient(180deg, #e4f0df 0%, #f7f3eb 100%);
   border-radius: 0 0 40px 40px;
   z-index: 0;
 }
@@ -265,17 +265,17 @@ function logout() {
 .avatar {
   width: 72px;
   height: 72px;
-  background: linear-gradient(135deg, #FFB3C6, #D5AAFF);
+  background: #367d62;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 3px solid #fff;
-  box-shadow: 0 4px 12px rgba(255,179,198,0.35);
+  border: 3px solid #fffdfa;
+  box-shadow: 0 4px 12px rgba(54,125,98,0.35);
 }
 .avatar-emoji {
   font-size: 36px;
-  color: #fff;
+  color: #fffdfa;
 }
 .profile-info {
   flex: 1;
@@ -290,21 +290,21 @@ function logout() {
 .nickname {
   font-size: 20px;
   font-weight: 700;
-  color: #4A3F55;
+  color: #283e34;
 }
 .level-badge {
   display: flex;
   align-items: center;
   gap: 3px;
-  background: linear-gradient(135deg, #FFD166, #FFB3C6);
+  background: linear-gradient(135deg, #e6b35b, #367d62);
   padding: 3px 10px;
-  border-radius: 20px;
+  border-radius: 16px;
 }
 .level-icon { font-size: 11px; }
-.level-text { font-size: 11px; font-weight: 700; color: #4A3F55; }
+.level-text { font-size: 11px; font-weight: 700; color: #283e34; }
 .pet-stage {
   font-size: 12px;
-  color: #7A6B8A;
+  color: #6b7b71;
   display: block;
   margin-bottom: 6px;
 }
@@ -312,22 +312,22 @@ function logout() {
 .exp-bar {
   flex: 1;
   height: 6px;
-  background: #EDE4FF;
+  background: #e4f0df;
   border-radius: 3px;
   overflow: hidden;
 }
 .exp-fill {
   height: 100%;
-  background: linear-gradient(90deg, #D5AAFF, #FFB3C6);
+  background: #367d62;
   border-radius: 3px;
   transition: width 0.6s ease;
 }
-.exp-label { font-size: 10px; color: #A898B8; white-space: nowrap; }
+.exp-label { font-size: 10px; color: #68786d; white-space: nowrap; }
 .edit-btn {
   background: rgba(255,255,255,0.9);
-  color: #7A6B8A;
+  color: #6b7b71;
   padding: 8px 16px;
-  border-radius: 20px;
+  border-radius: 16px;
   font-size: 12px;
   font-weight: 600;
   flex-shrink: 0;
@@ -338,12 +338,12 @@ function logout() {
 .stats-row {
   display: flex;
   align-items: center;
-  background: #fff;
+  background: #fffdfa;
   border-radius: 18px;
   margin: 12px 16px;
   padding: 14px 20px;
-  box-shadow: 0 2px 12px rgba(180,150,200,0.08);
-  border: 1px solid #F5EEF8;
+  box-shadow: 0 2px 12px rgba(40,62,52,0.08);
+  border: 1px solid #e3e9db;
 }
 .stat-item {
   flex: 1;
@@ -355,30 +355,30 @@ function logout() {
 .stat-val {
   font-size: 20px;
   font-weight: 700;
-  color: #4A3F55;
+  color: #283e34;
   margin-bottom: 2px;
 }
 .stat-label {
   font-size: 11px;
-  color: #7A6B8A;
+  color: #6b7b71;
 }
 .stat-divider {
   width: 1px;
   height: 30px;
-  background: #F0EDF5;
+  background: #e3e9db;
 }
 
 /* Pet Card */
 .pet-card {
-  background: #fff;
-  border-radius: 20px;
+  background: #fffdfa;
+  border-radius: 16px;
   margin: 0 16px 14px;
   padding: 16px;
   display: flex;
   align-items: center;
   gap: 14px;
-  box-shadow: 0 2px 12px rgba(180,150,200,0.08);
-  border: 1px solid #F5EEF8;
+  box-shadow: 0 2px 12px rgba(40,62,52,0.08);
+  border: 1px solid #e3e9db;
   cursor: pointer;
 }
 .pet-card-left {
@@ -389,19 +389,19 @@ function logout() {
 }
 .pet-emoji { font-size: 48px; }
 .pet-info { display: flex; flex-direction: column; }
-.pet-name { font-size: 15px; font-weight: 700; color: #4A3F55; margin-bottom: 2px; }
-.pet-level-text { font-size: 11px; color: #7A6B8A; margin-bottom: 4px; }
+.pet-name { font-size: 15px; font-weight: 700; color: #283e34; margin-bottom: 2px; }
+.pet-level-text { font-size: 11px; color: #6b7b71; margin-bottom: 4px; }
 .pet-status-row { display: flex; align-items: center; gap: 5px; }
 .status-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #B8F1CC;
+  background: #badbbe;
 }
-.status-dot.dot-happy { background: #B8F1CC; }
-.status-dot.dot-hungry { background: #FFACA8; }
-.status-dot.dot-tired { background: #A8D8EA; }
-.pet-status-text { font-size: 11px; color: #7A6B8A; }
+.status-dot.dot-happy { background: #badbbe; }
+.status-dot.dot-hungry { background: #e3a19b; }
+.status-dot.dot-tired { background: #73b3bf; }
+.pet-status-text { font-size: 11px; color: #6b7b71; }
 .pet-card-right {
   display: flex;
   flex-direction: column;
@@ -411,50 +411,50 @@ function logout() {
   display: flex;
   align-items: center;
   gap: 4px;
-  background: #FAFAFA;
+  background: #f7f3eb;
   padding: 5px 10px;
   border-radius: 10px;
 }
 .attr-icon { font-size: 12px; }
-.attr-label { font-size: 10px; color: #A898B8; }
-.attr-val { font-size: 12px; font-weight: 700; color: #4A3F55; }
+.attr-label { font-size: 10px; color: #68786d; }
+.attr-val { font-size: 12px; font-weight: 700; color: #283e34; }
 
 /* Menu Section */
 .menu-section {
-  background: #fff;
+  background: #fffdfa;
   border-radius: 18px;
   margin: 0 16px 12px;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(180,150,200,0.05);
-  border: 1px solid #F5EEF8;
+  box-shadow: 0 2px 8px rgba(40,62,52,0.05);
+  border: 1px solid #e3e9db;
 }
 .menu-item {
   display: flex;
   align-items: center;
   padding: 14px 16px;
-  border-bottom: 1px solid #F5EEF8;
+  border-bottom: 1px solid #e3e9db;
   cursor: pointer;
   transition: background 0.15s;
 }
 .menu-item:last-child { border-bottom: none; }
-.menu-item:active { background: #F9F5FF; }
+.menu-item:active { background: #f5f7f1; }
 .menu-icon { font-size: 18px; width: 28px; text-align: center; }
 .menu-text {
   flex: 1;
   font-size: 14px;
-  color: #4A3F55;
+  color: #283e34;
   margin-left: 10px;
 }
 .menu-tag {
   font-size: 11px;
-  color: #D5AAFF;
-  background: #F5EEF8;
+  color: #367d62;
+  background: #e3e9db;
   padding: 2px 8px;
   border-radius: 10px;
   margin-right: 8px;
 }
 .menu-arrow {
-  color: #A898B8;
+  color: #68786d;
   font-size: 18px;
   font-weight: 600;
 }
@@ -464,7 +464,7 @@ function logout() {
   margin: 8px 16px 0;
   text-align: center;
   background: #FFF0F0;
-  color: #FF6B6B;
+  color: #bf4745;
   padding: 14px;
   border-radius: 18px;
   font-size: 14px;
@@ -478,7 +478,20 @@ function logout() {
   display: block;
   text-align: center;
   font-size: 11px;
-  color: #A898B8;
+  color: #68786d;
   margin-top: 16px;
 }
+
+/* 治愈小岛：统一功能图标尺寸、宠物插画和触控反馈。 */
+.ev-icon { width: 22px; height: 22px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+.ev-pet-art { width: 100%; height: 100%; display: block; }
+.ev-brand-art { width: 146rpx; height: 146rpx; display: block; }
+.pet-emoji { width:64px; height:58px; flex-shrink:0; } .menu-icon .ev-icon { height:22px;width:22px; } .profile-header { background:#367d62; } .profile-bg { background:#367d62; } .stat-val { color:#283e34; }
+
+.profile-header { background:#d9edce; padding-bottom:14px; }
+.profile-bg { background:#d9edce; }
+.level-badge { background:#f4d89b; }
+.level-icon .ev-icon { width:14px;height:14px; }
+.nickname { color:#283e34; }
+.exp-label,.pet-stage { color:#53695a; }
 </style>

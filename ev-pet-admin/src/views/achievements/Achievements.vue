@@ -1,7 +1,7 @@
 <template>
   <div class="admin-page">
-    <div class="page-title">🏆 成就管理</div>
-    <div class="page-sub">查看和管理游戏成就配置</div>
+    <div class="page-title"><GardenIcon name="award" /> 成就管理</div>
+    <div class="page-sub">查看和管理游戏成就配置 · 当前列表沿用示例数据</div>
 
     <!-- Filter -->
     <div class="filter-bar">
@@ -29,22 +29,22 @@
     <!-- Stats Cards -->
     <div class="kpi-row">
       <div class="kpi-card">
-        <div class="kpi-icon" style="background:#FFF0F5;">🏆</div>
+        <div class="kpi-icon" style="background:#f4eadb;"><GardenIcon name="award" /></div>
         <div class="kpi-val">{{ stats.total }}</div>
         <div class="kpi-label">成就总数</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-icon" style="background:#F0FFF5;">✅</div>
+        <div class="kpi-icon" style="background:#e4f0df;"><GardenIcon name="check" /></div>
         <div class="kpi-val">{{ stats.completed }}</div>
         <div class="kpi-label">已完成</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-icon" style="background:#FFE5A0;">⏳</div>
+        <div class="kpi-icon" style="background:#f5e5c4;"><GardenIcon name="clock" /></div>
         <div class="kpi-val">{{ stats.inProgress }}</div>
         <div class="kpi-label">进行中</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-icon" style="background:#F5F0FF;">🔒</div>
+        <div class="kpi-icon" style="background:#e6f0e5;"><GardenIcon name="lock" /></div>
         <div class="kpi-val">{{ stats.locked }}</div>
         <div class="kpi-label">未解锁</div>
       </div>
@@ -70,15 +70,15 @@
           <tbody>
             <tr v-for="item in filteredList" :key="item.id">
               <td>{{ item.id }}</td>
-              <td style="font-size:20px;">{{ item.icon }}</td>
+              <td style="font-size:20px;"><GardenIcon :name="item.icon" /></td>
               <td><b>{{ item.name }}</b></td>
-              <td style="color:#7A6B8A;font-size:12px;">{{ item.description }}</td>
+              <td style="color:#6b7b71;font-size:12px;">{{ item.description }}</td>
               <td><el-tag size="small">{{ item.category }}</el-tag></td>
               <td>
                 <el-progress :percentage="item.progress" :stroke-width="6" :show-text="false" style="width:80px;display:inline-block;" />
-                <span style="font-size:11px;color:#A898B8;margin-left:6px;">{{ item.current }}/{{ item.target }}</span>
+                <span style="font-size:11px;color:#6b7b71;margin-left:6px;">{{ item.current }}/{{ item.target }}</span>
               </td>
-              <td>💰 {{ item.reward }}</td>
+              <td><GardenIcon name="coin" /> {{ item.reward }}</td>
               <td>
                 <el-tag v-if="item.completed" size="small" type="success">已完成</el-tag>
                 <el-tag v-else-if="item.current > 0" size="small" type="warning">进行中</el-tag>

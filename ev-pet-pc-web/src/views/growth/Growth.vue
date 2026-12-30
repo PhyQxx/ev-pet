@@ -9,12 +9,12 @@
     <!-- Pet Profile Card -->
     <div class="pet-profile-card">
       <div class="pet-avatar-wrap">
-        <div class="pet-avatar">{{ petEmoji }}</div>
+        <div class="pet-avatar"><PetArt width="100%"/></div>
         <div class="pet-level-badge">LV.{{ petInfo?.level || 12 }}</div>
       </div>
       <div class="pet-info">
         <div class="pet-name">{{ petInfo?.name || '小甜饼' }}</div>
-        <div class="pet-type">🐱 {{ petInfo?.breed || '布偶猫' }} · {{ currentStageName }}</div>
+        <div class="pet-type">{{ petInfo?.breed || '宠物伙伴' }} · {{ currentStageName }}</div>
         <div class="pet-exp-bar-wrap">
           <span class="pet-exp-label">经验值</span>
           <div class="pet-exp-bar">
@@ -51,13 +51,13 @@
       </div>
       <div class="pet-actions">
         <button class="btn-interact" :class="{ active: feedingActive }" @click="toggleFeed">
-          🍖 喂食
+          <EvIcon name="feed"/>  喂食
         </button>
         <button class="btn-interact" @click="handlePlay">
-          🎮 陪玩
+          <EvIcon name="play"/>  陪玩
         </button>
         <button class="btn-interact" @click="handleBath">
-          🛁 洗澡
+          <EvIcon name="bath"/>  洗澡
         </button>
         <button class="btn-interact" @click="handleRest">
           💤 休息
@@ -73,7 +73,7 @@
         <div class="stat-label">已喂养天数</div>
       </div>
       <div class="stat-card">
-        <div class="stat-icon" style="background: #F0FFF5;">⭐</div>
+        <div class="stat-icon" style="background: #F0FFF5;"><EvIcon name="star" /></div>
         <div class="stat-value">{{ skills.filter(s => s.unlocked).length || 8 }}</div>
         <div class="stat-label">已解锁技能</div>
       </div>
@@ -143,7 +143,7 @@
           <div class="section-title">属性详情</div>
           <div class="attr-list">
             <div class="attr-item">
-              <div class="attr-icon" style="background: #FFF8E1;">🍖</div>
+              <div class="attr-icon" style="background: #FFF8E1;"><EvIcon name="feed" /></div>
               <div class="attr-info">
                 <div class="attr-name">饱食度</div>
                 <div class="attr-bar-outer">
@@ -153,7 +153,7 @@
               <div class="attr-num" style="color: #D4A000;">{{ petInfo?.fullness || 85 }}</div>
             </div>
             <div class="attr-item">
-              <div class="attr-icon" style="background: #F0FFF5;">😊</div>
+              <div class="attr-icon" style="background: #F0FFF5;"><EvIcon name="heart"/> </div>
               <div class="attr-info">
                 <div class="attr-name">心情</div>
                 <div class="attr-bar-outer">
@@ -163,7 +163,7 @@
               <div class="attr-num" style="color: #3BAF5D;">{{ petInfo?.mood || 92 }}</div>
             </div>
             <div class="attr-item">
-              <div class="attr-icon" style="background: #F0F8FF;">⚡</div>
+              <div class="attr-icon" style="background: #F0F8FF;"><EvIcon name="bolt" /></div>
               <div class="attr-info">
                 <div class="attr-name">体力</div>
                 <div class="attr-bar-outer">
@@ -173,7 +173,7 @@
               <div class="attr-num" style="color: #4A9FBF;">{{ petInfo?.health || 60 }}</div>
             </div>
             <div class="attr-item">
-              <div class="attr-icon" style="background: #F5F0FF;">✨</div>
+              <div class="attr-icon" style="background: #F5F0FF;"><EvIcon name="spark" /></div>
               <div class="attr-info">
                 <div class="attr-name">清洁度</div>
                 <div class="attr-bar-outer">
@@ -277,6 +277,8 @@
 </template>
 
 <script setup>
+import PetArt from "../../components/PetArt.vue"
+import EvIcon from "../../components/EvIcon.vue"
 import { ref, computed, onMounted } from 'vue'
 import { ElMessage } from 'element-plus'
 import { usePetStore } from '../../store'
@@ -729,7 +731,7 @@ const handleRest = async () => {
 
 .evo-stage.current .evo-icon {
   border-color: $ev-primary;
-  background: #FFF0F5;
+  background: #f9eee1;
 }
 
 .evo-icon {
@@ -770,7 +772,7 @@ const handleRest = async () => {
 .evo-progress-box {
   flex: 1;
   min-width: 200px;
-  background: #F9F5FF;
+  background: #f5f7ed;
   border-radius: 12px;
   padding: 14px;
   border: 1px solid $ev-purple-light;
@@ -815,7 +817,7 @@ const handleRest = async () => {
 }
 
 .evo-preview-box {
-  background: #FFF9FB;
+  background: #fffdfa;
   border-radius: 12px;
   padding: 14px;
   border: 1px solid $ev-primary-light;
@@ -879,7 +881,7 @@ const handleRest = async () => {
 
 .attr-bar-outer {
   height: 8px;
-  background: #F0EDF5;
+  background: #e9eee4;
   border-radius: 8px;
   overflow: hidden;
 }
@@ -905,7 +907,7 @@ const handleRest = async () => {
 }
 
 .ability-item {
-  background: #F9F5FF;
+  background: #f5f7ed;
   border-radius: 14px;
   padding: 16px;
   border: 1px solid $ev-purple-light;
@@ -925,7 +927,7 @@ const handleRest = async () => {
 
 .ability-item.unlocked {
   border-color: $ev-green;
-  background: #F0FFF5;
+  background: #edf6e9;
 }
 
 .ability-emoji {
@@ -962,7 +964,7 @@ const handleRest = async () => {
   display: flex;
   align-items: center;
   gap: 12px;
-  background: #F9F5FF;
+  background: #f5f7ed;
   border-radius: 12px;
   padding: 12px 16px;
   border: 1px solid $ev-purple-light;
@@ -1023,7 +1025,7 @@ const handleRest = async () => {
   gap: 10px;
   padding: 10px 14px;
   border-radius: 12px;
-  background: #FAFAFA;
+  background: #f7f3eb;
 }
 
 .activity-dot {
@@ -1063,7 +1065,7 @@ const handleRest = async () => {
   gap: 10px;
   padding: 10px 12px;
   border-radius: 12px;
-  background: #FAFAFA;
+  background: #f7f3eb;
 }
 
 .history-icon {
@@ -1180,4 +1182,7 @@ const handleRest = async () => {
 .learned-card {
   margin-bottom: 20px;
 }
+
+.pet-avatar{padding:4px;overflow:hidden;}
+@media(max-width:750px){.growth-page{min-width:0}.evolution-stages{flex-wrap:wrap}}
 </style>

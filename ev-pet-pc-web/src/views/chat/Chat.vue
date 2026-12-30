@@ -3,7 +3,7 @@
     <!-- Left Sidebar -->
     <aside class="left-sidebar">
       <div class="sidebar-logo">
-        <div class="logo-icon">🐾</div>
+        <div class="logo-icon"><img :src="brand" alt="EV Pet"/></div>
         <div class="logo-text">EV Pet</div>
       </div>
 
@@ -36,7 +36,7 @@
     <main class="chat-main">
       <!-- Chat Header -->
       <div class="chat-header">
-        <div class="chat-pet-avatar">{{ petEmoji }}</div>
+        <div class="chat-pet-avatar"><PetArt /></div>
         <div class="chat-info">
           <div class="chat-pet-name">{{ petInfo?.name || '小可爱' }}</div>
           <div class="chat-pet-status">
@@ -150,6 +150,9 @@
 </template>
 
 <script setup>
+import brand from "../../assets/cozy/brand.svg"
+import PetArt from "../../components/PetArt.vue"
+import EvIcon from "../../components/EvIcon.vue"
 import { ref, computed, onMounted, nextTick } from 'vue'
 import { ElMessage } from 'element-plus'
 import { marked } from 'marked'
@@ -344,7 +347,7 @@ onMounted(async () => {
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: linear-gradient(135deg, $ev-primary, $ev-purple);
+  background: linear-gradient(135deg, $ev-primary, #43886a);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -469,7 +472,7 @@ onMounted(async () => {
   align-items: center;
   justify-content: center;
   font-size: 22px;
-  box-shadow: 0 2px 8px rgba(255, 179, 198, 0.3);
+  box-shadow: 0 2px 8px rgba(54, 125, 98, 0.3);
 }
 
 .chat-info {
@@ -740,7 +743,7 @@ onMounted(async () => {
 .input-box {
   width: 100%;
   background: $ev-bg-page;
-  border: 1.5px solid rgba(213, 170, 255, 0.3);
+  border: 1.5px solid rgba(54, 125, 98, 0.3);
   border-radius: 20px;
   padding: 10px 16px;
   font-size: 14px;
@@ -755,7 +758,7 @@ onMounted(async () => {
 
 .input-box:focus {
   border-color: $ev-purple;
-  box-shadow: 0 0 0 3px rgba(213, 170, 255, 0.1);
+  box-shadow: 0 0 0 3px rgba(54, 125, 98, 0.1);
 }
 
 .input-box::placeholder {
@@ -767,20 +770,20 @@ onMounted(async () => {
   height: 44px;
   border-radius: 50%;
   border: none;
-  background: linear-gradient(135deg, $ev-primary, $ev-purple);
+  background: linear-gradient(135deg, $ev-primary, #43886a);
   color: white;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   transition: all 150ms;
-  box-shadow: 0 4px 12px rgba(255, 179, 198, 0.4);
+  box-shadow: 0 4px 12px rgba(54, 125, 98, 0.4);
   flex-shrink: 0;
 }
 
 .send-btn:hover {
   filter: brightness(1.05);
-  box-shadow: 0 6px 16px rgba(255, 179, 198, 0.5);
+  box-shadow: 0 6px 16px rgba(54, 125, 98, 0.5);
 }
 
 .send-btn:active {
@@ -899,4 +902,6 @@ onMounted(async () => {
   max-width: 100%;
   border-radius: 8px;
 }
+
+@media(max-width:750px){.left-sidebar{width:110px;min-width:0}.sidebar-logo{padding:8px}.chat-list-item{padding:6px}.chat-list-avatar{width:24px;height:24px}.chat-list-name{font-size:11px}.chat-list-preview{display:none}.chat-main{min-width:0}.chat-header{padding:10px}.header-actions{display:none}.msg-bubble{max-width:82%}.input-area{padding:8px}.input-suggestions{display:none}}
 </style>
